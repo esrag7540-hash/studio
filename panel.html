@@ -67,6 +67,8 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 .pr div{flex:1;min-width:0}
 .pr .sw{flex:0 0 34px}
 .pfgrid .empty{grid-column:1/-1}
+.pfbar{display:flex;align-items:center;gap:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.pfbar div{flex:1}.pfbar b{display:block;font-size:13px;color:var(--warn)}.pfbar small{color:var(--mute);font-size:12px}
 .pr b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pr small{color:var(--mute);font-size:12px}
 .bar{height:5px;background:var(--panel2);border-radius:5px;overflow:hidden;margin-top:7px}
@@ -335,10 +337,12 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
           <div class="g2"><select name="k"><option value="web">Web Sitesi</option><option value="kimlik">Logo &amp; Kimlik</option><option value="sosyal">Sosyal Medya</option><option value="ui">UI / Mobil</option></select><input name="c" placeholder="Alt başlık" maxlength="40"></div>
           <input name="tags" placeholder="Etiketler, virgülle (ör. Logo, Renk Paleti)">
           <textarea name="d" rows="4" placeholder="Projeyi kısaca anlat…" maxlength="600"></textarea>
-          <button class="btn" id="pfBtn" style="justify-content:center">🌐 Sitede Yayınla</button>
+          <button class="btn" id="pfBtn" style="justify-content:center">＋ Portföye Ekle</button>
           <div id="pfSt" style="font-size:13px;color:var(--mute)"></div>
         </form></div>
-      <div class="card"><h3>Sitedeki Çalışmalarım <a class="btn gh sm" href="index.html#calismalar" target="_blank" style="text-decoration:none">Sitede gör →</a></h3><div class="pfgrid" id="pfList"><div class="empty">Yükleniyor…</div></div></div>
+      <div class="card"><h3>Portföyüm <span class="row"><button class="btn gh sm" id="pfDl">⬇ portfoy.json</button><a class="btn gh sm" href="index.html#calismalar" target="_blank" style="text-decoration:none">Sitede gör →</a></span></h3>
+        <div id="pfBar" class="pfbar" style="display:none"><div><b>Değişiklikler henüz sitede değil</b><small>portfoy.json dosyasını indirip GitHub'daki studio deposuna yükle.</small></div><button class="btn sm" id="pfDl2">⬇ İndir</button></div>
+        <div class="pfgrid" id="pfList"></div></div>
     </div>
   </section>
 
@@ -1151,18 +1155,24 @@ $('#pfCanvas').onclick=()=>window.pfFromCanvas();
 $('#pubBtn').onclick=()=>{window.pfFromCanvas();show('portfoy')};
 $('#pfUp').onclick=()=>$('#pfFile').click();
 $('#pfFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>shrink(r.result,o=>{pfImg=o;pfShow()});r.readAsDataURL(f);e.target.value=''};
-$('#pfForm').onsubmit=async e=>{
+const PFK='studio_pf_v1';let pfDirty=false;
+try{const x=JSON.parse(localStorage.getItem(PFK));if(x){PF=x.list||[];pfDirty=!!x.dirty}}catch(e){}
+function pfSave(){try{localStorage.setItem(PFK,JSON.stringify({list:PF,dirty:pfDirty}))}catch(e){toast('Tarayıcı kayıt alanı doldu, bir çalışmayı silmeyi dene')}}
+function renderPf(){
+  $('#pfList').innerHTML=PF.length?PF.map(p=>`<div class="pfi"><div class="pfim" style="background-image:url('${p.img}')"></div><div class="pfb"><b>${esc(p.t)}</b><small>${esc(p.c)} · ${new Date(p.at).toLocaleDateString('tr-TR')}</small></div><button class="x" data-pf="${p.id}">✕</button></div>`).join(''):'<div class="empty">Henüz bir çalışma yok. Soldan ilk işini ekle.</div>';
+  $('#pfBar').style.display=pfDirty?'':'none';
+}
+if(!PF.length&&location.protocol.startsWith('http'))fetch('portfoy.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(l=>{if(Array.isArray(l)&&l.length&&!PF.length){PF=l.map(x=>({id:x.id||uid(),...x}));pfSave();renderPf()}}).catch(()=>{});
+$('#pfForm').onsubmit=e=>{
   e.preventDefault();const f=e.target,st=$('#pfSt');
   if(!pfImg){st.textContent='Önce bir görsel seç.';return}
-  if(!window.FBpf){st.textContent='Bağlantı kurulamadı.';return}
-  $('#pfBtn').disabled=true;st.textContent='Yayınlanıyor…';
-  try{await window.FBpf.add({t:f.t.value.trim(),k:f.k.value,c:f.c.value.trim()||f.k.selectedOptions[0].text,d:f.d.value.trim(),tags:f.tags.value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6),img:pfImg,at:Date.now()});
-    log('Portföye eklendi ve sitede yayınlandı: '+f.t.value.trim());toast('Sitede yayınlandı 🎉');f.reset();pfImg=null;pfShow();st.textContent=''}
-  catch(x){st.textContent='Yayınlanamadı. Firestore kurallarını kontrol et.'}
-  $('#pfBtn').disabled=false;
+  PF.unshift({id:uid(),t:f.t.value.trim(),k:f.k.value,c:f.c.value.trim()||f.k.selectedOptions[0].text,d:f.d.value.trim(),tags:f.tags.value.split(',').map(x=>x.trim()).filter(Boolean).slice(0,6),img:pfImg,at:Date.now()});
+  pfDirty=true;pfSave();renderPf();log('Portföye yeni çalışma eklendi: '+f.t.value.trim());toast('Portföye eklendi');f.reset();pfImg=null;pfShow();st.textContent='';
 };
-window.setPf=l=>{PF=l;$('#pfList').innerHTML=l.length?l.map(p=>`<div class="pfi"><div class="pfim" style="background-image:url('${p.img}')"></div><div class="pfb"><b>${esc(p.t)}</b><small>${esc(p.c)} · ${new Date(p.at).toLocaleDateString('tr-TR')}</small></div><button class="x" data-pf="${p.id}">✕</button></div>`).join(''):'<div class="empty">Henüz yayınlanmış bir çalışma yok. Soldan ilk işini ekle; sitede Çalışmalar bölümünde görünecek.</div>'};
-$('#pfList').onclick=e=>{const b=e.target.closest('[data-pf]');if(b&&confirm('Bu çalışma siteden kaldırılsın mı?')){window.FBpf.del(b.dataset.pf);log('Bir çalışma siteden kaldırıldı')}};
+$('#pfList').onclick=e=>{const b=e.target.closest('[data-pf]');if(b&&confirm('Bu çalışma portföyden kaldırılsın mı?')){PF=PF.filter(x=>x.id!==b.dataset.pf);pfDirty=true;pfSave();renderPf();log('Portföyden bir çalışma kaldırıldı')}};
+function pfDownload(){const b=new Blob([JSON.stringify(PF.map(({id,t,k,c,d,tags,img,at})=>({id,t,k,c,d,tags,img,at})))],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='portfoy.json';a.click();pfDirty=false;pfSave();renderPf();toast('portfoy.json indirildi, GitHub\'a yükle');log('Portföy dosyası güncellendi')}
+$('#pfDl').onclick=pfDownload;$('#pfDl2').onclick=pfDownload;
+renderPf();
 
 window.applyState=d=>{
   const b=seed();S={...b,...d,profile:{...b.profile,...(d.profile||{})},timer:{...b.timer,...(d.timer||{})},design:{...b.design,...(d.design||{})}};
@@ -1204,15 +1214,14 @@ document.fonts&&document.fonts.ready.then(()=>draw());
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,addDoc,collection,query,orderBy,onSnapshot,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,collection,query,orderBy,onSnapshot,updateDoc,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({apiKey:"AIzaSyA98yy3o0uvXyMPKO8-EVKYFVYiB6mq85g",authDomain:"studio-75423.firebaseapp.com",projectId:"studio-75423",storageBucket:"studio-75423.firebasestorage.app",messagingSenderId:"591399743748",appId:"1:591399743748:web:05f96922e6e9e638ef6051"});
 const auth=getAuth(app),db=getFirestore(app);
-let uid=null,unsub=null,unsub2=null,tm=null,ready=false;
+let uid=null,unsub=null,tm=null,ready=false;
 function pack(s){let j=JSON.stringify(s);if(j.length>900000){const c=JSON.parse(j);c.design.objs=c.design.objs.filter(o=>o.type!=='image');j=JSON.stringify(c)}return j}
 const push=s=>uid?setDoc(doc(db,'studio',uid),{data:pack(s),t:Date.now()}).catch(()=>{}):Promise.resolve();
 window.cloudSave=s=>{if(!uid||!ready)return;clearTimeout(tm);tm=setTimeout(()=>push(s),1200)};
 window.cloudSaveNow=s=>{clearTimeout(tm);return push(s)};
-window.FBpf={add:d=>addDoc(collection(db,'portfoy'),d),del:id=>deleteDoc(doc(db,'portfoy',id)).catch(()=>{})};
 window.FBmsg={read:(id,v)=>updateDoc(doc(db,'mesajlar',id),{okundu:v}).catch(()=>{}),del:id=>deleteDoc(doc(db,'mesajlar',id)).catch(()=>{})};
 const L=document.getElementById('login');
 onAuthStateChanged(auth,async u=>{
@@ -1222,9 +1231,8 @@ onAuthStateChanged(auth,async u=>{
     try{const s=await getDoc(doc(db,'studio',uid));if(s.exists())window.applyState(JSON.parse(s.data().data));else await push(window.getState())}catch(e){}
     ready=true;
     unsub=onSnapshot(query(collection(db,'mesajlar'),orderBy('t','desc')),q=>window.setMsgs(q.docs.map(d=>({id:d.id,...d.data()}))),e=>window.setMsgs(null,e));
-    unsub2=onSnapshot(query(collection(db,'portfoy'),orderBy('at','desc')),q=>window.setPf(q.docs.map(d=>({id:d.id,...d.data()}))),()=>window.setPf([]));
   }else{
-    uid=null;ready=false;unsub&&unsub();unsub=null;unsub2&&unsub2();unsub2=null;L.classList.remove('hide');
+    uid=null;ready=false;unsub&&unsub();unsub=null;L.classList.remove('hide');
   }
 });
 document.getElementById('lgForm').onsubmit=async e=>{
