@@ -326,6 +326,7 @@ function renderWorks(live){
 }
 renderWorks();
 window.addWorks=l=>{ALL=l.length>=6?l:[...l,...WORKS];renderWorks(true)};
+fetch('portfoy.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(l=>{if(Array.isArray(l)&&l.length)window.addWorks(l)}).catch(()=>{});
 $('#flt').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.wk').forEach(w=>w.classList.toggle('hide',b.dataset.f!=='all'&&w.dataset.k!==b.dataset.f))};
 $('#works').onclick=e=>{const c=e.target.closest('.wk');if(!c)return;const w=ALL[+c.dataset.i];$('#mbox').innerHTML=`<div class="th">${thumb(w)}</div><div class="bd"><small style="color:var(--acc);font-weight:700;letter-spacing:2px">${esc(w.c).toUpperCase()}</small><h3>${esc(w.t)}</h3><div class="tgs">${(w.tags||[]).map(t=>'<span>'+esc(t)+'</span>').join('')}</div><p>${esc(w.d)}</p><a href="#iletisim" class="btn p" style="margin-top:24px" id="mGo">Benzer bir proje istiyorum →</a></div>`;$('#modal').classList.add('on');$('#mGo').onclick=closeM};
 function closeM(){$('#modal').classList.remove('on')}
@@ -360,10 +361,10 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {getFirestore,collection,addDoc,getDocs,query,orderBy} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,addDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const db=getFirestore(initializeApp({apiKey:"AIzaSyA98yy3o0uvXyMPKO8-EVKYFVYiB6mq85g",authDomain:"studio-75423.firebaseapp.com",projectId:"studio-75423",storageBucket:"studio-75423.firebasestorage.app",messagingSenderId:"591399743748",appId:"1:591399743748:web:05f96922e6e9e638ef6051"}));
 window.fbSend=d=>addDoc(collection(db,'mesajlar'),d);
-getDocs(query(collection(db,'portfoy'),orderBy('at','desc'))).then(s=>{if(!s.empty)window.addWorks(s.docs.map(d=>d.data()))}).catch(()=>{});
+
 </script>
 </body>
 </html>
