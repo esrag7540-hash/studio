@@ -242,6 +242,82 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
 @media(max-width:1100px){.calw{grid-template-columns:1fr!important}.cd{min-height:64px}.cd span{display:none}}
 @media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.des{grid-template-columns:1fr;height:auto}.tools{flex-direction:row;flex-wrap:wrap}.code{grid-template-columns:1fr;height:auto}.code textarea,.code iframe{height:380px}.kan{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){body{flex-direction:column}.side{width:100%;flex-direction:row;padding:8px;overflow-x:auto;order:2;border:0;border-top:1px solid var(--line)}.brand,.me{display:none}.nav{display:flex}.nav button span{display:none}.top{flex-wrap:wrap;padding:12px 16px}.view{padding:16px}.kan{grid-template-columns:1fr}.clock{display:none}}
+#cm{position:fixed;inset:0;z-index:400;background:#1e1e1e;display:none;flex-direction:column;font-family:'JetBrains Mono',Consolas,monospace;color:#d4d4d4}
+#cm.on{display:flex}
+.cm-title{height:32px;background:#323233;display:flex;align-items:center;justify-content:center;font-family:Inter,sans-serif;font-size:12px;color:#ccc;position:relative;flex-shrink:0}
+.cm-title .dots{position:absolute;left:12px;display:flex;gap:8px}.cm-title .dots i{width:12px;height:12px;border-radius:50%;background:#ff5f57}.cm-title .dots i:nth-child(2){background:#febc2e}.cm-title .dots i:nth-child(3){background:#28c840}
+.cm-title button{position:absolute;right:10px;color:#999;font-size:13px;padding:2px 8px}.cm-title button:hover{color:#fff}
+.cm-main{flex:1;display:flex;min-height:0}
+.cm-act{width:48px;background:#333333;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:14px;color:#858585;font-size:19px;flex-shrink:0}.cm-act span:first-child{color:#fff;border-left:2px solid #fff;width:100%;text-align:center}
+.cm-side{width:240px;background:#252526;font-family:Inter,sans-serif;font-size:13px;overflow:auto;flex-shrink:0}
+.cm-side h5{font-size:11px;letter-spacing:1px;color:#bbb;padding:10px 18px;font-weight:600}
+.cm-fold{padding:4px 12px;color:#ccc;font-weight:700;font-size:11.5px}
+.cm-file{padding:3px 12px 3px 26px;display:flex;justify-content:space-between;align-items:center;color:#ccc}
+.cm-file.on{background:#37373d;color:#fff}.cm-file.dim{color:#777}
+.cm-file em{font-style:normal;font-size:11px;color:#e2c08d}.cm-file em.u{color:#73c991}
+.fi{font-style:normal;font-size:10px;font-weight:700;margin-right:7px;display:inline-block;width:16px;text-align:center}.fi-html{color:#e44d26}.fi-css{color:#42a5f5}.fi-js{color:#f1e05a}.fi-json{color:#cbcb41}.fi-md{color:#519aba}
+.cm-center{flex:1;display:flex;flex-direction:column;min-width:0}
+.cm-tabs{display:flex;background:#252526;height:35px;flex-shrink:0;overflow:hidden}
+.cm-tab{padding:0 14px;display:flex;align-items:center;font-family:Inter,sans-serif;font-size:13px;color:#969696;background:#2d2d2d;border-right:1px solid #252526;white-space:nowrap}
+.cm-tab span{margin-left:8px;color:#ccc;font-size:10px}.cm-tab.on{background:#1e1e1e;color:#fff;box-shadow:inset 0 1px 0 #0078d4}
+.cm-split{flex:1;display:flex;min-height:0}
+.cm-ed{flex:1;display:flex;overflow:auto;font-size:13.5px;line-height:1.6;align-items:flex-start}
+.cm-ln{padding:8px 16px 40px 18px;text-align:right;color:#6e7681;user-select:none;white-space:pre;position:sticky;left:0;background:#1e1e1e;min-width:56px}
+.cm-code{margin:0;padding:8px 20px 40px 4px;white-space:pre;color:#d4d4d4;font-family:inherit;font-size:inherit;flex:1}
+.cm-cur{display:inline-block;width:2px;height:1.15em;background:#aeafad;vertical-align:text-bottom;animation:cmb 1s steps(1) infinite}
+@keyframes cmb{50%{opacity:0}}
+.k-tg{color:#569cd6}.k-at{color:#9cdcfe}.k-st{color:#ce9178}.k-cm{color:#6a9955}.k-kw{color:#c586c0}.k-nu{color:#b5cea8}.k-sl{color:#d7ba7d}.k-fn{color:#dcdcaa}.k-bi{color:#4ec9b0}
+.cm-prev{width:36%;border-left:1px solid #333;display:flex;flex-direction:column;flex-shrink:0}
+.cm-prev .ph{height:30px;background:#252526;color:#ccc;font-family:Inter,sans-serif;font-size:12px;display:flex;align-items:center;gap:8px;padding:0 12px;flex-shrink:0}
+.cm-prev .ph span{flex:1;background:#1e1e1e;border-radius:4px;padding:3px 10px;color:#999}
+.cm-prev iframe{flex:1;border:0;width:100%;background:#fff}
+.cm-term{height:200px;background:#1e1e1e;border-top:1px solid #333;display:flex;flex-direction:column;flex-shrink:0}
+.cm-term .th{display:flex;gap:20px;padding:7px 16px;font-family:Inter,sans-serif;font-size:11px;color:#969696;text-transform:uppercase;letter-spacing:.5px}
+.cm-term .th b{color:#e7e7e7;border-bottom:1px solid #e7e7e7;padding-bottom:3px;font-weight:500}
+#cmOut{flex:1;overflow:auto;padding:2px 16px 10px;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
+.t-ok{color:#23d18b}.t-cy{color:#29b8db}.t-dim{color:#808080}
+.cm-status{height:22px;background:#007acc;color:#fff;font-family:Inter,sans-serif;font-size:12px;display:flex;align-items:center;gap:18px;padding:0 12px;flex-shrink:0}.cm-status .sp{flex:1}
+.mail{display:grid;grid-template-columns:200px 340px 1fr;height:calc(100vh - 150px);min-height:480px;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.mfold{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:4px}
+.mfold button{text-align:left;padding:9px 12px;border-radius:8px;color:var(--mute);display:flex;justify-content:space-between}.mfold button:hover{background:var(--panel2)}.mfold button.on{background:rgba(124,92,255,.15);color:#fff}
+.mfold em{font-style:normal;background:var(--acc);color:#fff;font-size:11px;border-radius:10px;padding:0 7px}
+#mList{border-right:1px solid var(--line);overflow:auto}
+.ml{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;position:relative}.ml:hover{background:var(--panel2)}.ml.on{background:rgba(124,92,255,.13)}
+.ml.nw{border-left:3px solid var(--acc)}.ml.nw b,.ml.nw .ms{color:#fff;font-weight:700}
+.mt{display:flex;justify-content:space-between;gap:8px}.mt b{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt small{color:var(--mute);font-size:11px;white-space:nowrap}
+.ms{font-size:13px;margin-top:2px;color:#d4d7df;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp{font-size:12px;color:var(--mute);margin-top:3px;padding-right:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mat{position:absolute;right:12px;bottom:10px;font-size:11px;color:var(--mute)}
+#mRead{overflow:auto;padding:22px 26px}
+.mrh{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px}.mrh h2{flex:1;font-size:20px}
+.mm{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;background:var(--panel2)}.mm.me{border-color:rgba(124,92,255,.4)}
+.mh2{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mh2 small{color:var(--mute);font-size:12px}
+.mb{white-space:pre-wrap;line-height:1.65;font-size:14px;color:#d4d7df}
+.matt{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}.matt span{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:12.5px;cursor:pointer}.matt span:hover{border-color:var(--acc)}.matt small{color:var(--mute);margin-left:6px}
+.mrf,.mcf{display:flex;flex-direction:column;gap:10px;margin-top:6px}.mcf h3{margin-bottom:6px}
+.files{display:grid;grid-template-columns:290px 1fr;gap:14px;align-items:start}
+.fside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;max-height:calc(100vh - 150px);overflow:auto}
+.fl{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:9px;cursor:pointer}.fl:hover{background:var(--panel2)}.fl.on{background:rgba(124,92,255,.14)}
+.fl div{flex:1;min-width:0}.fl b{display:block;font-size:13px}.fl small{display:block;color:var(--mute);font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fdot{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.fl em{font-style:normal;font-size:11px;color:var(--mute);background:var(--panel2);padding:1px 7px;border-radius:9px}.fl em.fdone{color:var(--ok);background:rgba(52,211,153,.12)}
+#fMain{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.fh{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}.fh>div{flex:1}.fh h3{font-size:19px;margin:3px 0}.fh small{color:var(--mute);font-size:12px}
+.fsec{font-size:13px;font-weight:600;margin:16px 0 8px;display:flex;gap:8px;align-items:center}.fsec small{color:var(--mute);font-weight:400}
+.ftab{border:1px solid var(--line);border-radius:10px;overflow:hidden}.ftab.fin{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.04)}
+.fr{display:grid;grid-template-columns:34px 1fr 90px 140px 120px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}.fr:last-child{border-bottom:0}.fr:hover{background:var(--panel2)}
+.fr span{color:var(--mute);font-size:12px}.fic{font-size:18px}
+.rep{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:30px;max-width:980px}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:18px}.rh small{color:var(--acc);font-weight:700;letter-spacing:2px;font-size:11px}.rh h2{font-size:24px;margin:6px 0}.rh p{color:var(--mute);font-size:13px}
+.rlogo{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.rk{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}.rk div{border:1px solid var(--line);border-radius:12px;padding:14px}.rk small{color:var(--mute);font-size:12px}.rk b{display:block;font-size:24px;margin:4px 0}.rk span{font-size:12px;color:var(--ok)}
+.rep h4{margin:22px 0 10px;font-size:14px}
+.rt{width:100%;border-collapse:collapse;font-size:13px}.rt th{text-align:left;color:var(--mute);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}.rt td{padding:9px 10px;border-bottom:1px solid var(--line)}.rt td small{color:var(--mute)}.rt td:first-child{text-transform:capitalize}
+.rpg{display:grid;grid-template-columns:1fr 200px 50px;gap:14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.rpg b{display:block;font-size:13px}.rpg small{color:var(--mute);font-size:12px}.rpg span{font-size:13px;text-align:right}
+.rbar{height:7px;background:var(--panel2);border-radius:5px;overflow:hidden}.rbar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.rnone{color:var(--mute);font-size:13px}.rf{margin-top:26px;color:var(--mute);font-size:11px;text-align:center}
+@media(max-width:1100px){.mail{grid-template-columns:1fr;height:auto}.mfold{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}#mList{max-height:300px;border-right:0}.files{grid-template-columns:1fr}.fr{grid-template-columns:30px 1fr 80px}.fr span:nth-child(4),.fr span:nth-child(5){display:none}.rk{grid-template-columns:1fr 1fr}}
+@media print{body{background:#fff;display:block;height:auto;overflow:visible}.side,.top,.view:not(#v-rapor),.rtb,.toast,#cm,.login{display:none!important}main{display:block}#v-rapor{display:block!important;padding:0;overflow:visible}.rep{border:0;max-width:none;background:#fff;color:#111;padding:0}.rep *{color:#111!important;border-color:#ddd!important}.rk div,.rbar{background:#fff}.rbar i{background:#7c5cff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rlogo{-webkit-print-color-adjust:exact;print-color-adjust:exact;color:#fff!important}.rk span{color:#059669!important}.rh small{color:#7c5cff!important}}
 </style>
 </head>
 <body>
@@ -252,10 +328,13 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
     <button data-v="projeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projeler</span></button>
     <button data-v="takvim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Takvim</span></button>
     <button data-v="mesai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Mesai</span></button>
+    <button data-v="rapor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Haftalık Rapor</span></button>
     <button data-v="tasarim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg><span>Tasarım</span></button>
     <button data-v="portfoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Portföy</span></button>
+    <button data-v="dosyalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M12 11v6M9 14h6"/></svg><span>Dosyalar</span></button>
     <button data-v="kod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span>Kod Editörü</span></button>
     <button data-v="mesaj"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M22 6l-10 7L2 6"/></svg><span>Mesajlar</span><em class="bdg" id="bdg"></em></button>
+    <button data-v="eposta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>E-posta</span><em class="bdg" id="eBdg"></em></button>
     <button data-v="renk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6c0-4.4-4.5-8.4-10-8.4z"/></svg><span>Renk Paleti</span></button>
     <button data-v="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ayarlar</span></button>
   </nav>
@@ -268,6 +347,7 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
     <div class="sp"></div>
     <div class="clock" id="clock"></div>
     <div class="timer"><span class="dot" id="tDot"></span><span id="tTime">00:00:00</span><button class="btn sm" id="tBtn">Başlat</button></div>
+    <button class="btn gh sm" id="cmBtn" title="Kod Modu (F2)">💻 Kod Modu</button>
     <div class="bell"><button class="btn gh sm" id="bellBtn" title="Bildirimler">🔔<em class="bdg" id="nBdg"></em></button><div class="ndrop" id="ndrop"><div class="nh"><b>Bildirimler</b><button id="nAll">Tümünü okundu say</button></div><div id="nList"></div><button id="nPerm">🔔 Masaüstü bildirimlerini aç</button></div></div>
     <a class="btn gh sm" href="index.html" target="_blank" style="text-decoration:none">🌐 Siteyi Gör</a>
     <button class="btn gh sm" id="fsBtn" title="Tam ekran">⛶</button>
@@ -388,6 +468,19 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
     </div>
   </section>
 
+  <section class="view" id="v-eposta">
+    <div class="mail"><div class="mfold"><button class="btn" id="mNewBtn" style="justify-content:center;margin-bottom:8px;color:#fff">✏️ Yeni E-posta</button><button id="mfIn" class="on">📥 Gelen Kutusu</button><button id="mfSent">📤 Gönderilenler</button><button id="mfStar">⭐ Yıldızlı</button></div><div id="mList"></div><div id="mRead"></div></div>
+  </section>
+
+  <section class="view" id="v-dosyalar">
+    <div class="files"><div class="fside"><input id="fSearch" placeholder="🔍 Proje veya müşteri ara…" style="margin-bottom:10px"><div id="fList"></div></div><div id="fMain"></div></div>
+  </section>
+
+  <section class="view" id="v-rapor">
+    <div class="tb rtb"><button class="btn gh" id="repPrev">‹ Önceki Hafta</button><button class="btn gh" id="repNext">Sonraki Hafta ›</button><span class="sp" style="flex:1"></span><button class="btn" id="repPrint">🖨 Yazdır / PDF Kaydet</button></div>
+    <div id="repBody"></div>
+  </section>
+
   <section class="view" id="v-mesaj">
     <div class="mtabs"><button class="btn" id="tabChat">💬 Sohbetler</button><button class="btn gh" id="tabMuh">👥 Şef Muhabbet</button><button class="btn gh" id="tabAkis">📋 Şef - İş Akışı</button><button class="btn gh" id="tabForm">📥 Site Talepleri</button></div>
     <div id="paneGroup" style="display:none"><div class="chat one"><div class="cwin"><div class="chd" id="gHead"></div><div class="cms" id="gMsgs"></div><form class="cin" id="gForm"><input id="gIn" placeholder="Gruba mesaj yaz…" autocomplete="off"><button class="btn">Gönder</button></form></div></div></div>
@@ -425,6 +518,7 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
   </form>
 </dialog>
 <div class="toast" id="toast"></div>
+<div id="cm"><div class="cm-title"><div class="dots"><i></i><i></i><i></i></div><span id="cmTitle"></span><button id="cmX" title="Kapat (F2)">✕</button></div><div class="cm-main"><div class="cm-act"><span>⧉</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div><div class="cm-side"><h5>GEZGİN</h5><div id="cmTree"></div></div><div class="cm-center"><div class="cm-tabs" id="cmTabs"></div><div class="cm-split"><div class="cm-ed" id="cmEd"><div class="cm-ln" id="cmLn"></div><pre class="cm-code" id="cmCode"></pre></div><div class="cm-prev"><div class="ph">◉ Önizleme <span>localhost:5173</span></div><iframe id="cmFrame" sandbox=""></iframe></div></div><div class="cm-term"><div class="th"><span>Sorunlar</span><span>Çıktı</span><b>Terminal</b><span>Bağlantı Noktaları</span></div><div id="cmOut"></div></div></div></div><div class="cm-status"><span>⑂ main*</span><span>⟳</span><span>⊗ 0 ⚠ 0</span><span class="sp"></span><span id="cmPos">Sat 1, Süt 1</span><span>Boşluk: 2</span><span>UTF-8</span><span id="cmLang">HTML</span><span>🔔</span></div></div>
 <div class="login wait" id="login">
   <form class="lgbox" id="lgForm">
     <div class="logo">S</div>
@@ -474,7 +568,7 @@ const BL=/oturumu|palet|PNG|şablonu açıldı|Kod editöründe|HTML dosyası|g�
 function log(t){if(BL.test(t))return;S.activity.unshift({t:Date.now(),text:t});S.activity=S.activity.slice(0,30);save();renderActs()}
 function ago(t){const m=Math.floor((Date.now()-t)/60000);if(m<1)return'az önce';if(m<60)return m+' dk önce';const h=Math.floor(m/60);if(h<24)return h+' saat önce';return Math.floor(h/24)+' gün önce'}
 
-const TITLES={takvim:'Takvim',mesai:'Mesai Çizelgesi',portfoy:'Portföy',mesaj:'Mesajlar',panel:'Panel',projeler:'Projeler',tasarim:'Tasarım Stüdyosu',kod:'Kod Editörü',renk:'Renk Paleti',ayar:'Ayarlar'};
+const TITLES={eposta:'E-posta',dosyalar:'Dosyalar',rapor:'Haftalık Rapor',takvim:'Takvim',mesai:'Mesai Çizelgesi',portfoy:'Portföy',mesaj:'Mesajlar',panel:'Panel',projeler:'Projeler',tasarim:'Tasarım Stüdyosu',kod:'Kod Editörü',renk:'Renk Paleti',ayar:'Ayarlar'};
 function show(v){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
@@ -482,6 +576,9 @@ function show(v){
   if(v==='panel')renderPanel();
   if(v==='tasarim')draw();
   if(v==='mesai'){renderMesai();renderShift()}
+  if(v==='eposta')renderMail();
+  if(v==='dosyalar')renderFiles();
+  if(v==='rapor')renderReport();
   if(v==='takvim')renderCal();
   if(v==='mesaj'&&window.setTab)setTab(mTab);
 }
@@ -1231,7 +1328,7 @@ window.applyState=d=>{
   sel=null;renderProfile();loadSet();renderKan();renderPanel();$('#bgIn').value=D().bg;
   if(!S.palette)gen();else renderPal();
   code.value=S.code||'';upd();tSel=S.tpl||0;SNIP=TPLS[tSel].c;renderTpls();
-  renderLayers();renderProps();draw();tick();projSeed();renderKan();renderPanel();chatEnsure();seedChats();reqEnsure();seedReqs();if(window.groupsInit)groupsInit();renderChats();renderNotifs();checkAlerts();if($('#v-takvim').classList.contains('on'))renderCal();
+  renderLayers();renderProps();draw();tick();projSeed();renderKan();renderPanel();if(window.mailInit){mailInit();mailBadge()}chatEnsure();seedChats();reqEnsure();seedReqs();if(window.groupsInit)groupsInit();renderChats();renderNotifs();checkAlerts();if($('#v-takvim').classList.contains('on'))renderCal();
 };
 window.getState=()=>S;
 
@@ -1574,6 +1671,180 @@ function projSeed(){
   S.activity.sort((a,b)=>b.t-a.t);S.activity=S.activity.slice(0,30);S.projV=2;save();
 }
 projSeed();
+const CMS=['lavanta-kafe','portfolyo','bahce-restoran','fiyat-paketleri','giris-ekrani','iletisim','tasarim-blog','sayfa-404'];
+const CMJS=n=>`document.addEventListener('DOMContentLoaded', () => {
+  const nav = document.querySelector('nav');
+  const links = document.querySelectorAll('a[href^="#"]');
+
+  window.addEventListener('scroll', () => {
+    nav?.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  links.forEach(link => {
+    link.addEventListener('click', e => {
+      const target = document.querySelector(link.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('section, .card').forEach(el => observer.observe(el));
+
+  console.log('${n} hazır ✓');
+});
+`;
+const cmCache={};
+function cmProj(p){const k=p%TPLS.length;if(cmCache[k])return cmCache[k];const T=TPLS[k],c=T.c;const css=((c.match(/<style>\n([\s\S]*?)\n\s*<\/style>/)||[0,''])[1]).replace(/^ {4}/gm,'')+'\n';const html=c.replace(/\n\s*<style>[\s\S]*?<\/style>/,'\n  <link rel="stylesheet" href="style.css">').replace('</body>','  <script src="app.js"><\/script>\n</body>');return cmCache[k]={slug:CMS[k]||'proje-'+k,title:T.n,files:[{n:'index.html',l:'html',c:html},{n:'style.css',l:'css',c:css},{n:'app.js',l:'js',c:CMJS(CMS[k]||T.n)}]}}
+const HLR={html:[['<!--[\\s\\S]*?-->','k-cm'],['</?[a-zA-Z][a-zA-Z0-9-]*','k-tg'],['/?>','k-tg'],['"[^"\\n]*"?','k-st'],['\\b[a-zA-Z-]+(?==)','k-at'],['&[a-z]+;','k-nu']],
+ css:[['/\\*[\\s\\S]*?\\*/','k-cm'],['"[^"\\n]*"?|\'[^\'\\n]*\'?','k-st'],['@[a-z-]+','k-kw'],['[.#:]?[a-zA-Z][\\w-]*(?=[^{};\\n]*\\{)','k-sl'],['--?[a-z][a-z-]*(?=\\s*:)|[a-z-]+(?=\\s*:)','k-at'],['#[0-9a-fA-F]{3,8}\\b','k-nu'],['-?\\d*\\.?\\d+(?:px|rem|em|%|vh|vw|s|fr|deg)?','k-nu']],
+ js:[['//[^\\n]*','k-cm'],['`[^`]*`?|\'[^\'\\n]*\'?|"[^"\\n]*"?','k-st'],['\\b(?:const|let|var|function|return|if|else|for|of|new|class|import|export|from|async|await|true|false|null)\\b','k-kw'],['\\b(?:document|window|console)\\b','k-bi'],['\\b\\d+(?:\\.\\d+)?\\b','k-nu'],['\\b[a-zA-Z_$][\\w$]*(?=\\()','k-fn']]};
+const HLRE={};
+function hl(src,l){const R=HLR[l];const re=HLRE[l]||(HLRE[l]=new RegExp(R.map(r=>'('+r[0]+')').join('|'),'g'));re.lastIndex=0;let out='',i=0,m;while((m=re.exec(src))){if(!m[0].length){re.lastIndex++;continue}if(m.index>i)out+=esc(src.slice(i,m.index));let gi=1;while(m[gi]===undefined)gi++;out+=`<span class="${R[gi-1][1]}">${esc(m[0])}</span>`;i=m.index+m[0].length}return out+esc(src.slice(i))}
+let CM=Object.assign({p:0,f:0,i:0},S.cm||{}),cmOpen=false,cmCnt=0,cmPrevT=0,cmSaveT=0,cmFs=false,cmTerm=[];
+const hex7=()=>Math.random().toString(16).slice(2,9);
+function term(lines){cmTerm.push(...lines);cmTerm=cmTerm.slice(-120);const o=$('#cmOut');if(o){o.innerHTML=cmTerm.join('\n');o.scrollTop=1e9}}
+function termStart(P){term([`<span class="t-dim">${esc(myName().toLowerCase())}@studio</span> <span class="t-cy">~/projeler/${P.slug}</span> <span class="t-dim">(main)</span> $ npm run dev`,'',`<span class="t-dim">> ${P.slug}@1.0.0 dev</span>`,`<span class="t-dim">> vite</span>`,'',`  <span class="t-ok">VITE v5.4.2</span>  ready in <b>${300+Math.floor(Math.random()*300)} ms</b>`,'',`  <span class="t-ok">➜</span>  Local:   <span class="t-cy">http://localhost:5173/</span>`,`  <span class="t-dim">➜  Network: use --host to expose</span>`,''])}
+function cmFileDone(P,F){const msg=F.l==='html'?`${P.title}: sayfa yapısı oluşturuldu`:F.l==='css'?`${P.title}: stiller ve responsive düzen`:`${P.title}: etkileşimler eklendi`;const h=hex7();term([`$ git add ${F.n}`,`$ git commit -m "${esc(msg)}"`,`[main ${h}] ${esc(msg)}`,` 1 file changed, ${F.c.split('\n').length} insertions(+)`,'']);
+  CM.f++;CM.i=0;if(CM.f>=3){const h2=hex7();term([`$ git push origin main`,`<span class="t-dim">Enumerating objects: 9, done.</span>`,`<span class="t-dim">Writing objects: 100% (9/9), 4.21 KiB | 4.21 MiB/s, done.</span>`,`To github.com:studio/${P.slug}.git`,`   ${hex7()}..${h2}  main -> main`,`<span class="t-ok">✓ Yayına alındı</span>`,'']);CM.p++;CM.f=0;const N=cmProj(CM.p);term([`$ cd ../${N.slug} && code .`,'']);termStart(N)}}
+function cmType(){const P=cmProj(CM.p),F=P.files[CM.f];if(CM.i>=F.c.length){cmFileDone(P,F);cmRender();return}const n=2+Math.floor(Math.random()*5);CM.i=Math.min(F.c.length,CM.i+n);cmCnt+=n;if(cmCnt>260){cmCnt=0;term([`<span class="t-dim">${hm(Date.now())}</span> <span class="t-cy">[vite]</span> <span class="t-ok">hmr update</span> /${F.n}`])}cmRender();const t=Date.now();if(t-cmSaveT>4000){cmSaveT=t;S.cm={p:CM.p,f:CM.f,i:CM.i};save()}}
+function cmRender(){
+  const P=cmProj(CM.p),F=P.files[CM.f],txt=F.c.slice(0,CM.i);
+  $('#cmCode').innerHTML=hl(txt,F.l)+'<span class="cm-cur"></span>';
+  const ln=txt.split('\n'),L=ln.length;$('#cmLn').textContent=Array.from({length:L},(_,i)=>i+1).join('\n');
+  $('#cmTitle').textContent=`${F.n} — ${P.slug}`;
+  $('#cmTabs').innerHTML=P.files.slice(0,CM.f+1).map((x,i)=>`<div class="cm-tab ${i===CM.f?'on':''}"><i class="fi fi-${x.l}">${x.l==='html'?'&lt;&gt;':x.l==='css'?'#':'JS'}</i>${x.n}${i===CM.f?' <span>●</span>':''}</div>`).join('');
+  $('#cmTree').innerHTML=`<div class="cm-fold">▾ ${P.slug.toUpperCase()}</div><div class="cm-file dim">▸ node_modules</div><div class="cm-file">▸ public</div>`+P.files.map((x,i)=>`<div class="cm-file ${i===CM.f?'on':''}"><span><i class="fi fi-${x.l}">${x.l==='html'?'&lt;&gt;':x.l==='css'?'#':'JS'}</i>${x.n}</span>${i<CM.f?'<em>M</em>':i===CM.f?'<em class="u">U</em>':''}</div>`).join('')+`<div class="cm-file"><span><i class="fi fi-json">{}</i>package.json</span></div><div class="cm-file"><span><i class="fi fi-md">ⓘ</i>README.md</span></div>`;
+  $('#cmPos').textContent=`Sat ${L}, Süt ${ln[L-1].length+1}`;$('#cmLang').textContent=F.l==='html'?'HTML':F.l==='css'?'CSS':'JavaScript';
+  const ed=$('#cmEd');ed.scrollTop=ed.scrollHeight;
+  const t=Date.now();if(t-cmPrevT>600){cmPrevT=t;const H=CM.f===0?txt:P.files[0].c,C=CM.f===0?'':CM.f===1?txt:P.files[1].c;$('#cmFrame').srcdoc=H.replace('<link rel="stylesheet" href="style.css">','<style>'+C+'</style>')}
+}
+function cmToggle(){
+  cmOpen=!cmOpen;$('#cm').classList.toggle('on',cmOpen);
+  if(cmOpen){if(!cmTerm.length)termStart(cmProj(CM.p));else term([]);cmPrevT=0;cmRender();try{if(!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>cmFs=true).catch(()=>{})}}catch(e){}}
+  else{S.cm={p:CM.p,f:CM.f,i:CM.i};save();if(cmFs&&document.fullscreenElement){document.exitFullscreen().catch(()=>{})}cmFs=false}
+}
+window.addEventListener('keydown',e=>{
+  if(e.key==='F2'){e.preventDefault();e.stopPropagation();cmToggle();return}
+  if(!cmOpen)return;
+  if(e.metaKey||e.ctrlKey||e.altKey||/^F\d+$/.test(e.key))return;
+  e.preventDefault();e.stopPropagation();cmType();
+},true);
+$('#cmBtn').onclick=cmToggle;$('#cmX').onclick=cmToggle;
+const MAILS=[
+ {f:'Ahmet Demir',a:'ahmet@lavantakafe.com',s:'Menü sayfası revizyonu',b:'Merhaba {me} Hanım,\n\nMenü sayfasının son haline baktık, çok güzel olmuş. Sadece tatlılar bölümüne iki yeni ürün eklememiz gerekiyor. Fotoğrafları ekte gönderiyorum.\n\nİyi çalışmalar,\nAhmet Demir\nLavanta Kafe',at:[['tatlilar.zip','8,4 MB']],r:'Merhaba Ahmet Bey,\n\nFotoğrafları aldım, bugün içinde ekleyip test linkini size ileteceğim.\n\nSaygılarımla,\n{me}'},
+ {f:'Buse Ilgaz',a:'buse@novabutik.com',s:'Yeni sezon kampanya görselleri',b:'Merhaba {me},\n\nYeni sezon için ürün fotoğraflarını ve kampanya brief\'ini ekte paylaşıyorum. Cuma gününe kadar ilk taslakları görebilirsek çok seviniriz.\n\nSevgiler,\nBuse',at:[['urun-fotograflari.zip','24,1 MB'],['kampanya-brief.pdf','1,2 MB']],r:'Merhaba Buse Hanım,\n\nDosyaları aldım, teşekkürler. İlk 3 gönderinin taslağını perşembe günü paylaşıyorum.\n\nİyi çalışmalar,\n{me}'},
+ {f:'Demir',a:'demir@fittrack.app',s:'Dashboard tasarımı – tebrikler',b:'Merhaba {me},\n\nDün yönetim toplantısında yeni dashboard ekranlarını sunduk. Herkes çok beğendi; özellikle grafiklerdeki sadelik ve renk seçimleri çok konuşuldu. Emeğine sağlık, gerçekten harika bir iş çıkardın.\n\nKaranlık mod versiyonunu da önümüzdeki hafta görebilirsek süper olur.\n\nTeşekkürler,\nDemir\nFitTrack Ürün Müdürü',r:'Merhaba Demir Bey,\n\nGüzel geri bildiriminiz için çok teşekkür ederim. Karanlık mod ekranlarını çarşamba günü paylaşıyorum.\n\nSaygılarımla,\n{me}'},
+ {f:'Kerem Aksoy',a:'kerem@aksoyinsaat.com',s:'Kurumsal site teklifi',b:'Merhaba,\n\nGönderdiğiniz teklifi inceledik, uygun buluyoruz. Galeri bölümünde tamamlanan 12 projemizi göstermek istiyoruz. Ne zaman başlayabiliriz?\n\nKerem Aksoy\nAksoy İnşaat',r:'Merhaba Kerem Bey,\n\nOnayınız için teşekkürler. Pazartesi itibarıyla başlıyoruz, ilk taslağı 1 hafta içinde paylaşacağım. Proje fotoğraflarını bu hafta gönderebilirseniz çok iyi olur.\n\nSaygılarımla,\n{me}'},
+ {f:'Ilgaz',a:'ilgaz@ilgazhukuk.com',s:'İngilizce çeviri metinleri',b:'Merhaba {me} Hanım,\n\nSitenin İngilizce versiyonu için çeviri metinlerini ekte gönderiyorum. Ekip sayfasındaki unvanları da güncelledik.\n\nİyi çalışmalar,\nAv. Ilgaz',at:[['ceviri-EN.docx','86 KB']],r:'Merhaba Ilgaz Bey,\n\nMetinleri aldım, yarın sabah siteye yerleştirip size haber vereceğim.\n\nSaygılarımla,\n{me}'},
+ {f:'Zeynep Kaya',a:'zeynep@tatlikose.com',s:'Logo eskizleri harika!',b:'Merhaba {me} Hanım,\n\nGönderdiğiniz üç eskizi de çok beğendik ama ikinci seçenekte karar kıldık 🧁 Rengini biraz daha pembe tonlarına çekebilir miyiz?\n\nTeşekkürler,\nZeynep',r:'Merhaba Zeynep Hanım,\n\nÇok sevindim! Pembe tonlarında iki varyasyon hazırlayıp yarın gönderiyorum.\n\nSevgiler,\n{me}'},
+ {f:'Ece Erdem',a:'ece@eceerdemfoto.com',s:'Portföy sitesi yayında 🎉',b:'Merhaba {me},\n\nSite yayına girdi ve ilk haftada çok güzel dönüşler aldım. Müşterilerim özellikle galeri sayfasına bayıldı. Her şey için çok teşekkür ederim!\n\nEce',r:'Merhaba Ece Hanım,\n\nBu güzel mesajınız için çok teşekkür ederim, sizinle çalışmak çok keyifliydi. Herhangi bir güncelleme olursa her zaman buradayım.\n\nSevgiler,\n{me}'},
+ {f:'Onur Şahin',a:'onur@kahvedurak.com',s:'Mevcut logo dosyası',b:'Merhaba,\n\nKonuştuğumuz gibi mevcut logomuzu ekte gönderiyorum. Kahve çekirdeği detayının korunmasını istiyoruz.\n\nOnur\nKahve Durak',at:[['eski-logo.png','540 KB']],r:'Merhaba Onur Bey,\n\nDosyayı aldım. Çekirdek detayını koruyarak modern bir yorum hazırlayacağım, ilk eskizleri perşembe paylaşırım.\n\n{me}'},
+ {f:'Elif Yalın',a:'elif@begonvilotel.com',s:'Aralık içerik planı',b:'Merhaba {me} Hanım,\n\nAralık ayı için yılbaşı temalı içerik planını onaylıyoruz. 12 gönderi ve 8 story olarak ilerleyebiliriz.\n\nİyi çalışmalar,\nElif\nBegonvil Otel',r:'Merhaba Elif Hanım,\n\nOnayınız için teşekkürler. İlk 4 gönderinin tasarımını pazartesi paylaşıyorum.\n\n{me}'},
+ {f:'Can Öztürk',a:'can@kodlaogren.net',s:'Kayıt sayfası çok iyi dönüş aldı',b:'Selam {me},\n\nYeni kayıt sayfası yayına girdikten sonra kayıtlarımız iki katına çıktı! Bir sonraki kurs için de aynı tasarımla ilerlemek istiyoruz.\n\nCan',r:'Selam Can,\n\nHarika bir haber, çok sevindim! Yeni kurs için içerikleri gönderdiğinde hemen başlarım.\n\n{me}'},
+ {f:'Selin Aydın',a:'selin@maviyoga.com',s:'Kartvizit baskı onayı',b:'Merhaba {me} Hanım,\n\nKartvizit tasarımının son halini onaylıyoruz. Baskıya hazır dosyayı matbaaya iletebilir misiniz?\n\nNamaste 🙏\nSelin',at:[['kartvizit-onay.pdf','312 KB']],r:'Merhaba Selin Hanım,\n\nBaskıya hazır dosyaları matbaaya ilettim, size de ekte gönderiyorum.\n\nSevgiler,\n{me}'},
+ {f:'Mert Kaya',a:'mert@kulturdernegi.org',s:'Yeni etkinlik afişi talebi',b:'Merhaba {me} Hanım,\n\nAyın sonunda düzenleyeceğimiz konser için bir afiş ve sosyal medya görselleri istiyoruz. Program ekte.\n\nMert Kaya\nKültür Derneği',at:[['konser-programi.pdf','420 KB']]},
+ {f:'Ayşe Polat',a:'ayse@dogalsabunevi.com',s:'Ambalaj ölçüleri',b:'Merhaba {me} Hanım,\n\nKutu ve etiket ölçülerini ekte gönderiyorum. Doğal ve sade bir görünüm hedefliyoruz 🌿\n\nAyşe',at:[['olculer.pdf','180 KB']]},
+ {f:'Deniz Yıldırım',a:'deniz@denizdiyet.com',s:'Randevu formu hakkında',b:'Merhaba {me} Hanım,\n\nRandevu formundan gelen talepler artık sorunsuz geliyor, çok teşekkürler. Formun altına KVKK metni ekleyebilir miyiz?\n\nDyt. Deniz'},
+ {f:'Emre Koç',a:'emre@kocotomotiv.com',s:'Mobil görünüm taslağı',b:'Merhaba,\n\nMobil taslağa baktık, eski siteye göre çok daha düzenli. Araç listesi sayfasında filtreler de olsun istiyoruz.\n\nEmre Koç'},
+ {f:'Demir',a:'demir@fittrack.app',s:'Onboarding ekranları',b:'Merhaba {me},\n\nOnboarding ekranlarını ekiple inceledik, yine harika bir iş çıkarmışsın. Kullanıcı testine bu hafta başlıyoruz, sonuçları paylaşacağım.\n\nTeşekkürler,\nDemir'}
+];
+const MAUTO=['Teşekkürler {me} Hanım, kolay gelsin.','Harika, bekliyorum. İyi çalışmalar.','Çok teşekkürler, ekibe de ilettim.','Süper, haberinizi bekliyorum 🙏'];
+let mFolder='in',mSel=null,mCompose=false;
+const myMail=()=>(myName().toLowerCase().replace(/[^a-zçğıöşü]/g,'').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u')||'burcu')+'@studio.com';
+function addMail(t,hist){const M=S.mail,q=MAILS[M.k%MAILS.length];M.k++;const m={id:uid(),f:q.f,a:q.a,s:q.s,b:q.b,t:Math.round(t),read:hist,star:Math.random()<.15,at:q.at||[],th:[]};if(hist&&q.r){const rt=t+rnd(20,180)*60e3;if(rt<Date.now()-10*60e3)m.th.push({me:1,b:q.r,t:Math.round(rt)})}M.list.push(m)}
+function mailInit(){
+  S.mail=S.mail||{list:[],k:0};const M=S.mail,t0=dk(Date.now());if(M.day===t0)return;
+  if(!M.day){for(let i=0;i<11;i++){const d=6-Math.floor(i/2);addMail(dayAt(d,9,0)+rnd(0,9*60)*60e3,true)}}
+  const n=2+Math.floor(Math.random()*2);for(let i=0;i<n;i++)addMail(dayAt(0,9,0)+rnd(0,9*60)*60e3,false);
+  M.day=t0;M.list.sort((a,b)=>b.t-a.t);M.list=M.list.slice(0,70);M.last=M.last||Date.now();save();
+}
+const fillMe=s=>String(s).replace(/\{me\}/g,myName());
+function mailTick(){if(!S.mail)return;const M=S.mail,now=Date.now();if(!M.last){M.last=now;return}M.list.filter(m=>!m.sent&&m.t>M.last&&m.t<=now).forEach(m=>{notify('📧 Yeni e-posta: '+m.f+' — '+m.s);log('E-posta alındı: '+m.f+' · '+m.s)});M.last=now;mailBadge();if($('#v-eposta').classList.contains('on'))renderMail()}
+function mailBadge(){if(!S.mail)return;const now=Date.now(),n=S.mail.list.filter(m=>!m.sent&&!m.read&&m.t<=now).length;$('#eBdg').textContent=n||''}
+function renderMail(){
+  const now=Date.now(),M=S.mail,vis=M.list.filter(m=>m.t<=now);
+  const L=mFolder==='in'?vis.filter(m=>!m.sent):mFolder==='sent'?vis.filter(m=>m.sent||m.th.some(x=>x.me&&x.t<=now)):vis.filter(m=>m.star);
+  const nIn=vis.filter(m=>!m.sent&&!m.read).length;
+  $('#mfIn').innerHTML='📥 Gelen Kutusu'+(nIn?`<em>${nIn}</em>`:'');
+  ['in','sent','star'].forEach(k=>$('#mf'+{in:'In',sent:'Sent',star:'Star'}[k]).classList.toggle('on',mFolder===k));
+  $('#mList').innerHTML=L.length?L.map(m=>{const last=[...m.th].filter(x=>x.t<=now).pop();return`<div class="ml ${m.read?'':'nw'} ${m.id===mSel&&!mCompose?'on':''}" data-ml="${m.id}"><div class="mt"><b>${esc(m.sent?'Kime: '+m.a:m.f)}</b><small>${tago(last?last.t:m.t)}</small></div><div class="ms">${m.star?'⭐ ':''}${m.th.length?'Re: ':''}${esc(m.s)}</div><div class="mp">${esc(fillMe(last?last.b:m.b).replace(/\s+/g,' ').slice(0,90))}</div>${m.at.length?'<span class="mat">📎 '+m.at.length+'</span>':''}</div>`}).join(''):'<div class="empty" style="padding:20px">Bu klasörde e-posta yok.</div>';
+  const R=$('#mRead');
+  if(mCompose){R.innerHTML=`<form id="mcf" class="mcf"><h3>Yeni E-posta</h3><input name="to" placeholder="Kime (ör. musteri@firma.com)" required><input name="s" placeholder="Konu" required><textarea name="b" rows="12" required>Merhaba,\n\n\n\nSaygılarımla,\n${esc(myName())}</textarea><div class="row"><button class="btn">Gönder</button><button type="button" class="btn gh" id="mcx">Vazgeç</button></div></form>`;$('#mcx').onclick=()=>{mCompose=false;renderMail()};$('#mcf').onsubmit=e=>{e.preventDefault();const f=e.target;M.list.unshift({id:uid(),sent:1,f:myName(),a:f.to.value.trim(),s:f.s.value.trim(),b:f.b.value,t:Date.now(),read:true,star:false,at:[],th:[]});mCompose=false;mFolder='sent';mSel=M.list[0].id;log('E-posta gönderildi: '+f.s.value.trim());save();toast('E-posta gönderildi');renderMail()};return}
+  const m=M.list.find(x=>x.id===mSel&&x.t<=now);
+  if(!m){R.innerHTML='<div class="empty" style="padding:40px;text-align:center">Okumak için bir e-posta seç.</div>';return}
+  if(!m.read){m.read=true;save();mailBadge()}
+  const msg=(who,addr,t,b,me)=>`<div class="mm ${me?'me':''}"><div class="mh2"><div class="av" style="width:38px;height:38px;${me?'background:linear-gradient(135deg,#f472b6,#fb923c)':''}">${esc(inits(who))}</div><div><b>${esc(who)}</b> <small>&lt;${esc(addr)}&gt;</small><br><small>${me?'Kime: '+esc(m.a):'Kime: '+esc(myMail())}</small></div><span class="sp" style="flex:1"></span><small>${new Date(t).toLocaleString('tr-TR',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</small></div><div class="mb">${esc(fillMe(b))}</div></div>`;
+  R.innerHTML=`<div class="mrh"><h2>${esc(m.s)}</h2><button class="btn gh sm" id="mStar">${m.star?'⭐ Yıldızlı':'☆ Yıldızla'}</button></div>`+(m.sent?msg(myName(),myMail(),m.t,m.b,1):msg(m.f,m.a,m.t,m.b,0))+(m.at.length?`<div class="matt">${m.at.map(([n,s])=>`<span data-att="${esc(n)} · ${esc(s)}">📎 ${esc(n)} <small>${esc(s)}</small></span>`).join('')}</div>`:'')+m.th.filter(x=>x.t<=now).map(x=>x.me?msg(myName(),myMail(),x.t,x.b,1):msg(m.f,m.a,x.t,x.b,0)).join('')+`<form class="mrf" id="mrf"><textarea placeholder="${esc(m.sent?m.a:m.f)} kişisine yanıt yaz…" rows="4"></textarea><div class="row"><button class="btn">↩ Yanıtla</button></div></form>`;
+  $('#mStar').onclick=()=>{m.star=!m.star;save();renderMail()};
+  R.querySelectorAll('[data-att]').forEach(a=>a.onclick=()=>toast('📎 '+a.dataset.att));
+  $('#mrf').onsubmit=e=>{e.preventDefault();const v=e.target.querySelector('textarea').value.trim();if(!v)return;m.th.push({me:1,b:v,t:Date.now()});log('E-postaya yanıt verildi: '+(m.sent?m.a:m.f));save();renderMail();
+    if(!m.sent&&Math.random()<.6){const id=m.id;setTimeout(()=>{const x=S.mail.list.find(y=>y.id===id);if(!x)return;x.th.push({me:0,b:one(MAUTO),t:Date.now()});x.read=false;save();notify('📧 '+x.f+' yanıt verdi');mailBadge();if($('#v-eposta').classList.contains('on'))renderMail()},rnd(60,180)*1000)}};
+  R.scrollTop=0;
+}
+$('#mList').onclick=e=>{const c=e.target.closest('[data-ml]');if(c){mSel=c.dataset.ml;mCompose=false;renderMail()}};
+[['In','in'],['Sent','sent'],['Star','star']].forEach(([a,b])=>$('#mf'+a).onclick=()=>{mFolder=b;mCompose=false;renderMail()});
+$('#mNewBtn').onclick=()=>{mCompose=true;renderMail()};
+const FT={web:[['brief.pdf','pdf'],['site-haritasi.pdf','pdf'],['anasayfa-tasarim.fig','fig'],['mobil-tasarim.fig','fig'],['renk-paleti.png','img'],['gorseller.zip','zip'],['icerik-metinleri.docx','doc'],['index.html','code'],['style.css','code']],logo:[['brief.pdf','pdf'],['logo-eskizler.pdf','pdf'],['logo-final.svg','svg'],['logo-final.png','img'],['renk-kodlari.pdf','pdf'],['kartvizit.pdf','pdf']],sosyal:[['icerik-plani.xlsx','xls'],['gonderi-01.png','img'],['gonderi-02.png','img'],['gonderi-03.png','img'],['story-seti.zip','zip'],['sablonlar.fig','fig']],ui:[['akis-diyagrami.pdf','pdf'],['wireframe.fig','fig'],['ui-kit.fig','fig'],['ikon-seti.zip','zip'],['ekranlar.fig','fig'],['prototip-linki.txt','txt']],afis:[['brief.pdf','pdf'],['afis-a3.pdf','pdf'],['afis-kare.png','img'],['afis-story.png','img'],['baskiya-hazir.pdf','pdf']]};
+const FI={pdf:'📕',fig:'🎨',img:'🖼️',zip:'🗜️',code:'🧩',svg:'✒️',xls:'📊',doc:'📝',txt:'📄',other:'📄'};
+const hsh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
+const fmtSz=b=>b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
+const SZR={pdf:[2e5,3e6],fig:[5e6,4e7],img:[3e5,4e6],zip:[1e7,9e7],code:[4e3,4e4],svg:[2e4,8e4],xls:[3e4,2e5],doc:[5e4,3e5],txt:[300,1500]};
+const ftype=k=>/Logo/.test(k)?'logo':/Sosyal/.test(k)?'sosyal':/UI|Mobil/.test(k)?'ui':/Afiş/.test(k)?'afis':'web';
+const extIc=n=>{const e=n.split('.').pop().toLowerCase();return{pdf:'pdf',fig:'fig',png:'img',jpg:'img',jpeg:'img',gif:'img',webp:'img',zip:'zip',rar:'zip',html:'code',css:'code',js:'code',svg:'svg',xlsx:'xls',xls:'xls',csv:'xls',doc:'doc',docx:'doc',txt:'txt'}[e]||'other'};
+let fSel=null,fQ='';
+function projFiles(p){
+  const h=hsh(p.id+p.name),base=FT[ftype(p.kind)];const n=p.stage===3?base.length:Math.max(2,Math.round(base.length*(.3+(p.progress||0)/140)));
+  const end=p.doneAt||Date.now()-2*3600e3,start=end-(5+h%9)*864e5,P=['me','ahmet','buse','ilgaz'];
+  const out=base.slice(0,n).map(([nm,ic],i)=>{const hh=hsh(p.id+nm),[a,b]=SZR[ic];return{n:nm,ic,sz:fmtSz(a+(hh%1000)/1000*(b-a)),by:hh%3===0?P[hh%4]:(p.by||'me'),t:Math.round(start+(end-start)*(i+1)/(n+1))}});
+  if(p.stage===3){const hh=hsh(p.id+'teslim');out.push({n:'teslim-paketi.zip',ic:'zip',sz:fmtSz(2e7+hh%6e7),by:p.by||'me',t:p.doneAt,fin:1},{n:'kaynak-dosyalar.zip',ic:'zip',sz:fmtSz(4e7+hh%9e7),by:p.by||'me',t:p.doneAt-6e5,fin:1},{n:'kullanim-kilavuzu.pdf',ic:'pdf',sz:fmtSz(3e5+hh%9e5),by:p.by||'me',t:p.doneAt-12e5,fin:1})}
+  return[...out,...((S.files&&S.files[p.id])||[])].sort((a,b)=>b.t-a.t);
+}
+function renderFiles(){
+  const P=[...S.projects].sort((a,b)=>(a.stage===3)-(b.stage===3)||(b.doneAt||0)-(a.doneAt||0)).filter(p=>!fQ||(p.name+' '+p.client).toLowerCase().includes(fQ));
+  if(!fSel||!S.projects.find(p=>p.id===fSel))fSel=P[0]&&P[0].id;
+  $('#fList').innerHTML=P.map(p=>`<div class="fl ${p.id===fSel?'on':''}" data-fp="${p.id}"><span class="fdot" style="background:${esc(p.color)}">📁</span><div><b>${esc(p.client)}</b><small>${esc(p.name)}</small></div>${p.stage===3?'<em class="fdone">Teslim</em>':`<em>${projFiles(p).length}</em>`}</div>`).join('')||'<div class="empty">Sonuç yok.</div>';
+  const p=S.projects.find(x=>x.id===fSel);if(!p){$('#fMain').innerHTML='';return}
+  const F=projFiles(p),fin=F.filter(f=>f.fin),rest=F.filter(f=>!f.fin);
+  const row=f=>`<div class="fr" data-fn="${esc(f.n)} · ${esc(f.sz)}"><span class="fic">${FI[f.ic]||'📄'}</span><b>${esc(f.n)}</b><span>${esc(f.sz)}</span><span>${esc(ownerName(f.by))} yükledi</span><span>${f.t?when(f.t):''}</span></div>`;
+  $('#fMain').innerHTML=`<div class="fh"><div><small>Projeler / ${esc(p.client)}</small><h3>${esc(p.name)}</h3><small>${esc(p.kind)} · 👤 ${esc(ownerName(p.by))} · ${p.stage===3?'✅ '+esc(ownerName(p.by))+' tarafından teslim edildi':STAGES[p.stage]+' · %'+p.progress}</small></div><label class="btn">⬆ Dosya Yükle<input type="file" id="fUp" multiple hidden></label></div>`+(fin.length?`<div class="fsec">📦 Teslim Klasörü</div><div class="ftab fin">${fin.map(row).join('')}</div>`:'')+`<div class="fsec">📂 Çalışma Dosyaları <small>${rest.length} dosya</small></div><div class="ftab">${rest.map(row).join('')}</div>`;
+  $('#fUp').onchange=e=>{const fs=[...e.target.files];if(!fs.length)return;S.files=S.files||{};S.files[p.id]=S.files[p.id]||[];fs.forEach(f=>S.files[p.id].push({n:f.name,ic:extIc(f.name),sz:fmtSz(f.size),by:'me',t:Date.now()}));log(fs.length+' dosya yüklendi: '+p.client);save();toast(fs.length+' dosya yüklendi');renderFiles()};
+}
+$('#fList').onclick=e=>{const c=e.target.closest('[data-fp]');if(c){fSel=c.dataset.fp;renderFiles()}};
+$('#fMain').onclick=e=>{const r=e.target.closest('[data-fn]');if(r)toast('📄 '+r.dataset.fn)};
+$('#fSearch').oninput=e=>{fQ=e.target.value.toLowerCase().trim();renderFiles()};
+let repW=0;
+function weekRange(off){const d=new Date();d.setHours(0,0,0,0);const a=new Date(d);a.setDate(d.getDate()-((d.getDay()+6)%7)+off*7);const b=new Date(a);b.setDate(a.getDate()+7);return[a,b]}
+function renderReport(){
+  const[a,b]=weekRange(repW),A=a.getTime(),B=b.getTime(),now=Date.now(),inW=t=>t>=A&&t<B&&t<=now;
+  const days=[];for(let i=0;i<7;i++){const d=new Date(a);d.setDate(a.getDate()+i);days.push(d)}
+  const ses={},auto={},ak=(S.groups&&S.groups.akis&&S.groups.akis.msgs)||[];
+  S.sessions.forEach(s=>{if(inW(s.s)){const k=dk(s.s);ses[k]=(ses[k]||0)+(s.e-s.s)}});
+  ak.forEach(m=>{if(m.f==='me'&&m.auto&&inW(m.t)){const k=dk(m.s);auto[k]=(auto[k]||0)+(m.t-m.s)}});
+  const hrsD=k=>Math.max(ses[k]||0,auto[k]||0);
+  const tot=days.reduce((s,d)=>s+hrsD(dk(d)),0);
+  const done=S.projects.filter(p=>p.stage===3&&p.doneAt&&inW(p.doneAt)).sort((x,y)=>x.doneAt-y.doneAt),mine=done.filter(p=>!p.by||p.by==='me');
+  const chatN=S.chats.reduce((s,c)=>s+c.msgs.filter(m=>inW(m.t)).length,0),mailN=(S.mail?S.mail.list:[]).filter(m=>inW(m.t)).length+(S.mail?S.mail.list:[]).reduce((s,m)=>s+m.th.filter(x=>inW(x.t)).length,0);
+  const hoN=ak.filter(m=>m.f==='me'&&m.ho&&inW(m.t)).length,reqN=allReqs().filter(r=>inW(r.t)).length;
+  const act=S.projects.filter(p=>p.stage<3&&(!p.by||p.by==='me'));
+  const last=new Date(B-1);
+  $('#repBody').innerHTML=`<div class="rep">
+  <div class="rh"><div><small>HAFTALIK ÇALIŞMA RAPORU</small><h2>${a.toLocaleDateString('tr-TR',{day:'numeric',month:'long'})} – ${last.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}</h2><p>${esc(myName())} · ${esc(S.profile.role)} · ${esc(S.profile.studio)}</p></div><div class="rlogo">${esc(S.profile.studio[0]||'S')}</div></div>
+  <div class="rk"><div><small>Toplam Mesai</small><b>${hrs(tot)}</b><span>${days.filter(d=>hrsD(dk(d))>0).length} gün çalışıldı</span></div><div><small>Tamamlanan Proje</small><b>${mine.length}</b><span>Ekip toplamı: ${done.length}</span></div><div><small>Müşteri İletişimi</small><b>${chatN+mailN}</b><span>${chatN} mesaj · ${mailN} e-posta</span></div><div><small>Mesai Devri</small><b>${hoN}</b><span>${reqN} yeni talep</span></div></div>
+  <h4>Günlük Çalışma</h4><table class="rt"><tr><th>Gün</th><th>Mesai</th><th>Tamamlanan</th></tr>${days.map(d=>{const k=dk(d),dn=done.filter(p=>dk(p.doneAt)===k);return`<tr><td>${d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'short'})}</td><td>${hrsD(k)?hrs(hrsD(k)):'—'}</td><td>${dn.length?dn.map(p=>esc(p.name)+' <small>('+esc(ownerName(p.by))+')</small>').join(', '):'—'}</td></tr>`}).join('')}</table>
+  <h4>Tamamlanan Projeler</h4>${done.length?`<table class="rt"><tr><th>Proje</th><th>Müşteri</th><th>Teslim</th><th>Tamamlayan</th></tr>${done.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.client)}</td><td>${new Date(p.doneAt).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}</td><td>${esc(ownerName(p.by))}</td></tr>`).join('')}</table>`:'<p class="rnone">Bu hafta teslim edilen proje yok.</p>'}
+  <h4>Devam Eden Projelerim</h4>${act.length?act.map(p=>`<div class="rpg"><div><b>${esc(p.name)}</b><small>${esc(p.client)} · ${STAGES[p.stage]}${p.due?' · Teslim: '+new Date(p.due).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):''}</small></div><div class="rbar"><i style="width:${p.progress}%"></i></div><span>%${p.progress}</span></div>`).join(''):'<p class="rnone">Devam eden proje yok.</p>'}
+  <div class="rf">Bu rapor ${esc(S.profile.studio)} çalışma paneli tarafından ${new Date().toLocaleString('tr-TR',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'})} tarihinde oluşturulmuştur.</div></div>`;
+}
+$('#repPrev').onclick=()=>{repW--;renderReport()};$('#repNext').onclick=()=>{if(repW<0){repW++;renderReport()}};$('#repPrint').onclick=()=>window.print();
+
+mailInit();mailBadge();setInterval(()=>{mailInit();mailTick()},30000);
 renderProfile();loadSet();renderKan();renderPanel();
 $('#bgIn').value=D().bg;
 if(!S.palette)gen();else renderPal();
