@@ -118,6 +118,7 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 .kc .ft span{flex:1;font-size:11px;color:var(--mute)}
 .kc .ft button{padding:3px 7px;border-radius:6px;color:var(--mute);font-size:12px}
 .kc .ft button:hover{background:var(--line);color:#fff}
+.kc .own{font-size:11.5px;margin-top:7px;color:#c8ccd6}.kc .own.dn{color:var(--ok);font-weight:500}
 .kc input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc);margin-top:8px;height:auto}
 .des{display:grid;grid-template-columns:190px 1fr 240px;gap:14px;height:100%}
 .tools{display:flex;flex-direction:column;gap:6px}
@@ -292,7 +293,7 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
   </section>
 
   <section class="view" id="v-projeler">
-    <div class="tb"><button class="btn" id="newPr">+ Yeni Proje</button><span class="st">Kartları ◀ ▶ ile aşamalar arasında taşı, ilerlemeyi çubuktan ayarla.</span></div>
+    <div class="tb"><button class="btn" id="newPr">+ Yeni Proje</button><span class="st" id="prStat"></span></div>
     <div class="kan" id="kan"></div>
   </section>
 
@@ -419,7 +420,7 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
     <div><label>Proje Adı</label><input name="name" required placeholder="ör. Kurumsal Web Sitesi"></div>
     <div><label>Müşteri</label><input name="client" placeholder="ör. Mavi Kafe"></div>
     <div class="g2"><div><label>Teslim Tarihi</label><input type="date" name="due"></div><div><label>Etiket Rengi</label><input type="color" name="color" value="#7c5cff"></div></div>
-    <div><label>Tür</label><select name="kind"><option>Web Sitesi</option><option>Logo &amp; Kimlik</option><option>Sosyal Medya</option><option>UI / Mobil Uygulama</option><option>Afiş / Baskı</option></select></div>
+    <div class="g2"><div><label>Sorumlu</label><select name="by"><option value="me">Ben</option><option value="ahmet">Ahmet</option><option value="buse">Buse</option><option value="ilgaz">Ilgaz</option></select></div><div><label>Tür</label><select name="kind"><option>Web Sitesi</option><option>Logo &amp; Kimlik</option><option>Sosyal Medya</option><option>UI / Mobil Uygulama</option><option>Afiş / Baskı</option><option>Landing Page</option><option>E-ticaret Sitesi</option></select></div></div>
     <div class="row" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn gh" id="prCancel">Vazgeç</button><button class="btn" value="ok">Oluştur</button></div>
   </form>
 </dialog>
@@ -526,7 +527,7 @@ function renderPanel(){
   if(up){const n=Math.round((new Date(up.due)-new Date(today()))/864e5);$('#sDue').textContent=up.name;$('#sDueS').textContent=n<0?Math.abs(n)+' gün gecikti':n===0?'Bugün':n+' gün kaldı'}
   else{$('#sDue').textContent='—';$('#sDueS').textContent=''}
   renderTasks();renderActs();if(window.chart)chart($('#dChart'),7);if(S.chats)renderDashChats();
-  $('#prList').innerHTML=act.length?act.slice(0,5).map(p=>`<div class="pr"><div class="sw" style="background:${esc(p.color)}"></div><div><b>${esc(p.name)}</b><small>${esc(p.client)} · ${STAGES[p.stage]}</small><div class="bar"><i style="width:${p.progress}%"></i></div></div><small>%${p.progress}</small></div>`).join(''):'<div class="empty">Aktif proje yok.</div>';
+  $('#prList').innerHTML=act.length?act.slice(0,5).map(p=>`<div class="pr"><div class="sw" style="background:${esc(p.color)}"></div><div><b>${esc(p.name)}</b><small>${esc(p.client)} · ${STAGES[p.stage]} · 👤 ${esc(ownerName(p.by))}</small><div class="bar"><i style="width:${p.progress}%"></i></div></div><small>%${p.progress}</small></div>`).join(''):'<div class="empty">Aktif proje yok.</div>';
 }
 function renderTasks(){
   $('#tasks').innerHTML=S.tasks.length?S.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-id="${t.id}" ${t.done?'checked':''}><span>${esc(t.text)}</span><button class="x" data-del="${t.id}">✕</button></div>`).join(''):'<div class="empty">Görev yok, yeni bir tane ekle.</div>';
@@ -540,22 +541,24 @@ function addTask(){const v=$('#taskIn').value.trim();if(!v)return;S.tasks.unshif
 $('#taskAdd').onclick=addTask;$('#taskIn').onkeydown=e=>{if(e.key==='Enter')addTask()};
 function renderActs(){const AC=S.activity.filter(a=>!BL.test(a.text));$('#acts').innerHTML=AC.length?AC.slice(0,12).map(a=>`<div class="act"><i></i><div>${esc(a.text)}<small>${ago(a.t)}</small></div></div>`).join(''):'<div class="empty">Henüz etkinlik yok.</div>'}
 
+function ownerName(b){return!b||b==='me'?myName():(GM[b]?GM[b].n:b)}
 function renderKan(){
+  const D=S.projects.filter(p=>p.stage===3),mine=D.filter(p=>!p.by||p.by==='me').length;$('#prStat').textContent=`Toplam ${S.projects.length} proje · ${D.length} teslim edildi · ${mine} tanesi ${myName()} tarafından bitirildi`;
   $('#kan').innerHTML=STAGES.map((s,i)=>{
-    const ps=S.projects.filter(p=>p.stage===i);
-    return`<div class="col"><h4>${s}<em>${ps.length}</em></h4>${ps.map(p=>`<div class="kc" style="border-left-color:${esc(p.color)}"><b>${esc(p.name)}</b><small>${esc(p.client)} · ${esc(p.kind)}</small><input type="range" min="0" max="100" value="${p.progress}" data-pg="${p.id}"><div class="ft"><span>${p.due?'📅 '+new Date(p.due).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):''} · %${p.progress}</span>${i>0?`<button data-mv="${p.id}" data-d="-1">◀</button>`:''}${i<3?`<button data-mv="${p.id}" data-d="1">▶</button>`:''}<button data-rm="${p.id}">✕</button></div></div>`).join('')||'<div class="empty">Boş</div>'}</div>`;
+    const ps=S.projects.filter(p=>p.stage===i).sort((a,b)=>i===3?(b.doneAt||0)-(a.doneAt||0):(a.due||'').localeCompare(b.due||''));
+    return`<div class="col"><h4>${s}<em>${ps.length}</em></h4>${ps.map(p=>`<div class="kc" style="border-left-color:${esc(p.color)}"><b>${esc(p.name)}</b><small>${esc(p.client)} · ${esc(p.kind)}</small>${p.stage===3?`<div class="own dn">✅ ${esc(ownerName(p.by))} tarafından bitirildi${p.doneAt?' · '+new Date(p.doneAt).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):''}</div>`:`<div class="own">👤 ${esc(ownerName(p.by))}</div>`}<input type="range" min="0" max="100" value="${p.progress}" data-pg="${p.id}"><div class="ft"><span>${p.due?'📅 '+new Date(p.due).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):''} · %${p.progress}</span>${i>0?`<button data-mv="${p.id}" data-d="-1">◀</button>`:''}${i<3?`<button data-mv="${p.id}" data-d="1">▶</button>`:''}<button data-rm="${p.id}">✕</button></div></div>`).join('')||'<div class="empty">Boş</div>'}</div>`;
   }).join('');
 }
 $('#kan').onclick=e=>{
   const m=e.target.closest('[data-mv]'),r=e.target.closest('[data-rm]');
-  if(m){const p=S.projects.find(p=>p.id===m.dataset.mv);p.stage+=+m.dataset.d;if(p.stage===3)p.progress=100;log('"'+p.name+'" '+STAGES[p.stage]+' aşamasına taşındı');renderKan()}
+  if(m){const p=S.projects.find(p=>p.id===m.dataset.mv);p.stage+=+m.dataset.d;if(p.stage===3){p.progress=100;p.doneAt=Date.now();p.by=p.by||'me';log('"'+p.name+'" '+ownerName(p.by)+' tarafından bitirildi')}else{delete p.doneAt;log('"'+p.name+'" '+STAGES[p.stage]+' aşamasına taşındı')}renderKan();renderPanel()}
   if(r){const p=S.projects.find(p=>p.id===r.dataset.rm);if(confirm('"'+p.name+'" silinsin mi?')){S.projects=S.projects.filter(x=>x!==p);log('Proje silindi: '+p.name);renderKan()}}
 };
 $('#kan').oninput=e=>{const g=e.target.dataset.pg;if(!g)return;const p=S.projects.find(p=>p.id===g);p.progress=+e.target.value;e.target.nextElementSibling.querySelector('span').textContent=(p.due?'📅 '+new Date(p.due).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):'')+' · %'+p.progress;save()};
 $('#kan').onchange=e=>{const g=e.target.dataset.pg;if(g){const p=S.projects.find(p=>p.id===g);log('"'+p.name+'" ilerleme %'+p.progress)}};
 $('#newPr').onclick=()=>{$('#prForm').reset();$('#prForm').due.value=addDays(7);$('#prDlg').showModal()};
 $('#prCancel').onclick=()=>$('#prDlg').close();
-$('#prForm').onsubmit=()=>{const f=$('#prForm');S.projects.push({id:uid(),name:f.name.value.trim(),client:f.client.value.trim()||'Müşteri',kind:f.kind.value,due:f.due.value,stage:0,color:f.color.value,progress:0});log('Yeni proje oluşturuldu: '+f.name.value.trim());renderKan();toast('Proje oluşturuldu')};
+$('#prForm').onsubmit=()=>{const f=$('#prForm');S.projects.push({id:uid(),name:f.name.value.trim(),client:f.client.value.trim()||'Müşteri',kind:f.kind.value,due:f.due.value,stage:0,color:f.color.value,progress:0,by:f.by.value});log('Yeni proje oluşturuldu: '+f.name.value.trim());renderKan();toast('Proje oluşturuldu')};
 
 const cv=$('#cv'),ctx=cv.getContext('2d');
 const IMG={};
@@ -1228,7 +1231,7 @@ window.applyState=d=>{
   sel=null;renderProfile();loadSet();renderKan();renderPanel();$('#bgIn').value=D().bg;
   if(!S.palette)gen();else renderPal();
   code.value=S.code||'';upd();tSel=S.tpl||0;SNIP=TPLS[tSel].c;renderTpls();
-  renderLayers();renderProps();draw();tick();chatEnsure();seedChats();reqEnsure();seedReqs();if(window.groupsInit)groupsInit();renderChats();renderNotifs();checkAlerts();if($('#v-takvim').classList.contains('on'))renderCal();
+  renderLayers();renderProps();draw();tick();projSeed();renderKan();renderPanel();chatEnsure();seedChats();reqEnsure();seedReqs();if(window.groupsInit)groupsInit();renderChats();renderNotifs();checkAlerts();if($('#v-takvim').classList.contains('on'))renderCal();
 };
 window.getState=()=>S;
 
@@ -1561,6 +1564,16 @@ $('#shUntil').onchange=()=>{if(S.shift){S.shift.until=$('#shUntil').value;save()
 function groupsInit(){seedGroups();if(!S.shift)syncMy(false);fillAuto();groupTick()}
 groupsInit();scheduleMuh();setInterval(()=>{seedGroups();groupTick()},30000);
 
+
+function projSeed(){
+  if(S.projV===2)return;
+  S.projects.forEach(p=>{if(!p.by)p.by='me';if(p.stage===3&&!p.doneAt)p.doneAt=Date.now()-2*864e5});
+  const C=['#7c5cff','#22d3ee','#f472b6','#fb923c','#34d399','#facc15','#60a5fa','#a78bfa','#f87171','#4ade80'];
+  const L=[['Kurumsal Web Sitesi','Aksoy İnşaat','Web Sitesi','me',3,-2],['Online Randevu Sitesi','Deniz Diyet','Web Sitesi','me',3,-4],['Portföy Sitesi','Ece Erdem Fotoğraf','Web Sitesi','me',3,-6],['E-ticaret Sitesi','Doğal Sabun Evi','E-ticaret Sitesi','me',3,-9],['Menü & Rezervasyon Sitesi','Bahçe Restoran','Web Sitesi','me',3,-12],['Kurs Tanıtım Sayfası','KodlaÖğren','Landing Page','buse',3,-5],['Otel Web Sitesi','Begonvil Otel','Web Sitesi','me',3,-15],['Klinik Web Sitesi','Arslan Diş Kliniği','Web Sitesi','me',3,-18],['Avukatlık Bürosu Sitesi','Şahin Hukuk','Web Sitesi','ilgaz',3,-8],['Uygulama Tanıtım Sayfası','Rota App','Landing Page','me',3,-20],['Butik Mağaza Sitesi','Nova Butik','E-ticaret Sitesi','me',3,-3],['Kahve Dükkanı Sitesi','Kahve Durak','Web Sitesi','ahmet',3,-11],['Emlak Web Sitesi','Yıldız Emlak','Web Sitesi','me',3,-24],['Spor Salonu Sitesi','FitZone','Web Sitesi','me',3,-27],['Çiçekçi E-ticaret Sitesi','Lale Çiçekçilik','E-ticaret Sitesi','me',3,-31],['Web Sitesi Yenileme','Koç Otomotiv','Web Sitesi','me',1,5,40],['Okul Web Sitesi','Çiçek Koleji','Web Sitesi','me',0,12,10],['Pastane E-ticaret Sitesi','Tatlı Köşe Pastanesi','E-ticaret Sitesi','me',2,2,85],['Mimarlık Ofisi Sitesi','Demir Mimarlık','Web Sitesi','buse',1,7,50],['Veteriner Kliniği Sitesi','Pati Klinik','Web Sitesi','ilgaz',0,10,20],['Dernek Web Sitesi','Kültür Derneği','Web Sitesi','me',1,6,60],['Teslimat Uygulaması Tanıtım Sayfası','HızlıPaket','Landing Page','ahmet',2,3,75]];
+  L.forEach(([n,c,k,by,st,off,pg],i)=>{if(S.projects.some(p=>p.name===n&&p.client===c))return;const d=new Date();d.setDate(d.getDate()+off);d.setHours(10+Math.floor(Math.random()*8),Math.floor(Math.random()*60),0,0);const o={id:uid(),name:n,client:c,kind:k,by,stage:st,color:C[i%C.length],progress:st===3?100:pg,due:dk(d)};if(st===3){o.doneAt=d.getTime();if(off>=-6)S.activity.push({t:o.doneAt,text:'"'+n+'" '+ownerName(by)+' tarafından bitirildi'})}S.projects.push(o)});
+  S.activity.sort((a,b)=>b.t-a.t);S.activity=S.activity.slice(0,30);S.projV=2;save();
+}
+projSeed();
 renderProfile();loadSet();renderKan();renderPanel();
 $('#bgIn').value=D().bg;
 if(!S.palette)gen();else renderPal();
