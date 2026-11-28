@@ -1431,10 +1431,10 @@ $('#msgs').addEventListener('submit',e=>{
 });
 
 const CONTACTS=[
- {id:'ahmet',name:'Ahmet',co:'Lavanta Kafe',pr:'Kurumsal Web Sitesi',c:'#7c5cff'},
- {id:'demir',name:'Demir',co:'FitTrack',pr:'Mobil Uygulama Arayüzü',c:'#fb923c'},
- {id:'buse',name:'Buse',co:'Nova Butik',pr:'Instagram Gönderi Seti',c:'#f472b6'},
- {id:'ilgaz',name:'Ilgaz',co:'Ilgaz Hukuk',pr:'Web Sitesi Yenileme',c:'#22d3ee'}
+ {id:'ahmet',name:'Ahmet',co:'Studio Ekibi',pr:'Junior Tasarımcı',c:'#7c5cff'},
+ {id:'demir',name:'Demir',co:'Studio',pr:'Proje Müdürü',c:'#fb923c'},
+ {id:'buse',name:'Buse',co:'Studio Ekibi',pr:'Sosyal Medya Tasarımcısı',c:'#f472b6'},
+ {id:'ilgaz',name:'Ilgaz',co:'Studio Ekibi',pr:'Frontend Stajyeri',c:'#22d3ee'}
 ];
 function meName(){return S.profile.name&&S.profile.name!=='Tasarımcı'?S.profile.name:'Burcu'}
 const pick1=a=>a[Math.floor(Math.random()*a.length)];
@@ -1448,75 +1448,87 @@ const fillT=(s,x)=>String(s).replace(/\{fn\}/g,x.fn).replace(/\{hit\}/g,x.hit).r
 const ROUNDS={
  demir:[
   [[0,'günaydın burcu, dashboard ekranlarını ekibe gösterdim'],[0,'genel olarak beğenildi, birkaç not var akşam atarım'],[1,'günaydın müdürüm tamamdır bekliyorum'],[0,'karanlık mod da istendi, bu hafta yetişir mi'],[1,'yetişir, perşembe atarım'],[0,'tamam']],
+  [[0,'burcucum ahmete figmada component mantığını sen gösterir misin'],[1,'tabi müdürüm, bugün öğleden sonra bakarız'],[0,'ilgaz da git konusunda zorlanıyomuş, ona da bi el at'],[1,'tamam ikisiyle de oturacağım'],[0,'sağol, sen olmasan bu ekip dağılır 😄']],
+  [[1,'müdürüm bi konu açmak istiyorum'],[0,'dinliyorum burcucum'],[1,'buse yine mesaiyi geç devraldı, bu hafta 3. oldu'],[1,'ilgaz her seferinde onu bekliyo, onun mesaisi uzuyo'],[0,'tamam not aldım'],[0,'sen ekip içinde düzeni sağla, tüm ekip için full yetki veriyorum sana'],[1,'tamam müdürüm, konuşacağım onunla']],
   [[0,'burcu notları attım mailine'],[0,'grafik renkleri biraz soluk kalmış, bi de kartlar arası boşluk fazla'],[1,'gördüm müdürüm, renkleri canlandırıp boşlukları sıkılaştırırım'],[0,'bugün olur mu'],[1,'akşama atarım'],[0,'ok']],
+  [[1,'müdürüm buse bugün de devir notunu yazmadan çıkmış'],[0,'yine mi'],[1,'ahmet sabah neyin yarım kaldığını bilemedi'],[0,'sen ilet bana yeter ki, ben hallederim burcucum'],[0,'bu arada buseyle sen de birebir konuş, nasıl yapılacağını göster'],[1,'tamam müdürüm, yarın 15 dk ayırırım']],
   [[1,'müdürüm karanlık mod ekranları hazır linke ekledim'],[1,'📎 karanlik-mod-ekranlar.fig'],[0,'baktım, iyi olmuş'],[0,'sadece buton kontrastı düşük kalmış, erişilebilirlik testinden geçmez'],[1,'haklısınız, kontrastı artırıyorum'],[0,'tmm']],
-  [[1,'müdürüm bi konu açmak istiyorum'],[0,'dinliyorum'],[1,'nova butik tarafı sürekli geç dönüyor, buse hanım materyalleri zamanında atmıyor'],[1,'3 gündür fotoğrafları bekliyorum takvim kayıyor'],[0,'anladım, ben de bi yazayım'],[0,'sen de teslim tarihini yazılı olarak hatırlat, kayıt kalsın'],[1,'tamam müdürüm mail atıyorum']],
+  [[0,'burcu bu ay ekipte değerlendirme var'],[0,'senin görüşün benim için önemli, kim nasıl gidiyo'],[1,'ilgaz çok hızlı öğreniyo, ahmet iyi ama sabırsız, buse yetenekli ama düzensiz'],[0,'tam benim düşündüğüm'],[0,'buse için bi gelişim planı hazırlar mısın'],[1,'hazırlarım müdürüm']],
+  [[1,'müdürüm buse için gelişim planını attım'],[1,'📎 gelisim-plani.pdf'],[0,'okudum, çok net olmuş'],[0,'haftalık 15 dk birebir görüşme fikri iyi, başlat'],[1,'tamam pazartesiden itibaren']],
   [[0,'burcu sprint toplantısı yarın 10da'],[0,'onboarding ekranlarının durumunu anlatırsın'],[1,'tamam müdürüm, kısa bi sunum hazırlarım'],[0,'5 dk yeter uzatmayalım']],
+  [[1,'müdürüm buseyle konuştum'],[0,'nasıl geçti'],[1,'anladı galiba, alarmı erkene alacakmış'],[0,'güzel, takip et. bi daha olursa bana söyle'],[0,'ekibin başında sen varsın, gerisini dert etme'],[1,'tamam müdürüm']],
+  [[0,'burcu yarın sabah ben yokum, müşteri toplantısına sen gir'],[1,'tamam müdürüm, sunumu hazırlıyorum'],[0,'kararları sen ver, bana sonra özet geç'],[0,'tüm yetki sende'],[1,'anlaşıldı']],
+  [[1,'müdürüm toplantı iyi geçti, müşteri yeni modülü onayladı'],[1,'📎 toplanti-notlari.pdf'],[0,'süper burcucum'],[0,'notları ekiple de paylaş, işleri sen dağıt'],[1,'tamam, ahmet ve ilgaza bölüyorum']],
   [[0,'dünkü sunum iyiydi bu arada, ekip akışı net anladı'],[1,'teşekkür ederim müdürüm'],[0,'animasyonlar konusunda biraz daha sade olalım ama, geliştirici ekip zorlanır'],[1,'tamam sadeleştiririm']],
-  [[1,'müdürüm buse hanım yine metinleri göndermedi'],[1,'perşembe demişti bugün pazartesi oldu'],[0,'bu üçüncü oldu değil mi'],[1,'evet, her seferinde son gün'],[0,'tamam ben müşteriyle konuşacağım, sen o arada başka işe geç boş kalma'],[1,'tmm fittrack profil ekranına devam ediyorum']],
-  [[0,'burcu ikon setini geliştirici ekip istiyor'],[1,'hemen export alıyorum'],[1,'📎 ikon-seti.zip'],[1,'yükledim, isimlendirmeleri de düzenledim'],[0,'tamam iletiyorum'],[0,'düzenli olmuş 👍']],
-  [[0,'bu hafta kaç saat ayırabilirsin fittrack e'],[1,'yaklaşık 20 saat, diğer projeler de var'],[0,'biraz düşük, 25 yapabilir miyiz'],[1,'lavanta kafe teslimi var ama sabah erken başlarsam olur'],[0,'tamam öyle yapalım']],
+  [[1,'müdürüm buse bugün 40 dk geç devraldı, haber de vermedi'],[0,'yeter artık'],[0,'ben bugün kendisiyle konuşacağım'],[0,'sen ilet bana yeter ki, ben hallederim burcucum, sen kafanı yorma'],[1,'tamam müdürüm, teşekkür ederim']],
+  [[0,'burcu mesai saatleri konusunda ekibe bi duyuru yapar mısın'],[0,'devir 5 dk önce başlasın, herkes not yazsın'],[1,'tamam iş akışı grubuna yazıyorum'],[0,'benim adıma da yazabilirsin, full yetkin var']],
   [[0,'burcu profil ekranında yazı boyutları tutarsız'],[0,'başlıklar bazen 20 bazen 22'],[1,'kontrol ettim haklısınız, stil rehberine göre düzeltiyorum'],[0,'stil rehberini de bi güncelle bence'],[1,'olur bugün güncellerim']],
-  [[1,'müdürüm buse hanımla görüştünüz mü'],[0,'konuştum, bu hafta dosyaları eksiksiz atacağını söyledi'],[1,'umarım, yoksa cuma teslimi yetişmez'],[0,'yetişmezse yazılı olarak bildir, sorumluluk bizde kalmasın'],[1,'tamam']],
-  [[0,'yeni modül için fikrini almak istiyorum, perşembe 14:00 müsait misin'],[1,'müsaitim müdürüm'],[0,'linki takvime ekledim'],[0,'hazırlıklı gel, rakip uygulamalara da bi göz at'],[1,'tamam incelerim']],
+  [[0,'ahmet senin onayın olmadan müşteriye dosya göndermiş'],[1,'evet gördüm, logo eski versiyondu'],[0,'bundan sonra müşteriye giden her dosya senden geçsin'],[1,'tamam müdürüm ekibe söylüyorum'],[0,'sağol burcucum']],
+  [[0,'burcu ikon setini geliştirici ekip istiyor'],[1,'hemen export alıyorum'],[1,'📎 ikon-seti.zip'],[1,'yükledim, isimlendirmeleri de düzenledim'],[0,'tamam iletiyorum'],[0,'düzenli olmuş 👍']],
+  [[0,'burcucum bu hafta çok yoğundun, cuma öğleden sonra izinli say kendini'],[1,'çok teşekkür ederim müdürüm 🙂'],[0,'ama perşembe akşamına kadar devir notlarını eksiksiz bırak'],[1,'bırakırım']],
+  [[1,'müdürüm ilgaz bugün css grid i kendi başına çözdü'],[0,'oo güzel haber'],[1,'bence bi sonraki projede küçük bi sayfayı tek başına yapabilir'],[0,'sen uygun görüyosan ver, takibi sende'],[1,'tamam']],
+  [[0,'bu hafta kaç saat ayırabilirsin fittrack e'],[1,'yaklaşık 20 saat, ekibin işleri de var'],[0,'biraz düşük, 25 yapabilir miyiz'],[1,'ahmete biraz iş devredersem olur'],[0,'tamam öyle yapalım, kime ne vereceğine sen karar ver']],
+  [[0,'burcu buse yine geç mi devraldı bugün'],[1,'bugün 10 dk geç, ama haber verdi'],[0,'haber vermesi ilerleme 😄'],[0,'yine de takip et, bir sorun olursa bana ilet'],[1,'tamam müdürüm']],
   [[0,'onboarding ilk taslak nasıl gidiyor'],[1,'4 ekrandan 3 ü bitti, sonuncusu yarın'],[0,'tamam, kullanıcı testine cuma başlıyoruz geciktirme'],[1,'geciktirmem müdürüm']],
+  [[0,'yeni stajyer pazartesi başlıyo'],[0,'oryantasyonu sen yapar mısın burcucum, en iyi sen anlatırsın'],[1,'tabi müdürüm, bi eğitim dökümanı hazırlarım'],[0,'süpersin']],
   [[0,'test sonuçları geldi, kullanıcılar onboarding i sevmiş'],[0,'eline sağlık burcu, bu sefer gerçekten iyi iş çıkardın'],[1,'çok teşekkür ederim müdürüm'],[0,'şimdi ayarlar ekranına geçelim, brief i yarın atarım']],
-  [[0,'mesai devirlerini biraz daha detaylı yaz lütfen, ahmet dün zorlanmış'],[1,'tamam müdürüm, bundan sonra açık işleri tek tek yazarım'],[0,'süre bilgisini de ekle'],[1,'olur']],
-  [[1,'müdürüm buse hanım dosyaları attı sonunda'],[1,'ama yarısı eksik, logolar düşük çözünürlüklü'],[0,'of, tekrar iste'],[0,'eksik listeyi madde madde yaz ki tekrar sormasın'],[1,'listeyi hazırlayıp gönderiyorum']]],
- buse:[
-  [[0,'merhaba yeni sezon fotoğraflarını yükledim'],[0,'📎 urun-fotograflari.zip'],[1,'merhaba buse hanım aldım teşekkürler'],[1,'yalnız metinler gelmedi, onlar da lazım'],[0,'ay evet unuttum yarın atarım'],[1,'tamam yarın bekliyorum']],
-  [[1,'buse hanım metinleri bekliyorum hala'],[0,'çok özür dilerim bu hafta çok yoğunuz'],[0,'akşama kadar kesin atıyorum'],[1,'tamam ama cuma teslimi için bugün almam lazım'],[0,'anladım tamam']],
-  [[1,'buse hanım akşam oldu metinler gelmedi'],[0,'ekip yazıyor hala, son kontrol yapılıyo'],[1,'teslimi pazartesiye kaydırmam gerekecek o zaman'],[0,'ya olmaz kampanya cuma başlıyo'],[1,'metinler olmadan sayfayı bitiremiyorum maalesef'],[0,'tamam 1 saate atıyorum söz']],
-  [[0,'attım metinleri'],[0,'📎 kampanya-metinleri.docx'],[1,'aldım teşekkürler, bu gece yerleştiririm'],[0,'çok teşekkürler kusura bakmayın gerçekten']],
-  [[1,'📎 gonderi-taslaklari.zip'],[1,'ilk 3 gönderinin taslağını attım bakabilir misiniz'],[0,'bayıldım, sadece ikincide yazı küçük'],[1,'tamam büyütürüm, onayı bugün verirseniz yarın paylaşıma hazır olur'],[0,'tamam akşama dönerim']],
-  [[1,'buse hanım onay bekliyorum'],[0,'ah pardon toplantıdaydım'],[0,'onaylıyorum hepsi tamam'],[1,'süper, story versiyonlarını da hazırlıyorum']],
-  [[0,'şefim nasılsınız'],[1,'iyiyim buse hanım siz nasılsınız'],[0,'iyiyiz, kampanya görselleri çok ilgi gördü'],[0,'bu hafta satışlar arttı'],[1,'çok sevindim'],[1,'yalnız bundan sonraki işlerde materyalleri biraz daha erken alabilirsek çok rahatlarız'],[0,'haklısınız bu sefer erken atacağım söz']],
-  [[0,'vitrin afişi için ölçüleri atacaktım'],[0,'unuttum yarın atarım'],[1,'buse hanım bu ikinci kez oluyor, baskıcıya pazartesi vermemiz lazım'],[0,'tamam şimdi ölçüp atıyorum'],[0,'📎 vitrin-olculeri.pdf'],[1,'teşekkürler']],
-  [[1,'vitrin afişinin taslağını attım'],[0,'çok güzel olmuş 😍'],[0,'mağaza adını biraz büyütebilir miyiz'],[1,'tabi, baskıya hazır halini akşam atarım']],
-  [[1,'buse hanım yeni koleksiyon fotoğrafları ne zaman gelir'],[0,'fotoğrafçı hastalandı, 1 hafta gecikecek'],[1,'anladım, o zaman takvimi ona göre güncelliyorum'],[1,'yayın tarihi de 1 hafta kayar haberiniz olsun'],[0,'tamam sorun değil']],
-  [[0,'merhaba story boyutları da lazım bu arada'],[1,'onları geçen hafta sormuştum, siz gerek yok demiştiniz'],[0,'ay evet ama müdürümüz istedi'],[1,'tamam ekleriz ama ek iş olduğu için 1 gün ek süre gerekir'],[0,'olur anlaşıldı']],
-  [[1,'buse hanım logoların yüksek çözünürlüklü halleri lazım'],[1,'gönderdikleriniz 200px, baskıda bozulur'],[0,'elimizde başka yok ki'],[1,'o zaman vektör olarak yeniden çizebilirim ama ek süre olur'],[0,'tamam yapın lütfen']],
-  [[0,'kampanya cuma başlıyo, perşembe akşamına her şey hazır olur mu'],[1,'sizden gelecek son 2 görsel bugün gelirse olur'],[0,'öğleden sonra atarım'],[1,'tamam bekliyorum, gelmezse cuma sabaha kalır']],
-  [[0,'şefim attım görselleri'],[1,'saat 9 olmuş ama neyse 😅 teşekkürler'],[0,'çok özür dilerim yine geç oldu'],[1,'önemli değil, sabaha hazır ederim']]],
+  [[1,'müdürüm buse dosyaları attı ama yarısı eksik'],[0,'of'],[0,'eksik listeyi madde madde yaz, sen ilet bana gerisini ben hallederim'],[1,'listeyi hazırlıyorum']],
+  [[0,'mesai devirlerini biraz daha detaylı yazalım, ahmet dün zorlanmış'],[1,'tamam müdürüm, ekibe de şablon hazırladım'],[0,'süper, iş akışına sabitle'],[1,'sabitledim']],
+  [[0,'burcucum ekipte bi huzursuzluk var mı, ahmet biraz gergin gibi'],[1,'müşteri çok revizyon istiyo, ondan sıkıldı biraz'],[0,'anladım, sen onunla konuş, gerekirse müşteriyle ben görüşürüm'],[1,'tamam bugün konuşurum']]],
  ahmet:[
-  [[0,'şefim selam nasılsınız'],[1,'iyiyim ahmet bey siz nasılsınız'],[0,'iyiyiz. ana sayfaya baktım, renkler güzel ama menü kısmı kalabalık'],[1,'haklısınız, sadeleştirip 2 alternatif atayım'],[0,'olur öğlene yetişir mi'],[1,'yetişir']],
-  [[1,'ahmet bey alternatifleri mail attım'],[1,'📎 menu-alternatifler.pdf'],[0,'ikisi de olmamış ya'],[0,'ilk halini daha çok seviyordum aslında'],[1,'ama ilkinin kalabalık olduğunu siz söylemiştiniz'],[0,'biliyorum ama böyle de boş duruyo'],[1,'tamam ikisinin ortası bi versiyon deneyeyim'],[0,'olur']],
-  [[0,'şefim bi de logoyu büyütelim'],[1,'ahmet bey logo zaten mobilde menüyü itiyor, daha büyürse taşar'],[0,'ama görünmüyo hiç'],[1,'masaüstünde biraz büyütüp mobilde aynı bırakayım, öyle dengeli olur'],[0,'tamam deneyelim bakalım']],
-  [[0,'rezervasyon formuna telefon alanı da ekleyelim'],[0,'bi de doğum günü alanı olsun kampanya yaparız'],[1,'telefon tamam ama doğum günü için kişisel veri izni metni de eklemek gerekir'],[0,'gerek yok ya kim okuyo onu'],[1,'yasal olarak gerekli ahmet bey, sonra sorun çıkmasın'],[0,'peki tamam ekle o zaman']],
-  [[1,'ahmet bey bu 4. revizyon oldu'],[1,'anlaşmamızda 2 revizyon vardı, ek revizyonlar süreyi uzatıyor'],[0,'ama daha bitmedi ki'],[0,'beğenmediğim bi şeyi yayına mı alalım'],[1,'beğenmediğiniz bi şeyi yayına almayalım tabi, sadece takvimin 1 hafta kayacağını bilin istiyorum'],[0,'tamam anladım, son bi tur yapalım o zaman'],[1,'olur, son tur için tüm notları tek seferde atarsanız çok iyi olur']],
-  [[0,'notları attım'],[1,'aldım, 12 madde var 🙂'],[0,'hepsi küçük şeyler'],[1,'tamam yarın akşama hepsini hallederim']],
-  [[0,'şefim fotoğrafçı cuma gelemiyomuş'],[1,'o zaman galeri boş kalacak, geçici görsel koyalım mı'],[0,'stok fotoğraf olmasın ama, samimi durmuyo'],[1,'katılıyorum, telefondan çektiğiniz birkaç fotoğraf da olur başlangıç için'],[0,'akşam çekip atarım']],
-  [[0,'telefonla çektim attım'],[1,'gördüm ama ışık biraz karanlık'],[0,'ne yapayım akşam oldu'],[1,'yarın gündüz pencere kenarında çekerseniz çok daha iyi olur'],[0,'tamam yarın tekrar çekerim']],
-  [[1,'hakkımızda metinlerini yerleştirdim kontrol eder misiniz'],[0,'baktım açılış yılını 2019 yapalım'],[1,'düzelttim'],[0,'eşime de gösterdim çok beğendi'],[1,'çok sevindim']],
-  [[0,'şefim site ne zaman yayında'],[1,'son notlarınız ve fotoğraflar gelince 2 gün içinde'],[0,'ya geçen hafta da 2 gün demiştiniz'],[1,'geçen hafta fotoğraflar gelmemişti ahmet bey, onlar olmadan yayına alamıyorum'],[0,'tamam haklısın, kusura bakma sıkıştık biraz'],[1,'anlıyorum sorun değil, hızlandırmaya çalışırım']],
-  [[0,'menü fiyatları değişti yeni listeyi attım'],[1,'aldım akşama siteye işlerim'],[0,'eyvallah']],
-  [[0,'şefim instagram akışını siteye ekleyebilir miyiz'],[1,'eklenebilir ama siteyi biraz yavaşlatır'],[0,'olsun ekleyelim'],[1,'önerim sadece son 6 gönderiyi göstermek, hem şık hem hızlı olur'],[0,'tamam öyle yap']],
-  [[1,'fotoğrafları siteye koydum galeri çok güzel oldu'],[0,'az önce baktım harika olmuş'],[0,'gündüz çekmek iyi fikirmiş, haklıymışsın'],[1,'🙂 teşekkürler']],
-  [[0,'şefim bi şey soracaktım'],[1,'buyrun'],[0,'site yayına girdikten sonra küçük değişiklikleri kendim yapabilir miyim'],[1,'tabi, menü ve fiyatları panelden güncelleyebilirsiniz, kısa bi kılavuz atarım'],[0,'süper']],
-  [[0,'kılavuzu okudum ama fiyat güncellerken bi şey bozdum galiba'],[1,'bakıyorum'],[1,'bi alanı boş bırakmışsınız, düzelttim'],[0,'sağol şefim kusura bakma'],[1,'önemli değil 🙂']]],
+  [[0,'şefim selam, lavanta kafe ana sayfasını bitirdim bakar mısın'],[1,'baktım, genel olarak iyi ama menü çok kalabalık'],[1,'her şeyi aynı boyutta yapma, önemli olanı büyüt gerisini sadeleştir'],[0,'ama müşteri hepsi görünsün istedi'],[1,'görünsün ama hiyerarşi olsun, yoksa göz hiçbir yere odaklanmıyo'],[0,'tamam anladım tekrar düzenliyorum']],
+  [[0,'yeni halini attım'],[0,'📎 menu-alternatifler.pdf'],[1,'çok daha iyi 👍'],[1,'başlık ile metin arasındaki boşluğu 8 in katı yap, 13 px gibi garip değerler kullanma'],[0,'neden 8 in katı'],[1,'tutarlı bi ritim oluşuyo, geliştiriciler için de kolay. 8-16-24-32 diye git'],[0,'mantıklı, not aldım']],
+  [[0,'şefim logoyu büyütelim mi bence küçük kaldı'],[1,'mobilde menüyü itiyor, daha büyürse taşar'],[0,'ama görünmüyo hiç'],[1,'masaüstünde biraz büyüt mobilde aynı kalsın'],[0,'onu nasıl yapıyoduk'],[1,'css te @media (max-width: 768px) içine mobil boyutu yazıyorsun, dışarıda masaüstü kalıyo'],[0,'tamam deniyorum']],
+  [[0,'şefim bu revizyonu da ben mi yapıyorum'],[1,'evet bu proje senin, ben sadece kontrol ediyorum'],[0,'ama 4. revizyon bu, müşteri durmadan değiştiriyo'],[1,'biliyorum sinir bozucu ama sakin kal'],[1,'müşteriye "son tur için tüm notlarınızı tek mailde iletir misiniz" diye yaz'],[0,'tamam öyle yazıyorum']],
+  [[0,'şefim figmada component yaptım ama renk değişince hepsi değişmiyo'],[1,'renkleri direkt hex olarak vermişsin, style olarak tanımla'],[1,'sağ panelde renk kutusunun yanındaki 4 noktaya bas, create style de'],[0,'aaa şimdi oldu hepsi değişti'],[1,'işte böyle, bundan sonra her rengi style olarak kaydet']],
+  [[0,'bence bu buton yeşil olmalı'],[1,'markanın ana rengi mor ama, yeşil bu sayfada yabancı durur'],[0,'ama yeşil daha çok tıklanır diye okudum'],[1,'genel kural değil o, önemli olan kontrast. mor buton beyaz zeminde yeterince belirgin'],[0,'hmm yine de bi a/b testi yapalım bence'],[1,'olur, yayından sonra test ederiz, şimdilik mor kalsın'],[0,'peki']],
+  [[0,'şefim mesai devrini nasıl yazıyoduk tam'],[1,'önce bitenleri yaz, sonra yarım kalanları, en son not'],[1,'yarım kalanlarda hangi dosyada nerede bıraktığını mutlaka belirt, devralan aramasın'],[0,'tamam şablon gibi bi şey yapsam'],[1,'iyi fikir, iş akışı grubuna sabitleyelim']],
+  [[0,'şefim telefondan çektiğim fotoğraflar karanlık çıktı'],[1,'gündüz pencere kenarında çek, flaş kullanma'],[1,'sonra pozlamayı biraz aç, beyaz dengesini sıcak yap'],[0,'tamam yarın tekrar çekerim']],
+  [[0,'site ne zaman yayına girer sence'],[1,'fotoğraflar gelince 2 gün'],[0,'geçen hafta da 2 gün demiştin ama'],[1,'geçen hafta fotoğraflar gelmemişti ahmet, onlar olmadan olmaz'],[0,'tamam haklısın, bi gerildim kusura bakma'],[1,'sorun değil, sıkışınca söyle birlikte bakarız']],
+  [[0,'şefim commit mesajını nasıl yazmalıyım'],[1,'kısa ve ne yaptığını söyleyen bi cümle. "fix" diye bırakma'],[1,'mesela: "menü sayfasında mobil boşluklar düzeltildi"'],[0,'tamam bundan sonra öyle yazarım']],
+  [[0,'şefim instagram akışını siteye ekleyelim mi'],[1,'ekleyebiliriz ama siteyi yavaşlatır'],[0,'olsun bence güzel durur'],[1,'son 6 gönderiyi göster, lazy load kullan'],[0,'lazy load ne'],[1,'görsel ekrana gelince yükleniyor, img etiketine loading="lazy" yazman yeterli'],[0,'süper öğrendim bi şey daha']],
+  [[0,'şefim fiyat güncellerken bi şey bozdum galiba'],[1,'bakıyorum'],[1,'bi alanı boş bırakmışsın, düzelttim'],[1,'kaydetmeden önce önizlemeye bakma alışkanlığı edin'],[0,'tamam kusura bakma']],
+  [[0,'şefim müşteriye dosyayı ben attım'],[1,'ahmet hangi versiyonu attın'],[0,'son halini'],[1,'son hali değil o, logo eski kalmış'],[1,'bundan sonra müşteriye giden her dosyayı önce bana göster lütfen'],[0,'tamam haklısın, dikkat etmedim']],
+  [[0,'şefim bu font çok sıkıcı bence'],[1,'kurumsal bi site için okunaklılık önemli'],[0,'ama hiç karakteri yok'],[1,'başlıkta karakterli bi font kullan, gövdede sade kalsın. ikisi bi arada iyi durur'],[0,'tamam öyle deneyeyim']]],
+ buse:[
+  [[1,'buse günaydın, mesai 8 de başlıyodu saat 8:40'],[0,'çok pardon internet gitti geldi'],[1,'olabilir ama devir notunu da okumamışsın, ilgaz bekliyo'],[0,'tamam şimdi okuyup devralıyorum'],[1,'bi dahakine geç kalacaksan önceden yaz lütfen']],
+  [[0,'şefim story boyutu kaçtı'],[1,'1080x1920, ama üstten ve alttan 250 px güvenli alan bırak'],[0,'neden'],[1,'instagram orada profil fotoğrafı ve cevap kutusu gösteriyo, yazı kapanır'],[0,'aa hiç bilmiyodum teşekkürler']],
+  [[1,'buse nova butik görsellerini dün bitirecektin'],[0,'çok az kaldı bugün bitiriyorum'],[1,'müşteri sabah sordu, ben idare ettim ama bu üçüncü oldu'],[0,'biliyorum haklısın, bugün öğlene atıyorum söz'],[1,'tamam öğlen bekliyorum']],
+  [[0,'şefim attım görselleri'],[0,'📎 gonderi-taslaklari.zip'],[1,'baktım, ikincide yazı çok küçük kalmış'],[1,'telefonda okunacak mı diye hep %100 de bak, ekranda büyük görünüyo diye kanma'],[0,'tamam büyütüyorum']],
+  [[1,'buse yine 25 dk geç devraldın mesaiyi'],[0,'ya kusura bakma sabah işlerim vardı'],[1,'anlıyorum ama ilgaz devretmek için seni bekledi, onun mesaisi uzadı'],[0,'haklısın, alarmı erkene alıcam'],[1,'olur, bi dahakine 5 dk önce bağlan ki rahat devralırsın']],
+  [[0,'şefim kampanya görselinde renkler soluk duruyo neden'],[1,'dosyayı cmyk de açmışsın, ekran için rgb olmalı'],[0,'nerden değiştiriyorum'],[1,'image > mode > rgb. baskıda cmyk, ekranda rgb'],[0,'oldu şimdi canlı duruyo 😍']],
+  [[1,'buse metinler hala gelmedi müşteriden, sen takip ediyo muydun'],[0,'unuttum yazmayı 😬'],[1,'buse bu senin işin, hatırlatma maili atmak da işin parçası'],[0,'tamam şimdi atıyorum'],[1,'cc ye beni de ekle']],
+  [[0,'şefim logoyu düşük çözünürlüklü göndermişler ne yapıyım'],[1,'baskıda bozulur, vektör iste'],[0,'yokmuş ellerinde'],[1,'o zaman image trace ile çizebilirsin ama köşeleri tek tek kontrol et'],[0,'deniyorum, takılırsam yazarım']],
+  [[0,'şefim nasılsın'],[1,'iyiyim buse sen nasılsın'],[0,'iyiyim, bu hafta erken bağlandım fark ettin mi 😄'],[1,'fark ettim, aynen böyle devam 👏']],
+  [[1,'buse bugün devir notunu yazmadan çıkmışsın'],[0,'ay çok pardon acele ettim'],[1,'ahmet sabah neyin yarım kaldığını bilemedi'],[0,'şimdi yazıyorum hemen'],[1,'tamam, her çıkışta 2 dk ayır yeter']],
+  [[0,'şefim carousel postta görseller arası geçiş kopuk duruyo'],[1,'tek bi uzun artboard yap, sonra 1080 lik parçalara böl'],[1,'kaydırınca görseller birbirine bağlanıyo'],[0,'çok mantıklı deniyorum']],
+  [[1,'buse bugün de 30 dk geç bağlandın'],[0,'trafik... yok pardon evdeyiz 😅 uyuyakalmışım'],[1,'buse ciddi söylüyorum, bu konuyu demir beye de iletmem gerekecek'],[0,'tamam haklısın, bi daha olmayacak'],[1,'umarım, yarın 15 dk konuşalım plan yapalım']],
+  [[0,'şefim attım görselleri'],[1,'gün bitti sayılır ama neyse 😅 teşekkürler'],[0,'çok özür dilerim yine geç oldu'],[1,'önemli değil ama yarın sabah 10 da 15 dk konuşalım, iş planını birlikte yapalım'],[0,'olur']],
+  [[0,'şefim gelişim planını okudum'],[1,'nasıl buldun'],[0,'biraz ağır ama haklısın hepsinde'],[1,'birlikte yapacağız merak etme, her hafta küçük bi adım'],[0,'teşekkürler gerçekten 🙏']]],
  ilgaz:[
-  [[0,'merhaba mevcut sitemiz çok eski kaldı yenilemek istiyoruz'],[1,'merhaba ilgaz bey memnuniyetle, önce kısa bi görüntülü görüşme yapalım mı'],[0,'olur yarın 14:00 uygun mu'],[1,'uygun linki mail atıyorum'],[0,'tamam görüşmek üzere']],
-  [[1,'görüşmede konuştuğumuz sayfa yapısını mail attım'],[0,'inceledim gayet net'],[0,'avukat fotoğraflarını ne zaman göndereyim'],[1,'taslak bitince haber vericem']],
-  [[1,'ana sayfa taslağı hazır linki paylaştım'],[1,'📎 anasayfa-taslak.pdf'],[0,'çok ciddi ve güven veren bi görünüm olmuş'],[0,'çalışma alanları sayfasını da aynı düzende yapalım'],[1,'tamam bu hafta o sayfayı da bitiririm']],
-  [[0,'avukat fotoğraflarını yükledim'],[0,'📎 avukat-fotograflari.zip'],[1,'teşekkürler ekip sayfasına yerleştiriyorum'],[0,'herkesin uzmanlık alanı da yazsın'],[1,'tabi kartların altına ekliyorum']],
-  [[0,'sitede ingilizce seçeneği de olsun istiyoruz'],[1,'olur sağ üste TR / EN koyarım'],[0,'çevirileri biz göndercez'],[1,'tamamdır gelince yerleştiririm']],
-  [[0,'ortaklardan biri koyu renk istiyo diğeri açık'],[1,'iki versiyonu da hazırlayıp yan yana atayım, karar vermek kolay olur'],[0,'çok iyi olur'],[1,'yarın öğlene kadar atarım']],
-  [[1,'iki versiyonu attım'],[0,'koyu olanda karar kıldık'],[0,'ama başlık fontu biraz modern kaçmış, daha klasik bi şey olabilir mi'],[1,'olur serif bi fontla deneyeyim'],[0,'teşekkürler']],
-  [[0,'kvkk metnini de sitede bi sayfa olarak koymamız lazım'],[1,'metni siz mi göndereceksiniz'],[0,'evet hukuk ekibimiz hazırlıyo'],[1,'tamam sayfa şablonunu hazırlarım, metin gelince eklerim']],
-  [[0,'çeviri metinlerini mail attım'],[1,'aldım, yarın sabah yerleştiriyorum'],[0,'acele yok iyi kontrol edin'],[1,'tabi, bitince size kontrol linki atarım']],
-  [[1,'ilgaz bey iletişim sayfasını da bitirdim, harita ve form eklendi'],[0,'inceledim gayet profesyonel'],[0,'ortaklar da çok beğendi'],[1,'çok sevindim yayına almadan son kontrolleri yapıyorum']],
-  [[0,'iletişim formundan gelen mesajlar kime düşecek'],[1,'şu an info adresinize ayarlı, isterseniz başka bi adres ekleyebilirim'],[0,'sekreterimize de gitsin'],[1,'tamam iki adrese birden gönderecek şekilde ayarlıyorum']],
-  [[0,'yayın tarihini netleştirelim mi'],[1,'çeviriler ve kvkk metni bu hafta gelirse pazartesi yayına alabiliriz'],[0,'tamam o zaman pazartesi'],[1,'takvime ekledim']],
-  [[0,'bi müvekkilimiz siteyi telefondan açamadığını söyledi'],[1,'hangi telefon, biliyor musunuz'],[0,'eski bi android galiba'],[1,'test ettim, eski tarayıcıda bi animasyon takılıyormuş, kapattım şimdi açılıyor'],[0,'hızlı çözdünüz teşekkürler']]]
+  [[0,'şefim flexbox ile ortalama yapamadım bi türlü'],[1,'kapsayıcıya display: flex, justify-content: center, align-items: center ver'],[0,'yaptım ama dikeyde ortalamadı'],[1,'kapsayıcının yüksekliği yok, min-height: 100vh ver'],[0,'oldu 🙏']],
+  [[0,'şefim figmada auto layout nasıl çalışıyo'],[1,'elemanları seç, shift+a yap'],[1,'boşlukları sağ paneldeki gap ten, iç boşluğu padding ten ayarlıyorsun'],[0,'aaa çok kolaymış'],[1,'bi butonda dene, metin uzayınca buton da uzayacak']],
+  [[0,'hukuk sitesinin ana sayfasını bitirdim'],[0,'📎 anasayfa-taslak.pdf'],[1,'güzel olmuş, ciddi ve güven veren bi hava var'],[1,'sadece başlık fontu fazla modern kaçmış, avukatlık için serif dene'],[0,'tamam deniyorum']],
+  [[0,'şefim git push yapınca hata verdi'],[1,'ne yazıyo'],[0,'rejected diyo'],[1,'önce git pull yap, sende olmayan değişiklikler var. sonra tekrar push'],[0,'oldu teşekkürler'],[1,'push tan önce pull alışkanlık olsun']],
+  [[0,'şefim kontrast nedir tam'],[1,'yazı ile arka plan arasındaki renk farkı'],[1,'normal metin için en az 4.5:1 olmalı'],[0,'nasıl ölçüyorum'],[1,'figmada contrast eklentisi var, bi kur'],[0,'kurdum, butonumuz 3.2 çıktı 😅'],[1,'rengi bi ton koyulaştır']],
+  [[0,'şefim mesai devrini yazdım bakar mısın'],[1,'baktım, yarım kalanlarda dosya adını yazmamışsın'],[1,'"ekip sayfası" yerine "ekip.html, kart düzeni %60" gibi yaz'],[0,'tamam düzeltiyorum']],
+  [[0,'şefim responsive te görseller taşıyo'],[1,'img lere max-width: 100% ve height: auto ver'],[0,'oldu'],[1,'bunu reset css e koy, her projede baştan yazma']],
+  [[0,'şefim iletişim formunu kodladım ama mail gelmiyo'],[1,'form action boş, statik sitede formu bi servise bağlamak lazım'],[0,'hangi servis'],[1,'şimdilik test için mailto ile dene, yayında servis bağlarız'],[0,'tamam']],
+  [[0,'şefim bu animasyon çok mu fazla'],[1,'biraz fazla, her şey hareket edince yorucu oluyo'],[1,'sadece başlık ve butonlarda bırak, süreyi de 0.3 sn yap'],[0,'haklısın daha sakin oldu']],
+  [[0,'şefim buse yine geç geldi, devredemedim'],[1,'ne kadar bekledin'],[0,'35 dk'],[1,'tamam not aldım, demir beye ileteceğim. sen not bırakıp çık, bekleme'],[0,'tamam teşekkürler']],
+  [[0,'şefim bugün çok şey öğrendim teşekkürler'],[1,'rica ederim, sen de hızlı öğreniyorsun 👏'],[0,'yarın da css grid e bakalım mı'],[1,'olur, 15:00 da 20 dk ayırırım']],
+  [[0,'şefim css grid de 3 sütun yaptım ama mobilde sıkışıyo'],[1,'mobilde 1 sütuna düşür, @media içine grid-template-columns: 1fr yaz'],[0,'oldu çok güzel'],[1,'aferin, bunu da not al']],
+  [[0,'şefim kvkk sayfası için şablon var mı'],[1,'sade bi metin sayfası yeter, başlıklar h2, paragraflar arası 16 px'],[1,'metni hukuk ekibi verecek, sen sadece düzeni hazırla'],[0,'tamam']]]
 };
 const LIVE={
- ahmet:['şefim nasılsınız bi şey soracaktım','fotoğrafları attım bakabilir misiniz','site ne zaman yayına girer sizce','şefim bu renk olmadı bence ya','menüye 2 yeni ürün ekleyelim','kampanya menüsünü de siteye ekleyebilir miyiz'],
- demir:['burcu sprint toplantısı 10 dk sonra','burcu onboarding ne durumda','stil rehberini güncelledin mi','burcu buse hanımdan dosyalar geldi mi','yarın sabah kısa bi görüşme yapalım','burcu bugünkü sunum iyiydi'],
- buse:['şefim nasılsınız','dosyaları yarın atıcam unutmadım','pardon geç döndüm toplantıdaydım','story boyutları da lazım bu arada','metinler biraz gecikecek kusura bakmayın','onay veriyorum hepsi tamam'],
- ilgaz:['çeviri metinlerini mail attım','ortaklar sitenin gidişatından memnun','kvkk metni yarın geliyo','yayın tarihini konuşalım mı']
+ ahmet:['şefim bi bakar mısın şuna','şefim bu renk olmadı bence ya','commit mesajını doğru yazdım mı bak','müşteri yine revizyon istedi 😩','şefim figmada component bozuldu galiba'],
+ demir:['burcucum müsait misin 5 dk','buse bugün zamanında devraldı mı','burcu sprint toplantısı 10 dk sonra','ekipte bi sorun varsa bana ilet, ben hallederim','burcucum müşteri toplantısı notlarını atar mısın','tüm yetki sende, rahat ol','burcu onboarding ne durumda'],
+ buse:['şefim pardon 10 dk gecikicem','story boyutu kaçtı unuttum yine','görselleri öğlene atıyorum söz','devir notunu yazdım bakar mısın','şefim renkler soluk çıktı yine'],
+ ilgaz:['şefim flex mi grid mi kullanayım burda','push ta hata aldım yine','kontrastı düzelttim bakar mısın','bugün çok şey öğrendim teşekkürler']
 };
 const AUTO=['tamamdır teşekkürler','süper bekliyorum','ok akşam bakıp dönerim','harika çok iyi olur','tmm ekibe de iletiyorum','👍','eline sağlık'];
-const AUTO_D=['tamam','olur, bekliyorum','not aldım','tmm takvime göre ilerleyelim','👍','toplantıda konuşuruz bunu','eline sağlık'];
+const AUTO_D=['tamam burcucum','olur, bekliyorum','not aldım','sen ilet bana yeter ki, ben hallederim','👍','toplantıda konuşuruz bunu','tamam, yetki sende'];
+const AUTO_T=['tamam şefim','anladım teşekkürler','deniyorum hemen','oo süper öğrendim','tamamdır şefim','not aldım'];
 const GEN=[
  [[0,'şefim merhaba nasılsınız'],[1,'merhaba iyiyim teşekkürler siz nasılsınız'],[0,'iyiyim sağolun. {pr} için ilk taslağı merakla bekliyoruz'],[1,'yarın öğlene kadar paylaşırım'],[0,'tamam kolay gelsin']],
  [[1,'{pr} için ilk taslağı attım bakabilir misiniz'],[1,'📎 ilk-taslak.pdf'],[0,'baktım çok güzel olmuş'],[0,'renkleri biraz daha canlı yapabilir miyiz'],[1,'tabi 2 farklı ton deneyip atarım'],[0,'süper teşekkürler']],
@@ -1543,17 +1555,17 @@ const CT=id=>CONTACTS.find(c=>c.id===id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
 let chatSel=null,typing={},mTab='chat';const pendC={};
-function chatEnsure(){if(S.chatV!==9){S.chats=[];S.xc=[];delete S.chatDay;delete S.chatHist;S.activity=(S.activity||[]).filter(a=>!String(a.text).startsWith('💬'));S.chatV=9}xcEnsure();S.chats=(S.chats||[]).filter(x=>CT(x.id));CONTACTS.forEach(c=>{if(!S.chats.find(x=>x.id===c.id))S.chats.push({id:c.id,msgs:[],unread:0,r:0,l:0})})}
+function chatEnsure(){if(S.chatV!==10){S.chats=[];S.xc=[];delete S.chatDay;delete S.chatHist;S.activity=(S.activity||[]).filter(a=>!String(a.text).startsWith('💬'));S.chatV=10}xcEnsure();S.chats=(S.chats||[]).filter(x=>CT(x.id));CONTACTS.forEach(c=>{if(!S.chats.find(x=>x.id===c.id))S.chats.push({id:c.id,msgs:[],unread:0,r:0,l:0})})}
 const tod=(x,t)=>new Date(t).getHours()>=12?String(x).replace(/Günaydın/g,'Merhaba').replace(/günaydın/g,'merhaba'):x;
 function pushRound(ch,start){const R=ROUNDS[ch.id],rd=R[(ch.r||0)%R.length];ch.r=(ch.r||0)+1;let t=start;rd.forEach(([m,x])=>{t+=rnd(1,5)*60e3;ch.msgs.push({me:!!m,text:tod(x,t),t:Math.round(t)})});return t}
 function seedChats(){
   const now=Date.now(),t0=dk(now);
   if(S.chatDay===t0)return;
-  if(!S.chatHist){for(let d=10;d>=1;d--){const y=new Date();y.setDate(y.getDate()-d);y.setHours(9,15,0,0);let t=y.getTime()+rnd(0,30)*60e3;[...S.chats].sort(()=>Math.random()-.5).forEach(ch=>{if(MAIN.includes(ch.id)){const lim=ROUNDS[ch.id].length-2;if((ch.r||0)<lim)t=pushRound(ch,t)+rnd(8,30)*60e3;if(Math.random()<.4&&(ch.r||0)<lim)t=pushRound(ch,t+rnd(60,150)*60e3)+rnd(8,30)*60e3}else if(d<=5&&Math.random()<.45)t=pushRound(ch,t)+rnd(8,30)*60e3})}S.chats.forEach(ch=>{let k=0;while(ch.msgs.length<12&&k<4){const y=new Date();y.setDate(y.getDate()-4+k);y.setHours(11+Math.floor(rnd(0,6)),Math.floor(rnd(0,59)),0,0);pushRound(ch,y.getTime());k++}ch.msgs.sort((a,b)=>a.t-b.t)});S.chatHist=1}
+  if(!S.chatHist){for(let d=10;d>=1;d--){const y=new Date();y.setDate(y.getDate()-d);y.setHours(9,15,0,0);let t=y.getTime()+rnd(0,30)*60e3;[...S.chats].sort(()=>Math.random()-.5).forEach(ch=>{if(MAIN.includes(ch.id)){const lim=ROUNDS[ch.id].length-2,nR=ch.id==='demir'?2+(Math.random()<.5?1:0):1+(Math.random()<.4?1:0);for(let z=0;z<nR;z++)if((ch.r||0)<lim)t=pushRound(ch,t+(z?rnd(50,120)*60e3:0))+rnd(8,30)*60e3}else if(d<=5&&Math.random()<.45)t=pushRound(ch,t)+rnd(8,30)*60e3})}S.chats.forEach(ch=>{let k=0;while(ch.msgs.length<12&&k<4){const y=new Date();y.setDate(y.getDate()-4+k);y.setHours(11+Math.floor(rnd(0,6)),Math.floor(rnd(0,59)),0,0);pushRound(ch,y.getTime());k++}ch.msgs.sort((a,b)=>a.t-b.t)});S.chatHist=1}
   if(new Date().getHours()<8){save();return}
   if(S.chatDay){const k=2+Math.floor(Math.random()*3);const nw=[];for(let i=0;i<k;i++)nw.push(xcAdd());S.xc=S.xc.slice(-32);xcBuild();S.chats=S.chats.filter(c=>CT(c.id));CONTACTS.forEach(c=>{if(!S.chats.find(x=>x.id===c.id))S.chats.push({id:c.id,msgs:[],unread:0,r:0,l:0})})}
   S.chatDay=t0;
-  const picks=[...S.chats.filter(c=>MAIN.includes(c.id)),...S.chats.filter(c=>!MAIN.includes(c.id)).sort(()=>Math.random()-.5).slice(0,8)].sort(()=>Math.random()-.5),flat=[];
+  const picks=[...S.chats.filter(c=>MAIN.includes(c.id)),...S.chats.filter(c=>c.id==='demir'),...S.chats.filter(c=>!MAIN.includes(c.id)).sort(()=>Math.random()-.5).slice(0,8)].sort(()=>Math.random()-.5),flat=[];
   picks.forEach(ch=>{const R=ROUNDS[ch.id],rd=R[(ch.r||0)%R.length];ch.r=(ch.r||0)+1;rd.forEach(([m,x],i)=>flat.push({ch,m,x,f:i===0}))});
   let t=now-rnd(3,9)*60e3;const T=[];
   for(let i=flat.length-1;i>=0;i--){T[i]=t;t-=(flat[i].f?rnd(20,45):rnd(1,4))*60e3}
@@ -1605,7 +1617,7 @@ $('#cForm').onsubmit=e=>{
   e.preventDefault();const v=$('#cIn').value.trim();if(!v||!chatSel)return;
   const id=chatSel,ch=S.chats.find(c=>c.id===id);ch.msgs.push({me:true,text:v,t:Date.now()});$('#cIn').value='';save();renderChats();
   if(pendC[id])return;pendC[id]=1;
-  setTimeout(()=>{typing[id]=1;renderChats();setTimeout(()=>{typing[id]=0;delete pendC[id];incoming(id,(id==='demir'?AUTO_D:AUTO)[Math.floor(Math.random()*(id==='demir'?AUTO_D:AUTO).length)])},rnd(3,7)*1000)},rnd(15,60)*1000);
+  setTimeout(()=>{typing[id]=1;renderChats();setTimeout(()=>{typing[id]=0;delete pendC[id];incoming(id,pick1(id==='demir'?AUTO_D:['ahmet','buse','ilgaz'].includes(id)?AUTO_T:AUTO))},rnd(3,7)*1000)},rnd(15,60)*1000);
 };
 chatEnsure();seedChats();reqEnsure();seedReqs();scheduleLive();updBadge();
 setInterval(()=>{seedChats();seedReqs();if($('#v-panel').classList.contains('on')){renderActs();renderDashChats()}if($('#v-mesaj').classList.contains('on'))renderChats()},60000);
@@ -1678,9 +1690,9 @@ function dayAt(d,h,m){const x=new Date();x.setDate(x.getDate()-d);x.setHours(h,m
 function pushRd(g,rd,t){rd.forEach(([f,x])=>{t+=rnd(.5,4)*60e3;g.msgs.push({f,text:x,t:Math.round(t)})});return t}
 function genMuh(d){const g=S.groups.muh;pushRd(g,one(MORN),dayAt(d,9,5)+rnd(0,25)*60e3);const mids=pickN(MID,9+Math.floor(Math.random()*4));const sl=mids.map(()=>dayAt(d,10,0)+rnd(0,7.5*60)*60e3).sort((a,b)=>a-b);mids.forEach((rd,i)=>pushRd(g,rd,sl[i]));pushRd(g,one(EVE),dayAt(d,18,5)+rnd(0,25)*60e3)}
 function hoText(name,s,e,done,ong,note,to){return`🔄 MESAİ DEVRİ — ${name}\n⏰ ${hm(s)} – ${hm(e)}  (${hrs(e-s)})\n\n✅ Tamamlananlar:\n${done.map(x=>'• '+x).join('\n')}\n\n⏳ Devam edenler:\n${ong.map(x=>'• '+x).join('\n')}\n\n📌 Not: ${note}\n\n➡️ Devralan: ${to}`}
-function genAkis(d){const g=S.groups.akis,r=roster();['ilgaz','me','buse','ahmet'].forEach(pp=>{if(pp==='me'&&!S.shift)return;const k=r[pp],b=dayAt(d,SH[k].s),s=b+rnd(0,6)*60e3,e=b+8*3600e3-rnd(1,8)*60e3;const nx=onShift(shNext(k)).filter(x=>x!==pp),to=nx.map(PN).join(' & ')||'Sonraki vardiya',ackBy=nx.find(x=>x!=='me')||null;g.msgs.push({f:pp,text:pp==='me'?'bilgisayar başındayım, mesaiye başladım':one(STARTS),t:Math.round(s),gen:1});if(pp==='me')g.msgs.push({f:'me',auto:1,ho:1,s:Math.round(s),t:Math.round(e),to,gen:1});else g.msgs.push({f:pp,text:hoText(GM[pp].n,s,e,pickN(DONE[pp],2+Math.floor(Math.random()*2)),pickN(ONG[pp],1+Math.floor(Math.random()*2)),one(NOTES),to),t:Math.round(e),ho:1,gen:1});if(ackBy)g.msgs.push({f:ackBy,text:pp==='me'?'devraldım '+myName().toLowerCase()+', eline sağlık':one(ACK),t:Math.round(e+rnd(2,9)*60e3),gen:1})})}
+function genAkis(d){const g=S.groups.akis,r=roster();['ilgaz','me','buse','ahmet'].forEach(pp=>{if(pp==='me'&&!S.shift)return;const k=r[pp],b=dayAt(d,SH[k].s),s=b+rnd(0,6)*60e3,e=b+8*3600e3-rnd(1,8)*60e3;const nx=onShift(shNext(k)).filter(x=>x!==pp),to=nx.map(PN).join(' & ')||'Sonraki vardiya',ackBy=nx.find(x=>x!=='me')||null;const late=pp==='buse'&&Math.random()<.45,s2=late?b+rnd(18,45)*60e3:s;g.msgs.push({f:pp,text:pp==='me'?'bilgisayar başındayım, mesaiye başladım':late?one(['pardon geç kaldım, devraldım','internet gitti geldi pardon, şimdi bağlandım','geç kaldım kusura bakmayın, devralıyorum']):one(STARTS),t:Math.round(s2),gen:1});if(late&&S.shift)g.msgs.push({f:'me',text:one(['buse devir saatine dikkat edelim lütfen','buse ilgaz seni bekledi, geç kalacaksan önceden haber ver','buse yine geç devraldın, bunu konuşalım']),t:Math.round(s2+rnd(2,6)*60e3),gen:1});if(pp==='me')g.msgs.push({f:'me',auto:1,ho:1,s:Math.round(s),t:Math.round(e),to,gen:1});else g.msgs.push({f:pp,text:hoText(GM[pp].n,s,e,pickN(DONE[pp],2+Math.floor(Math.random()*2)),pickN(ONG[pp],1+Math.floor(Math.random()*2)),one(NOTES),to),t:Math.round(e),ho:1,gen:1});if(ackBy)g.msgs.push({f:ackBy,text:pp==='me'?'devraldım '+myName().toLowerCase()+', eline sağlık':one(ACK),t:Math.round(e+rnd(2,9)*60e3),gen:1})})}
 function seedGroups(){
-  S.groups=S.groups||{};const G=S.groups;if(G.v!==4){G.muh={msgs:[],u:0};G.akis={msgs:[],u:0,posted:[]};G.day=null;G.v=4}G.muh=G.muh||{msgs:[],u:0};G.akis=G.akis||{msgs:[],u:0,posted:[]};
+  S.groups=S.groups||{};const G=S.groups;if(G.v!==5){G.muh={msgs:[],u:0};G.akis={msgs:[],u:0,posted:[]};G.day=null;G.v=5}G.muh=G.muh||{msgs:[],u:0};G.akis=G.akis||{msgs:[],u:0,posted:[]};
   const t0=dk(Date.now());if(G.day===t0)return;
   if(S.shift&&t0>=S.shift.until&&S.shift.warned!==t0){S.shift.warned=t0;setTimeout(()=>notify('🗓 Vardiya süren doldu, Mesai bölümünden bu haftanın vardiyasını seç'),1500)}
   (G.day?[0]:[6,5,4,3,2,1,0]).forEach(d=>{genMuh(d);genAkis(d)});
