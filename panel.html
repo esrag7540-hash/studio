@@ -277,6 +277,10 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
 .cm-term .th b{color:#e7e7e7;border-bottom:1px solid #e7e7e7;padding-bottom:3px;font-weight:500}
 #cmOut{flex:1;overflow:auto;padding:2px 16px 10px;font-size:12.5px;line-height:1.55;white-space:pre-wrap}
 .t-ok{color:#23d18b}.t-y{color:#e5e510}.k-rx{color:#d16969}
+.cm-line{position:absolute;left:0;right:0;height:1.6em;background:rgba(255,255,255,.045);border-top:1px solid #282828;border-bottom:1px solid #282828;pointer-events:none}
+.cm-sel{background:#264f78}
+.cm-ln b{color:#c6c6c6;font-weight:400}
+.cm-flash{color:#fff;font-weight:500}
 .cm-mini{width:110px;flex-shrink:0;background:#1e1e1e;border-left:1px solid #2b2b2b;padding:8px 6px;overflow:hidden;display:flex;flex-direction:column;gap:1px}.cm-mini i{display:block;height:2px;background:#5a5a5a;opacity:.7;border-radius:1px;min-width:0}
 .cm-ac{position:absolute;display:none;z-index:5;background:#252526;border:1px solid #454545;box-shadow:0 6px 18px rgba(0,0,0,.5);font-size:12.5px;min-width:230px;font-family:inherit}.cm-ac div{padding:3px 10px;color:#ccc;display:flex;gap:8px}.cm-ac div.on{background:#04395e;color:#fff}.cm-ac b{color:#b180d7;font-weight:400;width:14px}
 .cm-file.d2{padding-left:40px}.cm-file.d3{padding-left:54px}.t-cy{color:#29b8db}.t-dim{color:#808080}
@@ -541,7 +545,7 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
   </form>
 </dialog>
 <div class="toast" id="toast"></div>
-<div id="cm"><div class="cm-title"><div class="dots"><i></i><i></i><i></i></div><span id="cmTitle"></span><button id="cmX" title="Kapat (F2)">✕</button></div><div class="cm-main"><div class="cm-act"><span>⧉</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div><div class="cm-side"><h5>GEZGİN</h5><div id="cmTree"></div></div><div class="cm-center"><div class="cm-tabs" id="cmTabs"></div><div class="cm-split"><div class="cm-ed" id="cmEd"><div class="cm-ln" id="cmLn"></div><pre class="cm-code" id="cmCode"></pre><div class="cm-ac" id="cmAc"></div></div><div class="cm-mini" id="cmMini"></div><div class="cm-prev"><div class="ph">◉ Önizleme <span>localhost:5173</span></div><iframe id="cmFrame" sandbox=""></iframe></div></div><div class="cm-term"><div class="th"><span>Sorunlar</span><span>Çıktı</span><b>Terminal</b><span>Bağlantı Noktaları</span></div><div id="cmOut"></div></div></div></div><div class="cm-status"><span id="cmBr">⑂ main</span><span>⟳</span><span id="cmProb">⊗ 0 ⚠ 0</span><span class="sp"></span><span id="cmPos">Sat 1, Süt 1</span><span>Boşluk: 2</span><span>UTF-8</span><span id="cmLang">HTML</span><span>🔔</span></div></div>
+<div id="cm"><div class="cm-title"><div class="dots"><i></i><i></i><i></i></div><span id="cmTitle"></span><button id="cmX" title="Kapat (F2)">✕</button></div><div class="cm-main"><div class="cm-act"><span>⧉</span><span>⌕</span><span>⑂</span><span>▷</span><span>⊞</span></div><div class="cm-side"><h5>GEZGİN</h5><div id="cmTree"></div></div><div class="cm-center"><div class="cm-tabs" id="cmTabs"></div><div class="cm-split"><div class="cm-ed" id="cmEd"><div class="cm-ln" id="cmLn"></div><div class="cm-line" id="cmLine"></div><pre class="cm-code" id="cmCode"></pre><div class="cm-ac" id="cmAc"></div></div><div class="cm-mini" id="cmMini"></div><div class="cm-prev"><div class="ph">◉ Önizleme <span>localhost:5173</span></div><iframe id="cmFrame" sandbox=""></iframe></div></div><div class="cm-term"><div class="th"><span>Sorunlar</span><span>Çıktı</span><b>Terminal</b><span>Bağlantı Noktaları</span></div><div id="cmOut"></div></div></div></div><div class="cm-status"><span id="cmBr">⑂ main</span><span>⟳</span><span id="cmProb">⊗ 0 ⚠ 0</span><span class="sp"></span><span id="cmFlash" class="cm-flash"></span><span id="cmPos">Sat 1, Süt 1</span><span>Boşluk: 2</span><span>UTF-8</span><span id="cmLang">HTML</span><span>🔔</span></div></div>
 <div class="fv" id="fv"><div class="fvb"><div class="fvh"><span id="fvIc"></span><div><b id="fvN"></b><small id="fvM"></small></div><span class="sp"></span><button class="btn gh sm" id="fvDl">⬇ İndir</button><button class="btn gh sm" id="fvX">✕ Kapat</button></div><div class="fvc" id="fvC"></div></div></div>
 <div class="login wait" id="login">
   <form class="lgbox" id="lgForm">
@@ -2019,64 +2023,81 @@ updateCart();
   return{slug,title:p.name,client:c,pid:p.id,files:[{n:'index.html',path:'index.html',l:'html',c:html},{n:'style.css',path:'src/css/style.css',l:'css',c:css},{n:'main.js',path:'src/js/main.js',l:'js',c:js}]};
 }
 function cmList(){const mine=S.projects.filter(p=>p.stage<3&&(!p.by||p.by==='me'));return mine.length?mine:S.projects}
-const cmCache={};
-function cmProj(i){const L=cmList(),p=L[((i%L.length)+L.length)%L.length];const k=p.id+'|'+p.color;return cmCache[k]||(cmCache[k]=cmGen(p))}
 const HLR={html:[['<!--[\\s\\S]*?-->','k-cm'],['</?[a-zA-Z][a-zA-Z0-9-]*','k-tg'],['/?>','k-tg'],['"[^"\\n]*"?','k-st'],['\\b[a-zA-Z-]+(?==)','k-at'],['&[a-z]+;','k-nu']],
  css:[['/\\*[\\s\\S]*?\\*/','k-cm'],['"[^"\\n]*"?|\'[^\'\\n]*\'?','k-st'],['@[a-z-]+','k-kw'],['[.#:]?[a-zA-Z*][\\w-]*(?=[^{};\\n]*\\{)','k-sl'],['--?[a-z][a-z-]*(?=\\s*:)|[a-z-]+(?=\\s*:)','k-at'],['#[0-9a-fA-F]{3,8}\\b','k-nu'],['-?\\d*\\.?\\d+(?:px|rem|em|%|vh|vw|s|fr|deg)?','k-nu'],['\\b(?:var|min|rgba|linear-gradient|color-mix|clamp|repeat|translateY)(?=\\()','k-fn']],
  js:[['//[^\\n]*','k-cm'],['`[^`]*`?|\'[^\'\\n]*\'?|"[^"\\n]*"?','k-st'],['/\\^[^\\n]*?\\$/','k-rx'],['\\b(?:const|let|var|function|return|if|else|for|of|new|class|import|export|from|async|await|true|false|null)\\b','k-kw'],['\\b(?:document|window|console|localStorage|JSON|Object|Promise)\\b','k-bi'],['\\b\\d+(?:\\.\\d+)?\\b','k-nu'],['\\b[a-zA-Z_$][\\w$]*(?=\\()','k-fn']]};
 const HLRE={};
 function hl(src,l){const R=HLR[l];const re=HLRE[l]||(HLRE[l]=new RegExp(R.map(r=>'('+r[0]+')').join('|'),'g'));re.lastIndex=0;let out='',i=0,m;while((m=re.exec(src))){if(!m[0].length){re.lastIndex++;continue}if(m.index>i)out+=esc(src.slice(i,m.index));let gi=1;while(m[gi]===undefined)gi++;out+=`<span class="${R[gi-1][1]}">${esc(m[0])}</span>`;i=m.index+m[0].length}return out+esc(src.slice(i))}
 const ACW={js:['addEventListener','classList','querySelector','querySelectorAll','getElementById','preventDefault','forEach','IntersectionObserver','scrollIntoView','textContent','dataset','closest','unobserve','isIntersecting','setTimeout','localStorage','JSON','stringify','Promise','FormData','fromEntries'],css:['display','position','background','border-radius','box-shadow','transition','transform','font-weight','font-size','grid-template-columns','align-items','justify-content','padding','margin','opacity','color','backdrop-filter','aspect-ratio','line-height'],html:['section','article','button','header','footer','class','aria-label','placeholder','required','textarea']};
-let CM=Object.assign({p:0,f:0,i:0},S.cm||{}),cmOpen=false,cmCnt=0,cmPrevT=0,cmSaveT=0,cmFs=false,cmTerm=[],cmTypo='',cmAc=null,cmDirty=false,cmUnsaved=0,cmStarted={};
-if(typeof CM.p!=='number')CM={p:0,f:0,i:0};
+function cmHoles(F){const seed=hsh(F.c),pats={html:/ (?:aria-label|role|novalidate|required)(?:="[^"\n]*")?|\n +<a href="#[^"\n]*" class="btn btn--ghost">[^\n]*<\/a>/g,css:/\n  (?:transition|box-shadow|backdrop-filter|cursor|font-weight|opacity|text-decoration|letter-spacing): [^\n]*;/g,js:/\n {4}(?:observer\.unobserve|nav\.classList\.remove|e\.preventDefault|form\.reset)\([^\n]*\);/g}[F.l];const all=[];let m;pats.lastIndex=0;while((m=pats.exec(F.c)))all.push({s:m.index,e:m.index+m[0].length});const pick=all.filter((_,i)=>((seed>>(i%16))&1)===1||i%3===0).slice(0,4);return pick.filter(h=>h.s>40)}
+const cmCache={};
+function cmProj(i){const L=cmList(),p=L[((i%L.length)+L.length)%L.length];const k=p.id+'|'+p.color;if(cmCache[k])return cmCache[k];const G=cmGen(p);G.files.forEach(f=>f.holes=cmHoles(f));return cmCache[k]=G}
+const JUNK={html:['      <div class="wrapper">\n','      <p>Lorem ipsum dolor sit amet</p>\n','      <span class="label"></span>\n'],css:['  margin-top: 12px;\n','  border: 1px solid red;\n','  z-index: 999;\n','  float: left;\n'],js:['  console.log(data);\n','  let temp = null;\n','  debugger;\n']};
+let CM=Object.assign({p:0},S.cm||{}),cmOpen=false,cmPrevT=0,cmSaveT=0,cmFs=false,cmTerm=[],cmStarted={};
+const X={q:[],back:null,junk:'',sel:false,burst:null,ac:null,unsaved:[0,0,0],dirty:[0,0,0],flash:'',flashT:0};
 const hex7=()=>Math.random().toString(16).slice(2,9);
 const prompt$=P=>`<span class="t-ok">${esc(meName().toLowerCase())}@macbook</span> <span class="t-cy">~/projeler/${P.slug}</span> <span class="t-y">(feature/${P.slug})</span> $`;
 function term(lines){cmTerm.push(...lines);cmTerm=cmTerm.slice(-160);const o=$('#cmOut');if(o){o.innerHTML=cmTerm.join('\n');o.scrollTop=1e9}}
 function termStart(P){if(cmStarted[P.slug]){term([`${prompt$(P)} npm run dev`,'',`  <span class="t-ok">VITE v5.4.2</span>  ready in <b>${200+Math.floor(Math.random()*250)} ms</b>`,`  <span class="t-ok">➜</span>  Local:   <span class="t-cy">http://localhost:5173/</span>`,'']);return}cmStarted[P.slug]=1;
   term([`${prompt$(P)} git checkout -b feature/${P.slug}`,`Switched to a new branch 'feature/${P.slug}'`,`${prompt$(P)} npm install`,'',`added ${110+Math.floor(Math.random()*60)} packages, and audited ${180+Math.floor(Math.random()*40)} packages in ${2+Math.floor(Math.random()*4)}s`,'',`<span class="t-ok">found 0 vulnerabilities</span>`,`${prompt$(P)} npm run dev`,'',`<span class="t-dim">> ${P.slug}@0.1.0 dev</span>`,`<span class="t-dim">> vite</span>`,'',`  <span class="t-ok">VITE v5.4.2</span>  ready in <b>${300+Math.floor(Math.random()*300)} ms</b>`,'',`  <span class="t-ok">➜</span>  Local:   <span class="t-cy">http://localhost:5173/</span>`,`  <span class="t-dim">➜  Network: use --host to expose</span>`,''])}
-function cmFileDone(P,F){
-  const sc=P.slug.split('-')[0],msg=F.l==='html'?`feat(${sc}): ana sayfa iskeleti ve bölümler`:F.l==='css'?`style(${sc}): renk sistemi ve responsive düzen`:`feat(${sc}): mobil menü, animasyonlar ve form doğrulama`;
-  term([`${prompt$(P)} git add ${F.path}`,`${prompt$(P)} git commit -m "${esc(msg)}"`,`[feature/${P.slug} ${hex7()}] ${esc(msg)}`,` 1 file changed, ${F.c.split('\n').length} insertions(+)`,'']);
-  CM.f++;CM.i=0;cmTypo='';cmAc=null;
-  if(CM.f>=3){const kb=f=>(f.c.length/1024).toFixed(2),P0=P.files;
-    term([`${prompt$(P)} npm run lint`,'',`<span class="t-dim">> eslint src --ext .js</span>`,'',`<span class="t-ok">✔ 0 problems</span>`,`${prompt$(P)} npm run build`,'',`<span class="t-dim">vite v5.4.2 building for production...</span>`,`<span class="t-ok">✓</span> 4 modules transformed.`,`dist/<b>index.html</b>                  <span class="t-dim">${kb(P0[0])} kB │ gzip: ${(P0[0].c.length/3072).toFixed(2)} kB</span>`,`dist/assets/<span class="t-cy">index-${hex7()}.css</span>   <span class="t-dim">${kb(P0[1])} kB │ gzip: ${(P0[1].c.length/3500).toFixed(2)} kB</span>`,`dist/assets/<span class="t-y">index-${hex7()}.js</span>    <span class="t-dim">${kb(P0[2])} kB │ gzip: ${(P0[2].c.length/3200).toFixed(2)} kB</span>`,`<span class="t-ok">✓ built in ${(0.6+Math.random()).toFixed(2)}s</span>`,`${prompt$(P)} git push -u origin feature/${P.slug}`,`<span class="t-dim">Enumerating objects: 12, done.</span>`,`<span class="t-dim">Writing objects: 100% (12/12), 6.84 KiB | 6.84 MiB/s, done.</span>`,`remote: Create a pull request for 'feature/${P.slug}' on GitHub by visiting:`,`remote:      https://github.com/${trSlug(S.profile.studio||'studio')}/${P.slug}/pull/new/feature/${P.slug}`,` * [new branch]      feature/${P.slug} -> feature/${P.slug}`,`<span class="t-ok">✓ Pull request #${10+Math.floor(Math.random()*40)} açıldı: ${esc(P.title)}</span>`,'']);
-    const pr=S.projects.find(x=>x.id===P.pid);if(pr&&pr.stage<3){pr.progress=Math.min(99,(pr.progress||0)+8);log('"'+pr.name+'" kodu güncellendi, ilerleme %'+pr.progress);renderKan();renderPanel()}
-    CM.p++;CM.f=0;const N=cmProj(CM.p);term([`${prompt$(P)} cd ../${N.slug} && code .`,'']);termStart(N)}
-  S.cm={p:CM.p,f:CM.f,i:CM.i};save();
-}
-function cmType(){
-  const P=cmProj(CM.p),F=P.files[CM.f];
-  if(cmTypo){cmTypo=cmTypo.slice(0,-1);cmRender();return}
-  if(CM.i>=F.c.length){cmFileDone(P,F);cmRender();return}
-  if(cmAc){CM.i=cmAc.end;cmAc=null;cmRender();return}
-  const prev=F.c[CM.i-1]||' ',rest=F.c.slice(CM.i),w=(rest.match(/^[A-Za-z][\w-]{4,}/)||[])[0];
-  const lp=F.c.slice(F.c.lastIndexOf('\n',CM.i-1)+1,CM.i),inStr=((lp.match(/['"`]/g)||[]).length%2===1)||lp.includes('//')||(F.l==='html'&&lp.lastIndexOf('>')>lp.lastIndexOf('<'));
-  if(w&&!inStr&&!/[\w-]/.test(prev)&&Math.random()<.35){const L=ACW[F.l].filter(x=>x!==w&&x[0]===w[0]).slice(0,3);cmAc={word:w,end:CM.i+w.length,opts:[w,...L,...pickN(ACW[F.l].filter(x=>x!==w),4-L.length)].slice(0,4)};CM.i+=Math.min(2,w.length-1);cmRender();return}
-  if(/[a-zçğıöşü]/i.test(F.c[CM.i]||'')&&Math.random()<.035){cmTypo=pick1(['e','a','r','t','s','n','l']).repeat(1+Math.floor(Math.random()*2));cmRender();return}
-  const n=1+Math.floor(Math.random()*5);CM.i=Math.min(F.c.length,CM.i+n);cmCnt+=n;cmUnsaved+=n;cmDirty=true;
-  if(cmUnsaved>320){cmUnsaved=0;cmDirty=false;term([`<span class="t-dim">${new Date().toLocaleTimeString('tr-TR')}</span> <span class="t-cy">[vite]</span> <span class="t-ok">hmr update</span> /${F.path}`])}
-  cmRender();const t=Date.now();if(t-cmSaveT>4000){cmSaveT=t;S.cm={p:CM.p,f:CM.f,i:CM.i};save()}
+function cmState(){const P=cmProj(CM.p);if(CM.pid!==P.pid||!Array.isArray(CM.pos)){CM={p:CM.p,pid:P.pid,a:0,pos:[0,0,0],fl:P.files.map(f=>f.holes.map(()=>0)),dn:[0,0,0]};X.q=[];X.back=null;X.junk='';X.burst=null;X.ac=null;X.dirty=[0,0,0];X.unsaved=[0,0,0]}return P}
+function adv(P,fi,n){const F=P.files[fi];let p=CM.pos[fi];while(n>0&&p<F.c.length){const h=F.holes.find(h=>h.s===p);if(h){p=h.e;continue}p++;n--}CM.pos[fi]=p}
+function disp(P,fi){const F=P.files[fi],pos=CM.pos[fi];let out='',i=0,cur=null;for(let k=0;k<F.holes.length;k++){const h=F.holes[k];if(h.s>=pos)break;out+=F.c.slice(i,h.s);if(CM.fl[fi][k])out+=F.c.slice(h.s,h.e);else if(X.back&&X.back.fi===fi&&X.back.k===k){out+=F.c.slice(h.s,h.s+X.back.typed);cur=out.length}i=h.e}out+=F.c.slice(i,pos);return{t:out,cur:cur==null?out.length:cur}}
+function doSave(P,fi){if(!X.dirty[fi])return;X.dirty[fi]=0;X.unsaved[fi]=0;X.flash='✓ Kaydedildi — '+P.files[fi].n;X.flashT=Date.now();term([`<span class="t-dim">${new Date().toLocaleTimeString('tr-TR')}</span> <span class="t-cy">[vite]</span> <span class="t-ok">hmr update</span> /${P.files[fi].path}`])}
+function commitFile(P,F){const sc=P.slug.split('-')[0],msg=F.l==='html'?`feat(${sc}): ana sayfa iskeleti ve bölümler`:F.l==='css'?`style(${sc}): renk sistemi ve responsive düzen`:`feat(${sc}): mobil menü, animasyonlar ve form doğrulama`;term([`${prompt$(P)} git add ${F.path}`,`${prompt$(P)} git commit -m "${esc(msg)}"`,`[feature/${P.slug} ${hex7()}] ${esc(msg)}`,` 1 file changed, ${F.c.split('\n').length} insertions(+)`,''])}
+function finishProject(P){const kb=f=>(f.c.length/1024).toFixed(2),P0=P.files;
+  term([`${prompt$(P)} npm run lint`,'',`<span class="t-dim">> eslint src --ext .js</span>`,'',`<span class="t-ok">✔ 0 problems</span>`,`${prompt$(P)} npm run build`,'',`<span class="t-dim">vite v5.4.2 building for production...</span>`,`<span class="t-ok">✓</span> 4 modules transformed.`,`dist/<b>index.html</b>                  <span class="t-dim">${kb(P0[0])} kB │ gzip: ${(P0[0].c.length/3072).toFixed(2)} kB</span>`,`dist/assets/<span class="t-cy">index-${hex7()}.css</span>   <span class="t-dim">${kb(P0[1])} kB │ gzip: ${(P0[1].c.length/3500).toFixed(2)} kB</span>`,`dist/assets/<span class="t-y">index-${hex7()}.js</span>    <span class="t-dim">${kb(P0[2])} kB │ gzip: ${(P0[2].c.length/3200).toFixed(2)} kB</span>`,`<span class="t-ok">✓ built in ${(0.6+Math.random()).toFixed(2)}s</span>`,`${prompt$(P)} git push -u origin feature/${P.slug}`,`<span class="t-dim">Enumerating objects: 12, done.</span>`,`<span class="t-dim">Writing objects: 100% (12/12), 6.84 KiB | 6.84 MiB/s, done.</span>`,`remote: Create a pull request for 'feature/${P.slug}' on GitHub by visiting:`,`remote:      https://github.com/${trSlug(S.profile.studio||'studio')}/${P.slug}/pull/new/feature/${P.slug}`,` * [new branch]      feature/${P.slug} -> feature/${P.slug}`,`<span class="t-ok">✓ Pull request #${10+Math.floor(Math.random()*40)} açıldı: ${esc(P.title)}</span>`,'']);
+  const pr=S.projects.find(x=>x.id===P.pid);if(pr&&pr.stage<3){pr.progress=Math.min(99,(pr.progress||0)+8);log('"'+pr.name+'" kodu güncellendi, ilerleme %'+pr.progress);renderKan();renderPanel()}
+  CM={p:CM.p+1};const N=cmState();term([`${prompt$(P)} cd ../${N.slug} && code .`,'']);termStart(N);save()}
+function cmStep(){
+  const P=cmState(),FS=P.files,fi=CM.a,F=FS[fi];
+  if(X.q.length){X.q.shift()();return}
+  if(X.back){const b=X.back,h=FS[b.fi].holes[b.k],len=h.e-h.s;b.typed=Math.min(len,b.typed+2+Math.floor(Math.random()*3));X.dirty[b.fi]=1;if(b.typed>=len){CM.fl[b.fi][b.k]=1;X.back=null;X.q.push(()=>{X.flash='↩ Satır sonuna dönüldü';X.flashT=Date.now()})}return}
+  if(X.ac){CM.pos[fi]=X.ac.end;X.ac=null;X.dirty[fi]=1;return}
+  const behind=F.holes.map((h,k)=>[h,k]).filter(([h,k])=>!CM.fl[fi][k]&&h.e<=CM.pos[fi]);
+  if(CM.pos[fi]>=F.c.length){
+    if(behind.length){X.back={fi,k:behind[0][1],typed:0};X.flash='Satır '+(F.c.slice(0,behind[0][0].s).split('\n').length)+' düzenleniyor';X.flashT=Date.now();return}
+    if(X.dirty[fi]){doSave(P,fi);return}
+    if(!CM.dn[fi]){CM.dn[fi]=1;commitFile(P,F);X.burst=null}
+    const nx=[0,1,2].find(i=>!CM.dn[i]);if(nx===undefined){finishProject(P);return}
+    CM.a=nx;return}
+  if(X.unsaved[fi]>240&&Math.random()<.4){doSave(P,fi);return}
+  if(behind.length&&Math.random()<.035){const [h,k]=pick1(behind);X.back={fi,k,typed:0};X.flash='Satır '+(F.c.slice(0,h.s).split('\n').length)+' düzenleniyor';X.flashT=Date.now();return}
+  const base=disp(P,fi).t;
+  if(base.endsWith('\n')&&Math.random()<.03){const j=pick1(JUNK[F.l]),c=Math.ceil(j.length/3);X.junk=j.slice(0,c);X.q.push(()=>{X.junk=j.slice(0,c*2)},()=>{X.junk=j},()=>{X.sel=true;X.flash='Satır seçildi';X.flashT=Date.now()},()=>{X.sel=false;X.junk='';X.flash='Satır silindi';X.flashT=Date.now()});return}
+  if(X.burst){if(--X.burst.left<=0||CM.pos[fi]>=F.c.length){if(X.unsaved[fi]>40)doSave(P,fi);CM.a=X.burst.from;X.burst=null;return}}
+  else{const cand=fi===0?1:fi===1?(CM.dn[0]?2:0):1;if(CM.pos[fi]>F.c.length*.2&&!CM.dn[cand]&&CM.pos[cand]<FS[cand].c.length&&Math.random()<.006){if(X.unsaved[fi]>40)doSave(P,fi);X.burst={from:fi,left:25+Math.floor(Math.random()*35)};CM.a=cand;X.flash='→ '+FS[cand].n;X.flashT=Date.now();return}}
+  const p=CM.pos[fi],prev=F.c[p-1]||' ',rest=F.c.slice(p),w=(rest.match(/^[A-Za-z][\w-]{4,}/)||[])[0],lp=F.c.slice(F.c.lastIndexOf('\n',p-1)+1,p),inStr=((lp.match(/['"`]/g)||[]).length%2===1)||lp.includes('//')||(F.l==='html'&&lp.lastIndexOf('>')>lp.lastIndexOf('<'));
+  if(w&&!inStr&&!/[\w-]/.test(prev)&&!F.holes.some(h=>h.s>=p&&h.s<p+w.length)&&Math.random()<.3){const L=ACW[F.l].filter(x=>x!==w&&x[0]===w[0]).slice(0,3);X.ac={end:p+w.length,opts:[w,...L,...pickN(ACW[F.l].filter(x=>x!==w),4-L.length)].slice(0,4)};adv(P,fi,2);X.dirty[fi]=1;return}
+  const n=1+Math.floor(Math.random()*5);adv(P,fi,n);X.unsaved[fi]+=n;X.dirty[fi]=1;
 }
 function fic(l){return`<i class="fi fi-${l}">${l==='html'?'&lt;&gt;':l==='css'?'#':l==='js'?'JS':l==='json'?'{}':l==='md'?'ⓘ':'·'}</i>`}
 function cmRender(){
-  const P=cmProj(CM.p),F=P.files[CM.f]||P.files[2],txt=F.c.slice(0,CM.i)+cmTypo;
-  $('#cmCode').innerHTML=hl(txt,F.l)+'<span class="cm-cur" id="cmCur"></span>';
-  const ln=txt.split('\n'),L=ln.length;$('#cmLn').textContent=Array.from({length:L},(_,i)=>i+1).join('\n');
+  const P=cmState(),FS=P.files,fi=X.back?X.back.fi:CM.a,F=FS[fi],D=disp(P,fi);
+  let base=D.t,cur=D.cur,junk=X.back?'':X.junk;
+  const before=base.slice(0,cur),after=base.slice(cur);
+  $('#cmCode').innerHTML=hl(before,F.l)+(junk?(X.sel?`<span class="cm-sel">${esc(junk)}</span>`:hl(junk,F.l)):'')+'<span class="cm-cur" id="cmCur"></span>'+hl(after,F.l);
+  const full=before+junk+after,ln=full.split('\n'),L=ln.length,bl=(before+junk).split('\n'),cl=bl.length;
+  $('#cmLn').innerHTML=Array.from({length:L},(_,i)=>i+1===cl?`<b>${i+1}</b>`:i+1).join('\n');
   $('#cmTitle').textContent=`${F.n} — ${P.slug}`;
-  $('#cmTabs').innerHTML=P.files.slice(0,CM.f+1).map((x,i)=>`<div class="cm-tab ${i===CM.f?'on':''}">${fic(x.l)}${x.n}${i===CM.f?` <span>${cmDirty?'●':'✕'}</span>`:''}</div>`).join('');
-  const mk=i=>i<CM.f?'<em>M</em>':i===CM.f?'<em class="u">U</em>':'';
-  $('#cmTree').innerHTML=`<div class="cm-fold">▾ ${P.slug.toUpperCase()}</div><div class="cm-file dim">▸ node_modules</div><div class="cm-file">▾ public</div><div class="cm-file d2">▸ images</div><div class="cm-file">▾ src</div><div class="cm-file d2">▾ css</div><div class="cm-file d3 ${CM.f===1?'on':''}"><span>${fic('css')}style.css</span>${mk(1)}</div><div class="cm-file d2">▾ js</div><div class="cm-file d3 ${CM.f===2?'on':''}"><span>${fic('js')}main.js</span>${mk(2)}</div><div class="cm-file dim"><span>${fic('x')}.gitignore</span></div><div class="cm-file ${CM.f===0?'on':''}"><span>${fic('html')}index.html</span>${mk(0)}</div><div class="cm-file"><span>${fic('json')}package.json</span></div><div class="cm-file"><span>${fic('md')}README.md</span></div><div class="cm-file"><span>${fic('js')}vite.config.js</span></div>`;
-  $('#cmPos').textContent=`Sat ${L}, Süt ${ln[L-1].length+1}`;$('#cmLang').textContent=F.l==='html'?'HTML':F.l==='css'?'CSS':'JavaScript';$('#cmBr').textContent='⑂ feature/'+P.slug+(cmDirty?'*':'');
-  const open=F.l==='html'&&txt.lastIndexOf('<')>txt.lastIndexOf('>');$('#cmProb').textContent=`⊗ 0 ⚠ ${open||cmTypo?1:0}`;
-  $('#cmMini').innerHTML=ln.slice(-180).map(s=>{const w=Math.min(100,s.trimEnd().length*1.4),ind=(s.length-s.trimStart().length)*1.4;return`<i style="margin-left:${ind}px;width:${Math.max(0,w-ind)}px"></i>`}).join('');
-  const ed=$('#cmEd');ed.scrollTop=ed.scrollHeight;
-  const ac=$('#cmAc');if(cmAc){const cr=$('#cmCur').getBoundingClientRect(),er=ed.getBoundingClientRect();ac.style.left=(cr.left-er.left+ed.scrollLeft-10)+'px';ac.style.top=(cr.top-er.top+ed.scrollTop+20)+'px';ac.innerHTML=cmAc.opts.map((o,i)=>`<div class="${i===0?'on':''}"><b>${F.l==='js'?'ƒ':F.l==='css'?'◆':'‹›'}</b>${esc(o)}</div>`).join('');ac.style.display='block'}else ac.style.display='none';
-  const t=Date.now();if(t-cmPrevT>600){cmPrevT=t;const H=CM.f===0?txt:P.files[0].c,C=CM.f===0?'':CM.f===1?txt:P.files[1].c;$('#cmFrame').srcdoc=H.replace(/<script[\s\S]*?(<\/script>|$)/,'').replace('<link rel="stylesheet" href="src/css/style.css">','<style>'+C+'</style>')}
+  const open=FS.map((x,i)=>i).filter(i=>CM.pos[i]>0||i===fi);
+  $('#cmTabs').innerHTML=open.map(i=>`<div class="cm-tab ${i===fi?'on':''}">${fic(FS[i].l)}${FS[i].n} <span>${X.dirty[i]?'●':i===fi?'✕':''}</span></div>`).join('');
+  const mk=i=>CM.dn[i]?'<em>M</em>':CM.pos[i]>0?'<em class="u">U</em>':'';
+  $('#cmTree').innerHTML=`<div class="cm-fold">▾ ${P.slug.toUpperCase()}</div><div class="cm-file dim">▸ node_modules</div><div class="cm-file">▾ public</div><div class="cm-file d2">▸ images</div><div class="cm-file">▾ src</div><div class="cm-file d2">▾ css</div><div class="cm-file d3 ${fi===1?'on':''}"><span>${fic('css')}style.css</span>${mk(1)}</div><div class="cm-file d2">▾ js</div><div class="cm-file d3 ${fi===2?'on':''}"><span>${fic('js')}main.js</span>${mk(2)}</div><div class="cm-file dim"><span>${fic('x')}.gitignore</span></div><div class="cm-file ${fi===0?'on':''}"><span>${fic('html')}index.html</span>${mk(0)}</div><div class="cm-file"><span>${fic('json')}package.json</span></div><div class="cm-file"><span>${fic('md')}README.md</span></div><div class="cm-file"><span>${fic('js')}vite.config.js</span></div>`;
+  $('#cmPos').textContent=`Sat ${cl}, Süt ${bl[cl-1].length+1}`;$('#cmLang').textContent=F.l==='html'?'HTML':F.l==='css'?'CSS':'JavaScript';$('#cmBr').textContent='⑂ feature/'+P.slug+(X.dirty.some(Boolean)?'*':'');
+  const op=F.l==='html'&&before.lastIndexOf('<')>before.lastIndexOf('>');$('#cmProb').textContent=`⊗ 0 ⚠ ${op||junk?1:0}`;
+  $('#cmFlash').textContent=Date.now()-X.flashT<1800?X.flash:'';
+  $('#cmMini').innerHTML=ln.slice(0,220).map((s,i)=>{const w=Math.min(100,s.trimEnd().length*1.4),ind=(s.length-s.trimStart().length)*1.4;return`<i style="margin-left:${ind}px;width:${Math.max(0,w-ind)}px;${i+1===cl?'background:#0e639c;opacity:1':''}"></i>`}).join('');
+  const ed=$('#cmEd'),cr=$('#cmCur');const tgt=cr.offsetTop-ed.clientHeight*.45;if(Math.abs(ed.scrollTop-tgt)>ed.clientHeight*.3||X.back)ed.scrollTop=Math.max(0,tgt);
+  $('#cmLine').style.top=cr.offsetTop+'px';
+  const ac=$('#cmAc');if(X.ac&&!X.back){const r1=cr.getBoundingClientRect(),er=ed.getBoundingClientRect();ac.style.left=(r1.left-er.left+ed.scrollLeft-10)+'px';ac.style.top=(r1.top-er.top+ed.scrollTop+20)+'px';ac.innerHTML=X.ac.opts.map((o,i)=>`<div class="${i===0?'on':''}"><b>${F.l==='js'?'ƒ':F.l==='css'?'◆':'‹›'}</b>${esc(o)}</div>`).join('');ac.style.display='block'}else ac.style.display='none';
+  const t=Date.now();if(t-cmPrevT>600){cmPrevT=t;const H=disp(P,0).t,C=disp(P,1).t;$('#cmFrame').srcdoc=H.replace(/<script[\s\S]*?(<\/script>|$)/,'').replace('<link rel="stylesheet" href="src/css/style.css">','<style>'+C+'</style>')}
 }
+function cmType(){cmStep();cmRender();const t=Date.now();if(t-cmSaveT>4000){cmSaveT=t;S.cm=JSON.parse(JSON.stringify(CM));save()}}
 function cmToggle(){
   cmOpen=!cmOpen;$('#cm').classList.toggle('on',cmOpen);
-  if(cmOpen){if(!cmTerm.length)termStart(cmProj(CM.p));else term([]);cmPrevT=0;cmRender();try{if(!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>cmFs=true).catch(()=>{})}}catch(e){}}
-  else{S.cm={p:CM.p,f:CM.f,i:CM.i};save();if(cmFs&&document.fullscreenElement){document.exitFullscreen().catch(()=>{})}cmFs=false}
+  if(cmOpen){if(!cmTerm.length)termStart(cmState());else term([]);cmPrevT=0;cmRender();try{if(!document.fullscreenElement){document.documentElement.requestFullscreen().then(()=>cmFs=true).catch(()=>{})}}catch(e){}}
+  else{S.cm=JSON.parse(JSON.stringify(CM));save();if(cmFs&&document.fullscreenElement){document.exitFullscreen().catch(()=>{})}cmFs=false}
 }
 window.addEventListener('keydown',e=>{
   if(e.key==='F2'){e.preventDefault();e.stopPropagation();cmToggle();return}
@@ -2085,6 +2106,7 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();e.stopPropagation();cmType();
 },true);
 $('#cmBtn').onclick=cmToggle;$('#cmX').onclick=cmToggle;
+
 
 const MAILS=[
  {s:'{pr} hakkında bilgi',b:'Merhaba {me} Hanım,\n\n{co} için yeni bir {pr} yaptırmak istiyoruz. Daha önce yaptığınız çalışmaları inceledik, tarzınızı çok beğendik. Süre ve süreç hakkında bilgi alabilir miyiz?\n\nİyi çalışmalar,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nİlginiz için çok teşekkür ederim. {pr} çalışmaları genellikle 2-3 hafta sürüyor. Kısa bir görüşmeyle ihtiyaçlarınızı netleştirip size detaylı bir plan ve teklif hazırlayabilirim. Bu hafta hangi gün uygunsunuz?\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Merhaba {me} Hanım,\n\nPerşembe öğleden sonra bizim için uygun. Görüşmek üzere.\n\nİyi çalışmalar,\n{full}'},
