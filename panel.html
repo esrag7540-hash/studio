@@ -90,6 +90,14 @@ main{flex:1;display:flex;flex-direction:column;min-width:0}
 @keyframes tp{30%{transform:translateY(-4px);opacity:.5}}
 .dsep{align-self:center;font-size:11px;color:var(--mute);background:var(--panel2);padding:3px 12px;border-radius:10px;margin:10px 0 4px}
 .cin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.chat.one{grid-template-columns:1fr}
+.shc{display:flex;align-items:center;gap:18px;margin-bottom:14px;flex-wrap:wrap}.shc>div:first-child{min-width:220px}.shc b{display:block;font-size:15px;margin-bottom:3px}.shc small{color:var(--mute);font-size:12px}
+.shb{display:flex;gap:8px;flex:1;justify-content:center;flex-wrap:wrap}.shb button{padding:11px 18px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:13px}.shb button:hover{border-color:var(--acc)}.shb button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.shu label{font-size:11px;color:var(--mute);display:block;margin-bottom:4px}.shu input{width:170px}
+.gav{display:flex;flex-shrink:0}.gav span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;border:2px solid var(--panel);margin-left:-9px}.gav span:first-child{margin-left:0}
+.gn{display:block;font-size:12px;margin-bottom:3px}
+.bb.ho{max-width:min(78%,560px);border-left:3px solid var(--warn);line-height:1.55}
+.bb.mine.ho{border-left:0;border-right:3px solid var(--warn)}
 @media(max-width:900px){.chat{grid-template-columns:1fr;height:auto}.clst{max-height:220px;border-right:0;border-bottom:1px solid var(--line)}.cms{height:420px}}
 .pr .sw{flex:0 0 34px}
 .pfgrid .empty{grid-column:1/-1}
@@ -341,6 +349,7 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
   </section>
 
   <section class="view" id="v-mesai">
+    <div class="card shc"><div><b>🗓 Vardiyam</b><small id="shSt"></small></div><div class="shb" id="shBtns"></div><div class="shu"><label>Şu tarihe kadar</label><input type="date" id="shUntil"></div></div>
     <div class="grid4">
       <div class="card stat"><small>Bugün</small><b id="mToday">0s 0dk</b><span>Süre sayacından</span></div>
       <div class="card stat"><small>Bu Hafta</small><b id="mWeek">0s 0dk</b><span>Pazartesiden beri</span></div>
@@ -379,7 +388,8 @@ dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
   </section>
 
   <section class="view" id="v-mesaj">
-    <div class="mtabs"><button class="btn" id="tabChat">💬 Sohbetler</button><button class="btn gh" id="tabForm">📥 Site Talepleri</button></div>
+    <div class="mtabs"><button class="btn" id="tabChat">💬 Sohbetler</button><button class="btn gh" id="tabMuh">👥 Şef Muhabbet</button><button class="btn gh" id="tabAkis">📋 Şef - İş Akışı</button><button class="btn gh" id="tabForm">📥 Site Talepleri</button></div>
+    <div id="paneGroup" style="display:none"><div class="chat one"><div class="cwin"><div class="chd" id="gHead"></div><div class="cms" id="gMsgs"></div><form class="cin" id="gForm"><input id="gIn" placeholder="Gruba mesaj yaz…" autocomplete="off"><button class="btn">Gönder</button></form></div></div></div>
     <div id="paneChat"><div class="chat"><div class="clst" id="cList"></div><div class="cwin"><div class="chd" id="cHead"></div><div class="cms" id="cMsgs"></div><form class="cin" id="cForm"><input id="cIn" placeholder="Mesaj yaz…" autocomplete="off"><button class="btn">Gönder</button></form></div></div></div>
     <div id="paneForm" style="display:none">
     <div class="tb"><button class="btn gh" id="mAll">Tümü</button><button class="btn gh" id="mNew">Okunmamış</button><span class="st">Sitendeki iletişim formundan gelen talepler burada görünür.</span></div>
@@ -470,7 +480,7 @@ function show(v){
   $('#title').textContent=TITLES[v];
   if(v==='panel')renderPanel();
   if(v==='tasarim')draw();
-  if(v==='mesai')renderMesai();
+  if(v==='mesai'){renderMesai();renderShift()}
   if(v==='takvim')renderCal();
   if(v==='mesaj'&&window.setTab)setTab(mTab);
 }
@@ -492,7 +502,7 @@ $('#tBtn').onclick=()=>{
   const t=S.timer;
   if(t.running){t.acc+=Date.now()-t.start;t.running=false;if(Date.now()-t.start>30000)S.sessions.push({s:t.start,e:Date.now()});log('Çalışma oturumu durduruldu ('+fmt(t.acc)+')')}
   else{t.start=Date.now();t.running=true;log('Çalışma oturumu başlatıldı')}
-  save();tick();renderPanel();if($('#v-mesai').classList.contains('on'))renderMesai();
+  save();tick();renderPanel();if($('#v-mesai').classList.contains('on'))renderMesai();if(window.groupHook)groupHook();
 };
 function tick(){
   const e=elapsed();
@@ -1218,7 +1228,7 @@ window.applyState=d=>{
   sel=null;renderProfile();loadSet();renderKan();renderPanel();$('#bgIn').value=D().bg;
   if(!S.palette)gen();else renderPal();
   code.value=S.code||'';upd();tSel=S.tpl||0;SNIP=TPLS[tSel].c;renderTpls();
-  renderLayers();renderProps();draw();tick();chatEnsure();seedChats();reqEnsure();seedReqs();renderChats();renderNotifs();checkAlerts();if($('#v-takvim').classList.contains('on'))renderCal();
+  renderLayers();renderProps();draw();tick();chatEnsure();seedChats();reqEnsure();seedReqs();if(window.groupsInit)groupsInit();renderChats();renderNotifs();checkAlerts();if($('#v-takvim').classList.contains('on'))renderCal();
 };
 window.getState=()=>S;
 
@@ -1387,7 +1397,7 @@ function scheduleLive(){setTimeout(()=>{const h=new Date().getHours();if(h>=8&&h
 function tago(t){const d=dk(t);if(d===dk(Date.now()))return hm(t);const y=new Date();y.setDate(y.getDate()-1);return d===dk(y)?'Dün':new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}
 function dayLabel(t){const d=dk(t);if(d===dk(Date.now()))return'Bugün';const y=new Date();y.setDate(y.getDate()-1);return d===dk(y)?'Dün':new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}
 const lastOf=ch=>ch.msgs[ch.msgs.length-1];
-function updBadge(){const a=allReqs().filter(m=>!m.okundu).length,b=S.chats.reduce((s,c)=>s+(c.unread||0),0);$('#bdg').textContent=(a+b)||'';$('#tabChat').textContent='💬 Sohbetler'+(b?' ('+b+')':'');$('#tabForm').textContent='📥 Site Talepleri'+(a?' ('+a+')':'')}
+function updBadge(){const a=allReqs().filter(m=>!m.okundu).length,b=S.chats.reduce((s,c)=>s+(c.unread||0),0),G=S.groups||{},mu=(G.muh&&G.muh.u)||0,ak=(G.akis&&G.akis.u)||0;$('#bdg').textContent=(a+b+mu+ak)||'';$('#tabChat').textContent='💬 Sohbetler'+(b?' ('+b+')':'');$('#tabMuh').textContent='👥 Şef Muhabbet'+(mu?' ('+mu+')':'');$('#tabAkis').textContent='📋 Şef - İş Akışı'+(ak?' ('+ak+')':'');$('#tabForm').textContent='📥 Site Talepleri'+(a?' ('+a+')':'')}
 function chatItem(ch,sm){const c=CT(ch.id),m=lastOf(ch);return`<div class="ci ${!sm&&ch.id===chatSel?'on':''}" data-ch="${ch.id}"><div class="av" style="background:${c.c}">${ini(c.name)}</div><div><b>${c.name}<small>${tago(m.t)}</small></b><p>${typing[ch.id]?'<i style="color:var(--ok)">yazıyor…</i>':(m.me?'Sen: ':'')+esc(m.text)}</p></div>${ch.unread?`<em>${ch.unread}</em>`:''}</div>`}
 function renderDashChats(){const L=S.chats.filter(c=>c.msgs.length).sort((a,b)=>lastOf(b).t-lastOf(a).t).slice(0,4);$('#dChats').innerHTML=L.length?L.map(ch=>chatItem(ch,1)).join(''):'<div class="empty">Mesaj yok.</div>'}
 function renderChats(){
@@ -1406,8 +1416,8 @@ function renderChats(){
   renderDashChats();updBadge();
 }
 function openChat(id){chatSel=id;show('mesaj');setTab('chat')}
-function setTab(t){mTab=t;$('#tabChat').classList.toggle('gh',t!=='chat');$('#tabForm').classList.toggle('gh',t!=='form');$('#paneChat').style.display=t==='chat'?'':'none';$('#paneForm').style.display=t==='form'?'':'none';if(t==='chat')renderChats();if(t==='form')renderMsgs()}
-$('#tabChat').onclick=()=>setTab('chat');$('#tabForm').onclick=()=>setTab('form');
+function setTab(t){mTab=t;[['chat','#tabChat'],['muh','#tabMuh'],['akis','#tabAkis'],['form','#tabForm']].forEach(([k,id])=>$(id).classList.toggle('gh',t!==k));$('#paneChat').style.display=t==='chat'?'':'none';$('#paneForm').style.display=t==='form'?'':'none';$('#paneGroup').style.display=(t==='muh'||t==='akis')?'':'none';if(t==='chat')renderChats();if(t==='form')renderMsgs();if(t==='muh'||t==='akis'){gSel=t;renderGroup();$('#gIn').focus()}}
+$('#tabChat').onclick=()=>setTab('chat');$('#tabMuh').onclick=()=>setTab('muh');$('#tabAkis').onclick=()=>setTab('akis');$('#tabForm').onclick=()=>setTab('form');
 $('#cList').onclick=e=>{const c=e.target.closest('[data-ch]');if(c){chatSel=c.dataset.ch;renderChats();$('#cIn').focus()}};
 $('#dChats').onclick=e=>{const c=e.target.closest('[data-ch]');if(c)openChat(c.dataset.ch)};
 $('#cForm').onsubmit=e=>{
@@ -1418,6 +1428,138 @@ $('#cForm').onsubmit=e=>{
 };
 chatEnsure();seedChats();reqEnsure();seedReqs();scheduleLive();updBadge();
 setInterval(()=>{seedChats();seedReqs();if($('#v-panel').classList.contains('on')){renderActs();renderDashChats()}if($('#v-mesaj').classList.contains('on'))renderChats()},60000);
+
+const GM={ahmet:{n:'Ahmet',c:'#a78bfa',s:8,e:16,to:'Ilgaz',toId:'ilgaz'},buse:{n:'Buse',c:'#f472b6',s:9,e:17,to:'Ilgaz',toId:'ilgaz'},ilgaz:{n:'Ilgaz',c:'#22d3ee',s:12,e:20,to:'Ahmet (yarın sabah)',toId:null}};
+const MORN=[
+ [['ilgaz','Günaydın millet ☀️'],['buse','Günaydınnn 😊'],['ahmet','Günaydın, kahveler benden bugün ☕'],['me','Ahmet sen bir tanesin 😄'],['ilgaz','Burcu naber, dün akşam nasıldı?'],['me','İyiydi ya, biraz dinlendim. Sen?'],['ilgaz','Ailecek yemeğe çıktık, güzeldi 🙂']],
+ [['buse','Günaydın herkese 🌸'],['ahmet','Günaydın! Bugün hava çok güzel'],['me','Günaydın 😊 kahvemi aldım, güne hazırım'],['ilgaz','Burcu naber, nasılsın?'],['me','İyiyim, erken yattım dün, dinç uyandım 😅'],['buse','Ooo maşallah, ben hâlâ uyanamadım 😴']],
+ [['ahmet','Günaydın ekip 👋'],['me','Günaydın Ahmet, nasılsın?'],['ahmet','İyiyim, trafik berbattı ama geldim sonunda 😅'],['buse','Ben de 20 dakika yolda bekledim 😩'],['ilgaz','Ben öğlen geliyorum, kahvemi ayırın 😄'],['me','Ayırdık bile ☕']],
+ [['me','Günaydın arkadaşlar 😊'],['buse','Günaydın Burcu, bugün çok şıksın bu arada 😍'],['me','Teşekkürler canım 🥰'],['ahmet','Günaydın, bugün yoğun bir gün bizi bekliyor 💪'],['ilgaz','Günaydın, kolay gelsin herkese']]
+];
+const MID=[
+ [['buse','Kızlar dün akşam o diziyi izlediniz mi?'],['me','İzledim! Son bölüm efsaneydi 😱'],['buse','Değil mi yaa, hâlâ etkisindeyim'],['ahmet','Spoiler vermeyin ben daha izlemedim 😅'],['ilgaz','Ahmet sen her şeyi bir hafta geriden takip ediyorsun 😂']],
+ [['ahmet','Lavanta Kafe sitesinin menü sayfası bitti mi Burcu?'],['me','Bitti, akşam son kontrolü yapıp yayına alıyorum'],['ahmet','Süpersin 👏'],['buse','Burcu bana da Nova Butik story şablonlarını atar mısın, ekibe göstereceğim'],['me','Tabii, drive linkini buraya bırakıyorum'],['buse','Teşekkürler canım 💕']],
+ [['ilgaz','Öğlen ne yiyoruz?'],['buse','Mantı olur mu? 🥟'],['ahmet','Ben varım'],['me','Bence de mantı, köşedeki yer güzeldi'],['ilgaz',"Tamam 12:30'da aşağıdayız"]],
+ [['me','Arkadaşlar FitTrack ekranları için fikrinizi alabilir miyim? A mı B mi?'],['ilgaz','B daha ferah duruyor bence'],['buse','Ben de B diyorum, renkler çok güzel'],['ahmet','B, ama butonları biraz büyütebilirsin'],['me','Tamamdır, B ile devam ediyorum, teşekkürler 🙏']],
+ [['buse','Yorgunluktan ölüyorum bugün 😩'],['ilgaz','Bir kahve molası verelim mi?'],['me','Ben hemen geliyorum ☕'],['ahmet','Bana da latte söyleyin lütfen'],['buse','Tamam Ahmet, seninkini de alıyoruz 😄']],
+ [['ahmet','Burcu, Demir Bey toplantıda senin işini çok övdü bu arada'],['me','Ciddi misin? 😊'],['ahmet','Evet, "ekibin en titiz tasarımcısı" dedi'],['buse','Hak ediyorsun ama 👏'],['ilgaz','Kesinlikle, tebrikler Burcu 🎉'],['me','Çok teşekkür ederim, siz olmasanız olmaz ❤️']],
+ [['ilgaz','Hukuk bürosu sitesinin çevirileri geldi mi?'],['me','Geldi, yarın sabah yerleştireceğim'],['ilgaz','Tamam, müşteri soruyordu, ben haber veririm'],['buse','Burcu bu arada hukuk sitesi çok şık olmuş, gördüm'],['me','Teşekkürler Buse 😊']],
+ [['buse','Hafta sonu için plan var mı?'],['ahmet','Pikniğe gidelim diyorum, hava güzel olacakmış'],['ilgaz','Ben varım 🧺'],['me','Ben de! Ben börek yaparım'],['buse',"Burcu'nun böreği varsa ben kesin geliyorum 😍"]],
+ [['ahmet','Yeni gelen müşteri taleplerini gördünüz mü? 3 tane daha var'],['ilgaz','Gördüm, inşaat firmasını ben arayabilirim'],['me','Pastane logosunu ben alayım, tam benlik bir iş 🧁'],['buse','Otelin sosyal medyası bende o zaman'],['ahmet','Süper, paylaştırdık 👌']],
+ [['ilgaz','Bu akşam maç var, izleyen?'],['ahmet','Tabii ki, kaçırmam ⚽'],['buse','Ben yine diziye devam 😄'],['me',"Ben de Buse'ye katılıyorum 😂"],['ilgaz','Kızlar ve dizileri 😅']],
+ [['me','Kim çay istiyor? Demliyorum 🍵'],['ahmet','Ben!'],['ilgaz','Ben de'],['buse','Ben de bir tane alayım, şekersiz olsun']],
+ [['buse','Burcu yeni aldığın ayakkabılar çok güzelmiş, nereden aldın? 😍'],['me','Teşekkürler! Online aldım, linki atarım sana'],['buse','Aaa lütfen at 🙏'],['ilgaz','Buse yine alışveriş modunda 😂'],['buse','Ne yapayım, hak ettim 😄']],
+ [['ahmet','Müşteri Lavanta Kafe sitesini çok beğenmiş, telefonda anlattı'],['me','Ooo ne güzel 🎉'],['ilgaz','Tebrikler Burcu, eline sağlık'],['buse','Takım olarak harikayız bence 💪']],
+ [['ilgaz','Burcu Figma dosyasında kalabalık oldu, sayfaları düzenler misin bir ara?'],['me','Tamam, öğleden sonra toparlarım'],['ilgaz','Süper, teşekkürler 🙏'],['ahmet','İsimlendirmeleri de standart yapalım derim'],['me','Aynen, ona göre düzenliyorum 👍']],
+ [['me','Bugün öğle arası yürüyüşe çıkan var mı? 🚶‍♀️'],['buse','Ben gelirim, biraz hava almam lazım'],['ilgaz','Ben de katılırım'],['ahmet','Ben toplantıdayım, siz gidin 😅']],
+ [['ahmet','Arkadaşlar cuma akşamı ekip yemeği yapalım mı?'],['buse','Evet evet 😍'],['me','Çok iyi fikir, ben varım'],['ilgaz','Rezervasyonu ben yaparım 👍'],['ahmet','Süper, saat 8 gibi olsun']],
+ [['buse','Burcu müşteri yeni renkleri onayladı mı?'],['me','Onayladı! Pembe tonlarda karar kıldık 💕'],['buse','Yaşasın, ben de öyle umuyordum'],['ilgaz','Eline sağlık ikinizin de 👏']],
+ [['ilgaz','Hava bugün çok kapalı, yağmur yağacak galiba ☔'],['me','Ben şemsiye almadım ya 😩'],['ahmet','Arabayla bırakırım akşam, merak etme'],['me','Çok naziksin Ahmet, teşekkürler 🙏'],['buse','Beni de unutma Ahmet 😄']]
+];
+const EVE=[
+ [['ahmet','Bugün çok verimli geçti, herkesin eline sağlık 👏'],['buse','Yorulduk ama değdi'],['ilgaz','Ben biraz daha buradayım, iyi akşamlar size 👋'],['me','İyi akşamlar herkese 😊']],
+ [['buse','Ben çıkıyorum arkadaşlar, iyi akşamlar 👋'],['me','İyi akşamlar Buse, yarın görüşürüz 😊'],['ahmet','Görüşürüz, dikkatli git'],['ilgaz','İyi akşamlar 🌙']],
+ [['me','Bugünlük benden bu kadar, yarın görüşürüz 😊'],['ilgaz','Eline sağlık Burcu, iyi akşamlar'],['buse','Görüşürüz canım 💕'],['ahmet','İyi akşamlar 👋']]
+];
+const MLIVE={ahmet:['Kahve isteyen var mı? ☕','Burcu işler nasıl gidiyor?','Müşteri yeni revizyonu onayladı 🎉','Toplantıdan çıktım, her şey yolunda 👍'],buse:['Bugün ofis çok sessiz 😄','Burcu naber, nasılsın? 😊','Bu akşam ne yapıyorsunuz?','Biri bana şu Figma dosyasını tekrar atabilir mi?'],ilgaz:['Öğlen yürüyüşe çıkan var mı?','Burcu yeni tasarımı gördüm, çok güzel olmuş 👏','Çay demledim, isteyen gelsin 🍵','Arkadaşlar yarın sabah toplantı 10:00 unutmayın']};
+const FR=['Haha aynen 😂','Katılıyorum 👍','Ooo güzel 😍','Hadi ya 😄','Kesinlikle!','Süper fikir 👏','Ahaha çok iyi 😂','Burcu sen bir tanesin 😊'];
+const STARTS=['👋 Mesaiye başladım, kolay gelsin herkese','Mesaideyim arkadaşlar 👋','Mesaiye başladım, bir şey olursa buradayım 🙂'];
+const DONE={ahmet:['Lavanta Kafe menü sayfası tamamlandı','Kerem Bey ile ön görüşme yapıldı','Yeni gelen 2 talep yanıtlandı','Rezervasyon formu test edildi','Fotoğraflar siteye yerleştirildi'],buse:['Nova Butik story seti teslim edildi','Vitrin afişi baskıya gönderildi','Otel için içerik planı hazırlandı','Kampanya görselleri revize edildi','Sosyal medya takvimi güncellendi'],ilgaz:['Hukuk sitesi iletişim sayfası bitti','Çeviri metinleri yerleştirildi','Müşteri toplantısı notları paylaşıldı','Pastane logo eskizleri müşteriye iletildi','Site hız testleri yapıldı'],me:['FitTrack karanlık mod ekranları tamamlandı','Lavanta Kafe ana sayfa revizyonu yapıldı','Nova Butik story şablonları hazırlandı','Hukuk sitesi ana sayfa taslağı paylaşıldı','İkon seti export edilip klasöre yüklendi']};
+const ONG={ahmet:['Kerem Bey teklif dosyası','Lavanta Kafe galeri düzeni'],buse:['Otel Instagram ilk 6 gönderi','Sabun ambalaj eskizleri'],ilgaz:['Hukuk sitesi ekip sayfası','Diyetisyen markası logo çalışması'],me:['FitTrack onboarding ekranları','Pastane logo eskizleri','Hukuk sitesi İngilizce versiyonu']};
+const NOTES=["Yarın 10:00'da müşteri toplantısı var, unutmayalım",'Revizyon dosyaları ortak klasörde','Acil bir durum yok, her şey yolunda 👍','Müşteri dönüşü bekleniyor, gelirse haber verin','Teslim tarihi cuma, takvime ekledim'];
+const ACK=['Devraldım 👍','Devraldım, eline sağlık 🙏','Tamamdır, devraldım 👌'];
+let gSel='muh',gTyping={};
+const myName=()=>S.profile.name&&S.profile.name!=='Tasarımcı'?S.profile.name:'Burcu';
+const pickN=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
+const one=a=>a[Math.floor(Math.random()*a.length)];
+function dayAt(d,h,m){const x=new Date();x.setDate(x.getDate()-d);x.setHours(h,m||0,0,0);return x.getTime()}
+function pushRd(g,rd,t){rd.forEach(([f,x])=>{t+=rnd(.5,4)*60e3;g.msgs.push({f,text:x,t:Math.round(t)})});return t}
+function genMuh(d){const g=S.groups.muh;pushRd(g,one(MORN),dayAt(d,9,5)+rnd(0,25)*60e3);const mids=pickN(MID,4+Math.floor(Math.random()*3));const sl=mids.map(()=>dayAt(d,10,20)+rnd(0,7*60)*60e3).sort((a,b)=>a-b);mids.forEach((rd,i)=>pushRd(g,rd,sl[i]));pushRd(g,one(EVE),dayAt(d,18,5)+rnd(0,25)*60e3)}
+function hoText(name,s,e,done,ong,note,to){return`🔄 MESAİ DEVRİ — ${name}\n⏰ ${hm(s)} – ${hm(e)}  (${hrs(e-s)})\n\n✅ Tamamlananlar:\n${done.map(x=>'• '+x).join('\n')}\n\n⏳ Devam edenler:\n${ong.map(x=>'• '+x).join('\n')}\n\n📌 Not: ${note}\n\n➡️ Devralan: ${to}`}
+function genAkis(d){const g=S.groups.akis,r=roster();['ilgaz','me','buse','ahmet'].forEach(pp=>{if(pp==='me'&&!S.shift)return;const k=r[pp],b=dayAt(d,SH[k].s),s=b+rnd(0,6)*60e3,e=b+8*3600e3-rnd(1,8)*60e3;const nx=onShift(shNext(k)).filter(x=>x!==pp),to=nx.map(PN).join(' & ')||'Sonraki vardiya',ackBy=nx.find(x=>x!=='me')||null;g.msgs.push({f:pp,text:pp==='me'?'👋 Mesaiye başladım, kolay gelsin herkese':one(STARTS),t:Math.round(s),gen:1});if(pp==='me')g.msgs.push({f:'me',auto:1,ho:1,s:Math.round(s),t:Math.round(e),to,gen:1});else g.msgs.push({f:pp,text:hoText(GM[pp].n,s,e,pickN(DONE[pp],2+Math.floor(Math.random()*2)),pickN(ONG[pp],1+Math.floor(Math.random()*2)),one(NOTES),to),t:Math.round(e),ho:1,gen:1});if(ackBy)g.msgs.push({f:ackBy,text:pp==='me'?'Devraldım '+myName()+', eline sağlık 👍':one(ACK),t:Math.round(e+rnd(2,9)*60e3),gen:1})})}
+function seedGroups(){
+  S.groups=S.groups||{};const G=S.groups;G.muh=G.muh||{msgs:[],u:0};G.akis=G.akis||{msgs:[],u:0,posted:[]};
+  const t0=dk(Date.now());if(G.day===t0)return;
+  if(S.shift&&t0>=S.shift.until&&S.shift.warned!==t0){S.shift.warned=t0;setTimeout(()=>notify('🗓 Vardiya süren doldu, Mesai bölümünden bu haftanın vardiyasını seç'),1500)}
+  (G.day?[0]:[3,2,1,0]).forEach(d=>{genMuh(d);genAkis(d)});
+  G.day=t0;['muh','akis'].forEach(k=>{G[k].msgs.sort((a,b)=>a.t-b.t);G[k].msgs=G[k].msgs.slice(-450)});save();
+}
+function myHO(s,to0){
+  const re=/taşındı|tamamlandı|oluşturuldu|ilerleme|dönüştürüldü|yanıt verildi|Portföye|planlandı/;
+  let done=S.activity.filter(a=>a.t>=s.s&&a.t<=s.e+6e4&&re.test(a.text)).slice(0,4).map(a=>a.text.replace(/^💬 /,''));
+  if(!done.length)done=S.tasks.filter(t=>t.done).slice(0,3).map(t=>t.text);
+  if(!done.length)done=pickN(DONE.me,2);
+  let ong=S.projects.filter(p=>p.stage<3).slice(0,3).map(p=>`${p.name} (${p.client}) · %${p.progress}`);if(!ong.length)ong=pickN(ONG.me,2);
+  const up=S.projects.filter(p=>p.stage<3&&p.due).sort((a,b)=>a.due.localeCompare(b.due))[0];
+  const note=up?`En yakın teslim: ${up.name} — ${new Date(up.due).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})}`:'Acil bir durum yok, her şey yolunda 👍';
+  const to=to0||(new Date(s.e).getHours()<19?'Ilgaz':'Ahmet (yarın sabah)');
+  return{text:hoText(myName(),s.s,s.e,done,ong,note,to),toId:to==='Ilgaz'?'ilgaz':'ahmet'};
+}
+function syncMy(live){
+  const g=S.groups.akis;g.posted=g.posted||[];const lim=Date.now()-4*864e5;
+  S.sessions.filter(s=>s.e&&s.s>lim&&!g.posted.includes(s.s)).forEach(s=>{
+    if(g.startPosted!==s.s)g.msgs.push({f:'me',text:STARTS[0],t:s.s});
+    const isLive=live&&Date.now()-s.e<5*60e3,h=myHO(s);
+    if(!isLive){h.text=hoText(myName(),s.s,s.e,pickN(DONE.me,2),pickN(ONG.me,2),one(NOTES),h.toId==='ilgaz'?'Ilgaz':'Ahmet (yarın sabah)')}
+    g.msgs.push({f:'me',text:h.text,t:s.e,ho:1});g.posted.push(s.s);
+    if(isLive){log('Mesai devri paylaşıldı');setTimeout(()=>groupIncoming('akis',h.toId,'Devraldım '+myName()+', eline sağlık 👍'),rnd(60,150)*1000)}
+    else g.msgs.push({f:h.toId,text:'Devraldım '+myName()+', eline sağlık 👍',t:Math.round(s.e+rnd(2,9)*60e3)});
+  });
+  g.posted=g.posted.slice(-60);g.msgs.sort((a,b)=>a.t-b.t);
+}
+window.groupHook=()=>{if(S.shift)return;const g=S.groups.akis;if(S.timer.running&&g.startPosted!==S.timer.start){g.msgs.push({f:'me',text:one(STARTS),t:S.timer.start});g.startPosted=S.timer.start}syncMy(true);save();if(viewingG('akis'))renderGroup();updBadge()};
+const viewingG=k=>$('#v-mesaj').classList.contains('on')&&mTab===k;
+function groupIncoming(k,id,text){const g=S.groups[k];g.msgs.push({f:id,text,t:Date.now()});g.last=Date.now();if(!viewingG(k))g.u=(g.u||0)+1;if(gTyping[k])gTyping[k]=null;save();if(viewingG(k))renderGroup();updBadge()}
+function groupTick(){
+  fillAuto();const now=Date.now();
+  ['muh','akis'].forEach(k=>{const g=S.groups[k];
+    if(!g.last){g.last=now;g.u=g.msgs.filter(m=>m.f!=='me'&&m.t<=now&&m.t>now-90*60e3).length;return}
+    const nw=g.msgs.filter(m=>m.f!=='me'&&m.t>g.last&&m.t<=now);
+    if(nw.length){if(!viewingG(k))g.u=(g.u||0)+nw.length;if(k==='akis')nw.filter(m=>m.ho&&GM[m.f]).forEach(m=>{notify('🔄 '+GM[m.f].n+' mesai devrini paylaştı');log(GM[m.f].n+' mesai devrini paylaştı')});if(viewingG(k))renderGroup()}
+    g.last=now});
+  save();updBadge();
+}
+function renderGroup(){
+  fillAuto();const k=gSel,g=S.groups&&S.groups[k],now=Date.now();if(!g)return;
+  if(viewingG(k)&&g.u){g.u=0;save();updBadge()}
+  const ttl=k==='muh'?'👥 Şef Muhabbet':'📋 Şef - İş Akışı',sub=k==='muh'?'Ilgaz, Buse, Ahmet, Sen':(S.shift?'Vardiyan: '+SH[S.shift.k].l+' · ':'')+'Mesai devirleri · Ilgaz, Buse, Ahmet, Sen';
+  $('#gHead').innerHTML=`<div class="gav">${Object.values(GM).map(m=>`<span style="background:${m.c}">${m.n[0]}</span>`).join('')}<span style="background:#e11d48">${esc(myName()[0])}</span></div><div><b>${ttl}</b><br><small>${gTyping[k]?`<span style="color:var(--ok)">${gTyping[k]} yazıyor…</span>`:sub}</small></div>`;
+  let last='',lf='';
+  $('#gMsgs').innerHTML=g.msgs.filter(m=>m.t<=now&&m.text).slice(-220).map(m=>{const d=dk(m.t),sp=d!==last?`<div class="dsep">${dayLabel(m.t)}</div>`:'';if(sp)lf='';last=d;const me=m.f==='me',mm=GM[m.f]||{n:'?',c:'#888'},nm=me||lf===m.f?'':`<b class="gn" style="color:${mm.c}">${mm.n}</b>`;lf=m.f;return sp+`<div class="bb ${me?'mine':''} ${m.ho?'ho':''}">${nm}${esc(m.text)}<small>${hm(m.t)}${me?' ✓✓':''}</small></div>`}).join('')+(gTyping[k]?'<div class="bb typ"><span></span><span></span><span></span></div>':'');
+  $('#gMsgs').scrollTop=1e9;
+}
+$('#gForm').onsubmit=e=>{
+  e.preventDefault();const v=$('#gIn').value.trim();if(!v)return;const k=gSel;
+  S.groups[k].msgs.push({f:'me',text:v,t:Date.now()});$('#gIn').value='';save();renderGroup();
+  const n=k==='muh'?1+(Math.random()<.45?1:0):1;
+  pickN(Object.keys(GM),n).forEach((id,i)=>{setTimeout(()=>{gTyping[k]=GM[id].n;if(viewingG(k))renderGroup();setTimeout(()=>groupIncoming(k,id,k==='muh'?one(FR):one(['👍','Tamamdır','Not aldım 👌','Teşekkürler '+myName()+' 🙏'])),rnd(2,5)*1000)},rnd(12,40)*1000+i*22000)});
+};
+function scheduleMuh(){setTimeout(()=>{const h=new Date().getHours();if(h>=9&&h<19&&S.groups){const id=one(Object.keys(GM));groupIncoming('muh',id,one(MLIVE[id]))}scheduleMuh()},rnd(10,22)*60e3)}
+const SH={s3:{s:0,l:'00:00 – 08:00'},s1:{s:8,l:'08:00 – 16:00'},s2:{s:16,l:'16:00 – 00:00'}};
+const SHO=['s3','s1','s2'];
+const shNext=k=>SHO[(SHO.indexOf(k)+1)%3],shPrev=k=>SHO[(SHO.indexOf(k)+2)%3];
+function roster(){const m=(S.shift&&S.shift.k)||'s1';return{me:m,buse:m,ahmet:shNext(m),ilgaz:shPrev(m)}}
+const onShift=k=>{const r=roster();return Object.keys(r).filter(p=>r[p]===k)};
+const PN=p=>p==='me'?myName():GM[p].n;
+function nextMonday(){const d=new Date();d.setDate(d.getDate()+((8-d.getDay())%7||7));return dk(d)}
+function fillAuto(){const g=S.groups&&S.groups.akis;if(!g)return;const now=Date.now();g.msgs.forEach(m=>{if(m.auto&&!m.text&&m.t<=now){m.text=myHO({s:m.s,e:m.t},m.to).text;if(now-m.t<3600e3)log('Mesai devri paylaşıldı ('+hm(m.s)+' – '+hm(m.t)+')')}})}
+function setShift(k,until){
+  S.shift={k,until};const g=S.groups.akis;
+  g.msgs=g.msgs.filter(m=>m.f==='me'&&!m.auto&&!m.gen&&!/^👋|MESAİ DEVRİ/.test(m.text||''));
+  [3,2,1,0].forEach(genAkis);g.msgs.sort((a,b)=>a.t-b.t);g.last=Date.now();fillAuto();save();renderShift();
+  if(viewingG('akis'))renderGroup();log('Vardiya güncellendi: '+SH[k].l);toast('Vardiyan: '+SH[k].l);
+}
+function renderShift(){
+  const k=S.shift&&S.shift.k;
+  $('#shBtns').innerHTML=['s1','s2','s3'].map(x=>`<button data-sh="${x}" class="${x===k?'on':''}">${SH[x].l}</button>`).join('');
+  if(!$('#shUntil').value)$('#shUntil').value=(S.shift&&S.shift.until)||nextMonday();
+  const u=S.shift&&S.shift.until?new Date(S.shift.until+'T12:00').toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'}):'';
+  $('#shSt').textContent=k?(dk(Date.now())>=S.shift.until?'Vardiya süren doldu, bu haftanın vardiyasını seç':`${SH[k].l} vardiyasındasın · ${u} gününe kadar`):'Bu haftaki vardiyanı seç, İş Akışı mesajların buna göre otomatik oluşsun';
+}
+$('#shBtns').onclick=e=>{const b=e.target.closest('[data-sh]');if(b)setShift(b.dataset.sh,$('#shUntil').value||nextMonday())};
+$('#shUntil').onchange=()=>{if(S.shift){S.shift.until=$('#shUntil').value;save();renderShift()}};
+function groupsInit(){seedGroups();if(!S.shift)syncMy(false);fillAuto();groupTick()}
+groupsInit();scheduleMuh();setInterval(()=>{seedGroups();groupTick()},30000);
 
 renderProfile();loadSet();renderKan();renderPanel();
 $('#bgIn').value=D().bg;
