@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1014;--panel:#161920;--panel2:#1c2029;--line:#272c37;--txt:#e9ebf1;--mute:#8b91a1;--acc:#7c5cff;--acc2:#22d3ee;--ok:#34d399;--warn:#fbbf24;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt);display:flex;height:100vh;overflow:hidden;font-size:14px}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none;font-size:inherit}
+input,select,textarea{font-family:inherit;font-size:13px;color:var(--txt);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:none;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+input[type=color]{padding:2px;height:36px;cursor:pointer}
+.side{width:230px;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:800;font-size:16px}
+.brand b{font-size:15px;display:block}
+.brand small{color:var(--mute);font-size:11px}
+.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:9px;color:var(--mute);font-weight:500;margin-bottom:2px;text-align:left}
+.nav button:hover{background:var(--panel2);color:var(--txt)}
+.nav button.on{background:rgba(124,92,255,.14);color:#fff}
+.nav svg{width:18px;height:18px;flex-shrink:0}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:var(--panel2)}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#f472b6,#fb923c);display:grid;place-items:center;font-weight:700}
+.me b{display:block;font-size:13px}
+.me small{color:var(--ok);font-size:11px}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{display:flex;align-items:center;gap:14px;padding:16px 26px;border-bottom:1px solid var(--line)}
+.top h1{font-size:19px;font-weight:700}
+.top .sub{color:var(--mute);font-size:12px;margin-top:2px}
+.sp{flex:1}
+.clock{font-family:'JetBrains Mono',monospace;color:var(--mute);font-size:13px}
+.btn{background:var(--acc);color:#fff;padding:9px 15px;border-radius:9px;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{filter:brightness(1.1)}
+.btn.gh{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
+.btn.sm{padding:6px 10px;font-size:12px}
+.timer{font-family:'JetBrains Mono',monospace;display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);padding:6px 6px 6px 12px;border-radius:10px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mute)}
+.dot.live{background:var(--bad);box-shadow:0 0 0 4px rgba(248,113,113,.2);animation:p 1.4s infinite}
+@keyframes p{50%{box-shadow:0 0 0 7px rgba(248,113,113,0)}}
+.view{display:none;flex:1;overflow:auto;padding:24px 26px}
+.view.on{display:block}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat small{color:var(--mute);font-size:12px}
+.stat b{display:block;font-size:26px;margin-top:6px;font-weight:700}
+.stat span{font-size:12px;color:var(--ok)}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.card h3{font-size:14px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.task{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task input{width:17px;height:17px;accent-color:var(--acc);flex-shrink:0}
+.task span{flex:1}
+.task.done span{text-decoration:line-through;color:var(--mute)}
+.x{color:var(--mute);padding:2px 6px;border-radius:6px}
+.x:hover{color:var(--bad);background:var(--panel2)}
+.row{display:flex;gap:8px}
+.act{display:flex;gap:10px;padding:8px 0;font-size:13px}
+.act i{width:7px;height:7px;border-radius:50%;background:var(--acc);margin-top:6px;flex-shrink:0}
+.act small{display:block;color:var(--mute);font-size:11px}
+.pr{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.pr:last-child{border:0}
+.sw{width:34px;height:34px;border-radius:9px;flex-shrink:0}
+.pr div{flex:1;min-width:0}
+.pr b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr small{color:var(--mute);font-size:12px}
+.bar{height:5px;background:var(--panel2);border-radius:5px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.kan{display:grid;grid-template-columns:repeat(4,minmax(220px,1fr));gap:14px;align-items:start}
+.col{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:200px}
+.col h4{font-size:13px;font-weight:600;padding:4px 6px 12px;display:flex;justify-content:space-between;color:var(--mute)}
+.col h4 em{font-style:normal;background:var(--panel2);padding:1px 8px;border-radius:10px;font-size:11px}
+.kc{background:var(--panel2);border:1px solid var(--line);border-left:3px solid;border-radius:10px;padding:12px;margin-bottom:10px}
+.kc b{font-size:13px;display:block}
+.kc small{color:var(--mute);font-size:12px;display:block;margin-top:3px}
+.kc .ft{display:flex;align-items:center;gap:4px;margin-top:10px}
+.kc .ft span{flex:1;font-size:11px;color:var(--mute)}
+.kc .ft button{padding:3px 7px;border-radius:6px;color:var(--mute);font-size:12px}
+.kc .ft button:hover{background:var(--line);color:#fff}
+.kc input[type=range]{padding:0;border:0;background:none;accent-color:var(--acc);margin-top:8px;height:auto}
+.des{display:grid;grid-template-columns:190px 1fr 240px;gap:14px;height:100%}
+.tools{display:flex;flex-direction:column;gap:6px}
+.tools button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:13px;text-align:left}
+.tools button:hover{border-color:var(--acc)}
+.tools hr{border:0;border-top:1px solid var(--line);margin:6px 0}
+.stage{background:#0a0b0e;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;background-image:radial-gradient(#1f232c 1px,transparent 1px);background-size:18px 18px}
+#cv{width:100%;max-width:1100px;box-shadow:0 20px 60px rgba(0,0,0,.5);border-radius:4px;cursor:default}
+.props{display:flex;flex-direction:column;gap:14px;overflow:auto}
+.props label{font-size:11px;color:var(--mute);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.04em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ly{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:7px;font-size:12px;cursor:pointer}
+.ly:hover{background:var(--panel2)}
+.ly.on{background:rgba(124,92,255,.18)}
+.ly span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ly button{color:var(--mute);font-size:11px;padding:0 3px}
+.code{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:calc(100% - 112px)}
+.tpls{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;padding-bottom:4px}
+.tpls button{flex-shrink:0;padding:9px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:500;white-space:nowrap}
+.tpls button:hover{border-color:var(--acc)}
+.tpls button.on{background:rgba(124,92,255,.18);border-color:var(--acc);color:#fff}
+.code textarea{font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.6;background:#0b0d11;resize:none;height:100%;padding:16px;color:#c9d1e0;tab-size:2}
+.code iframe{width:100%;height:100%;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tb{display:flex;gap:8px;margin-bottom:14px;align-items:center}
+.tb .st{font-size:12px;color:var(--mute);margin-left:6px}
+.pal{display:flex;height:360px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.pc{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:20px;gap:10px;cursor:pointer;transition:flex .2s}
+.pc:hover{flex:1.25}
+.pc b{font-family:'JetBrains Mono',monospace;font-size:15px;letter-spacing:.03em}
+.pc button{padding:6px 10px;border-radius:8px;background:rgba(0,0,0,.18);font-size:12px}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.mini{display:flex;height:46px;border-radius:9px;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+.mini i{flex:1}
+.set{max-width:520px;display:flex;flex-direction:column;gap:14px}
+.set label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
+dialog{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:24px;width:420px;margin:auto}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin-bottom:16px}
+dialog form>div{margin-bottom:12px}
+dialog label{font-size:12px;color:var(--mute);display:block;margin-bottom:6px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#fff;color:#111;padding:10px 18px;border-radius:10px;font-weight:600;font-size:13px;transition:transform .25s;z-index:99}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.empty{color:var(--mute);font-size:13px;padding:10px 4px}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.des{grid-template-columns:1fr;height:auto}.tools{flex-direction:row;flex-wrap:wrap}.code{grid-template-columns:1fr;height:auto}.code textarea,.code iframe{height:380px}.kan{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){body{flex-direction:column}.side{width:100%;flex-direction:row;padding:8px;overflow-x:auto;order:2;border:0;border-top:1px solid var(--line)}.brand,.me{display:none}.nav{display:flex}.nav button span{display:none}.top{flex-wrap:wrap;padding:12px 16px}.view{padding:16px}.kan{grid-template-columns:1fr}.clock{display:none}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="logo" id="logoL">S</div><div><b id="brandName">Studio</b><small>Web &amp; Grafik Tasarım</small></div></div>
+  <nav class="nav">
+    <button data-v="panel" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg><span>Panel</span></button>
+    <button data-v="projeler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Projeler</span></button>
+    <button data-v="tasarim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg><span>Tasarım</span></button>
+    <button data-v="kod"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg><span>Kod Editörü</span></button>
+    <button data-v="renk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r="1.5"/><circle cx="17.5" cy="10.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H16a6 6 0 0 0 6-6c0-4.4-4.5-8.4-10-8.4z"/></svg><span>Renk Paleti</span></button>
+    <button data-v="ayar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Ayarlar</span></button>
+  </nav>
+  <div class="me"><div class="av" id="avL">A</div><div><b id="meName">Tasarımcı</b><small>● Çevrimiçi</small></div></div>
+</aside>
+
+<main>
+  <header class="top">
+    <div><h1 id="title">Panel</h1><div class="sub" id="greet"></div></div>
+    <div class="sp"></div>
+    <div class="clock" id="clock"></div>
+    <div class="timer"><span class="dot" id="tDot"></span><span id="tTime">00:00:00</span><button class="btn sm" id="tBtn">Başlat</button></div>
+    <a class="btn gh sm" href="index.html" target="_blank" style="text-decoration:none">🌐 Siteyi Gör</a>
+    <button class="btn gh sm" id="fsBtn" title="Tam ekran">⛶</button>
+  </header>
+
+  <section class="view on" id="v-panel">
+    <div class="grid4">
+      <div class="card stat"><small>Aktif Proje</small><b id="sAct">0</b><span id="sActS"></span></div>
+      <div class="card stat"><small>Bugünkü Çalışma</small><b id="sTime">0s 0dk</b><span>Süre sayacı</span></div>
+      <div class="card stat"><small>Tamamlanan Görev</small><b id="sTask">0/0</b><span id="sTaskS"></span></div>
+      <div class="card stat"><small>En Yakın Teslim</small><b id="sDue" style="font-size:18px;margin-top:10px">—</b><span id="sDueS" style="color:var(--warn)"></span></div>
+    </div>
+    <div class="cols">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="card"><h3>Bugünün Görevleri</h3>
+          <div class="row" style="margin-bottom:10px"><input id="taskIn" placeholder="Yeni görev ekle… (ör. Ana sayfa hero bölümünü düzenle)"><button class="btn" id="taskAdd">Ekle</button></div>
+          <div id="tasks"></div>
+        </div>
+        <div class="card"><h3>Devam Eden Projeler <button class="btn gh sm" data-go="projeler">Tümü →</button></h3><div id="prList"></div></div>
+      </div>
+      <div class="card"><h3>Son Etkinlikler</h3><div id="acts"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="v-projeler">
+    <div class="tb"><button class="btn" id="newPr">+ Yeni Proje</button><span class="st">Kartları ◀ ▶ ile aşamalar arasında taşı, ilerlemeyi çubuktan ayarla.</span></div>
+    <div class="kan" id="kan"></div>
+  </section>
+
+  <section class="view" id="v-tasarim">
+    <div class="des">
+      <div class="tools">
+        <button data-add="rect">▭ Dikdörtgen</button>
+        <button data-add="ellipse">◯ Daire</button>
+        <button data-add="text">T Metin</button>
+        <button id="imgBtn">🖼 Görsel Yükle</button>
+        <input type="file" id="imgIn" accept="image/*" hidden>
+        <hr>
+        <button id="tplBtn">✦ Şablon: Landing Page</button>
+        <button id="tplBtn2">✦ Şablon: Sosyal Medya</button>
+        <hr>
+        <button id="expBtn">⬇ PNG Olarak İndir</button>
+        <button id="clrBtn">🗑 Tuvali Temizle</button>
+        <div style="margin-top:8px"><label style="font-size:11px;color:var(--mute);display:block;margin-bottom:5px">ZEMİN RENGİ</label><input type="color" id="bgIn"></div>
+      </div>
+      <div class="stage"><canvas id="cv" width="1200" height="750"></canvas></div>
+      <div class="props">
+        <div class="card" style="padding:14px"><h3 style="margin-bottom:10px">Özellikler</h3><div id="props"><div class="empty">Düzenlemek için tuvalde bir öğe seç.</div></div></div>
+        <div class="card" style="padding:14px"><h3 style="margin-bottom:8px">Katmanlar</h3><div id="layers"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-kod">
+    <div class="tb">
+      <button class="btn" id="autoBtn">⚡ Otomatik Yazım: Kapalı</button>
+      <button class="btn gh" id="codeDl">⬇ .html İndir</button>
+      <button class="btn gh" id="codeClr">Temizle</button>
+      <span class="st" id="autoSt">Şablona tıkla, anında yüklensin. Otomatik Yazım açıksa seçtiğin şablon tuşlara bastıkça yazılır.</span>
+    </div>
+    <div class="tpls" id="tpls"></div>
+    <div class="code"><textarea id="code" spellcheck="false"></textarea><iframe id="prev" sandbox="allow-same-origin"></iframe></div>
+  </section>
+
+  <section class="view" id="v-renk">
+    <div class="tb"><button class="btn" id="genBtn">↻ Yeni Palet (Boşluk tuşu)</button><button class="btn gh" id="savePal">★ Paleti Kaydet</button><span class="st">Renge tıklayınca HEX kodu kopyalanır.</span></div>
+    <div class="pal" id="pal"></div>
+    <div class="card" style="margin-top:16px"><h3>Kayıtlı Paletler</h3><div class="saved" id="saved"></div></div>
+  </section>
+
+  <section class="view" id="v-ayar">
+    <div class="card set">
+      <div><label>Stüdyo Adı</label><input id="setStudio"></div>
+      <div><label>Adın</label><input id="setName"></div>
+      <div><label>Unvan</label><input id="setRole"></div>
+      <div class="row"><button class="btn" id="setSave">Kaydet</button><button class="btn gh" id="resetAll" style="color:var(--bad)">Tüm Verileri Sıfırla</button></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="prDlg">
+  <form method="dialog" id="prForm">
+    <h3>Yeni Proje</h3>
+    <div><label>Proje Adı</label><input name="name" required placeholder="ör. Kurumsal Web Sitesi"></div>
+    <div><label>Müşteri</label><input name="client" placeholder="ör. Mavi Kafe"></div>
+    <div class="g2"><div><label>Teslim Tarihi</label><input type="date" name="due"></div><div><label>Etiket Rengi</label><input type="color" name="color" value="#7c5cff"></div></div>
+    <div><label>Tür</label><select name="kind"><option>Web Sitesi</option><option>Logo &amp; Kimlik</option><option>Sosyal Medya</option><option>UI / Mobil Uygulama</option><option>Afiş / Baskı</option></select></div>
+    <div class="row" style="justify-content:flex-end;margin-top:18px"><button type="button" class="btn gh" id="prCancel">Vazgeç</button><button class="btn" value="ok">Oluştur</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const K='studio_ws_v1';
+const STAGES=['Brief','Tasarım','Revizyon','Teslim Edildi'];
+const $=s=>document.querySelector(s);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function seed(){
+  return{
+    profile:{studio:'Studio',name:'Tasarımcı',role:'Web & Grafik Tasarımcı'},
+    tasks:[{id:uid(),text:'Ana sayfa hero bölümü için 3 alternatif çiz',done:false},{id:uid(),text:'Logo revizyonlarını müşteriye gönder',done:true},{id:uid(),text:'Mobil menü animasyonunu düzenle',done:false},{id:uid(),text:'Renk paletini marka kılavuzuna ekle',done:false}],
+    projects:[
+      {id:uid(),name:'Kurumsal Web Sitesi',client:'Lavanta Kafe',kind:'Web Sitesi',due:addDays(6),stage:1,color:'#7c5cff',progress:55},
+      {id:uid(),name:'Logo & Kimlik Tasarımı',client:'Mavi Yoga',kind:'Logo & Kimlik',due:addDays(3),stage:2,color:'#22d3ee',progress:80},
+      {id:uid(),name:'Instagram Gönderi Seti',client:'Nova Butik',kind:'Sosyal Medya',due:addDays(10),stage:0,color:'#f472b6',progress:15},
+      {id:uid(),name:'Mobil Uygulama Arayüzü',client:'FitTrack',kind:'UI / Mobil Uygulama',due:addDays(14),stage:1,color:'#fb923c',progress:35},
+      {id:uid(),name:'Etkinlik Afişi',client:'Kültür Derneği',kind:'Afiş / Baskı',due:addDays(-2),stage:3,color:'#34d399',progress:100}
+    ],
+    activity:[{t:Date.now()-3600e3,text:'"Logo & Kimlik Tasarımı" Revizyon aşamasına taşındı'},{t:Date.now()-7200e3,text:'Yeni görev eklendi'}],
+    timer:{running:false,start:0,acc:0,day:today()},
+    design:{bg:'#ffffff',objs:[]},
+    code:'',
+    palette:null,saved:[]
+  };
+}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Kayıt alanı doldu')}};
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+function log(t){S.activity.unshift({t:Date.now(),text:t});S.activity=S.activity.slice(0,30);save();renderActs()}
+function ago(t){const m=Math.floor((Date.now()-t)/60000);if(m<1)return'az önce';if(m<60)return m+' dk önce';const h=Math.floor(m/60);if(h<24)return h+' saat önce';return Math.floor(h/24)+' gün önce'}
+
+const TITLES={panel:'Panel',projeler:'Projeler',tasarim:'Tasarım Stüdyosu',kod:'Kod Editörü',renk:'Renk Paleti',ayar:'Ayarlar'};
+function show(v){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  $('#title').textContent=TITLES[v];
+  if(v==='panel')renderPanel();
+  if(v==='tasarim')draw();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+function renderProfile(){
+  const p=S.profile;
+  $('#brandName').textContent=p.studio;$('#logoL').textContent=(p.studio[0]||'S').toUpperCase();
+  $('#meName').textContent=p.name;$('#avL').textContent=(p.name[0]||'A').toUpperCase();
+  document.title=p.studio+' — Çalışma Alanı';
+  const h=new Date().getHours();
+  $('#greet').textContent=(h<12?'Günaydın':h<18?'İyi günler':'İyi akşamlar')+', '+p.name+' · '+p.role;
+}
+
+function elapsed(){const t=S.timer;if(t.day!==today()){t.day=today();t.acc=0;if(t.running)t.start=Date.now()}return t.acc+(t.running?Date.now()-t.start:0)}
+function fmt(ms){const s=Math.floor(ms/1000);return[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')}
+$('#tBtn').onclick=()=>{
+  const t=S.timer;
+  if(t.running){t.acc+=Date.now()-t.start;t.running=false;log('Çalışma oturumu durduruldu ('+fmt(t.acc)+')')}
+  else{t.start=Date.now();t.running=true;log('Çalışma oturumu başlatıldı')}
+  save();tick();
+};
+function tick(){
+  const e=elapsed();
+  $('#tTime').textContent=fmt(e);
+  $('#tDot').classList.toggle('live',S.timer.running);
+  $('#tBtn').textContent=S.timer.running?'Durdur':'Başlat';
+  const m=Math.floor(e/60000);$('#sTime').textContent=Math.floor(m/60)+'s '+(m%60)+'dk';
+  $('#clock').textContent=new Date().toLocaleString('tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+setInterval(tick,1000);
+$('#fsBtn').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+
+function renderPanel(){
+  const act=S.projects.filter(p=>p.stage<3);
+  $('#sAct').textContent=act.length;
+  $('#sActS').textContent=S.projects.filter(p=>p.stage===3).length+' teslim edildi';
+  const d=S.tasks.filter(t=>t.done).length;
+  $('#sTask').textContent=d+'/'+S.tasks.length;
+  $('#sTaskS').textContent=S.tasks.length?'%'+Math.round(d/S.tasks.length*100)+' tamamlandı':'';
+  const up=act.filter(p=>p.due).sort((a,b)=>a.due.localeCompare(b.due))[0];
+  if(up){const n=Math.round((new Date(up.due)-new Date(today()))/864e5);$('#sDue').textContent=up.name;$('#sDueS').textContent=n<0?Math.abs(n)+' gün gecikti':n===0?'Bugün':n+' gün kaldı'}
+  else{$('#sDue').textContent='—';$('#sDueS').textContent=''}
+  renderTasks();renderActs();
+  $('#prList').innerHTML=act.length?act.slice(0,5).map(p=>`<div class="pr"><div class="sw" style="background:${esc(p.color)}"></div><div><b>${esc(p.name)}</b><small>${esc(p.client)} · ${STAGES[p.stage]}</small><div class="bar"><i style="width:${p.progress}%"></i></div></div><small>%${p.progress}</small></div>`).join(''):'<div class="empty">Aktif proje yok.</div>';
+}
+function renderTasks(){
+  $('#tasks').innerHTML=S.tasks.length?S.tasks.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-id="${t.id}" ${t.done?'checked':''}><span>${esc(t.text)}</span><button class="x" data-del="${t.id}">✕</button></div>`).join(''):'<div class="empty">Görev yok, yeni bir tane ekle.</div>';
+}
+$('#tasks').onclick=e=>{
+  const c=e.target.closest('input[data-id]'),x=e.target.closest('[data-del]');
+  if(c){const t=S.tasks.find(t=>t.id===c.dataset.id);t.done=c.checked;if(t.done)log('Görev tamamlandı: '+t.text);save();renderPanel()}
+  if(x){S.tasks=S.tasks.filter(t=>t.id!==x.dataset.del);save();renderPanel()}
+};
+function addTask(){const v=$('#taskIn').value.trim();if(!v)return;S.tasks.unshift({id:uid(),text:v,done:false});$('#taskIn').value='';log('Yeni görev: '+v);renderPanel()}
+$('#taskAdd').onclick=addTask;$('#taskIn').onkeydown=e=>{if(e.key==='Enter')addTask()};
+function renderActs(){$('#acts').innerHTML=S.activity.length?S.activity.slice(0,14).map(a=>`<div class="act"><i></i><div>${esc(a.text)}<small>${ago(a.t)}</small></div></div>`).join(''):'<div class="empty">Henüz etkinlik yok.</div>'}
+
+function renderKan(){
+  $('#kan').innerHTML=STAGES.map((s,i)=>{
+    const ps=S.projects.filter(p=>p.stage===i);
+    return`<div class="col"><h4>${s}<em>${ps.length}</em></h4>${ps.map(p=>`<div class="kc" style="border-left-color:${esc(p.color)}"><b>${esc(p.name)}</b><small>${esc(p.client)} · ${esc(p.kind)}</small><input type="range" min="0" max="100" value="${p.progress}" data-pg="${p.id}"><div class="ft"><span>${p.due?'📅 '+new Date(p.due).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):''} · %${p.progress}</span>${i>0?`<button data-mv="${p.id}" data-d="-1">◀</button>`:''}${i<3?`<button data-mv="${p.id}" data-d="1">▶</button>`:''}<button data-rm="${p.id}">✕</button></div></div>`).join('')||'<div class="empty">Boş</div>'}</div>`;
+  }).join('');
+}
+$('#kan').onclick=e=>{
+  const m=e.target.closest('[data-mv]'),r=e.target.closest('[data-rm]');
+  if(m){const p=S.projects.find(p=>p.id===m.dataset.mv);p.stage+=+m.dataset.d;if(p.stage===3)p.progress=100;log('"'+p.name+'" '+STAGES[p.stage]+' aşamasına taşındı');renderKan()}
+  if(r){const p=S.projects.find(p=>p.id===r.dataset.rm);if(confirm('"'+p.name+'" silinsin mi?')){S.projects=S.projects.filter(x=>x!==p);log('Proje silindi: '+p.name);renderKan()}}
+};
+$('#kan').oninput=e=>{const g=e.target.dataset.pg;if(!g)return;const p=S.projects.find(p=>p.id===g);p.progress=+e.target.value;e.target.nextElementSibling.querySelector('span').textContent=(p.due?'📅 '+new Date(p.due).toLocaleDateString('tr-TR',{day:'numeric',month:'short'}):'')+' · %'+p.progress;save()};
+$('#kan').onchange=e=>{const g=e.target.dataset.pg;if(g){const p=S.projects.find(p=>p.id===g);log('"'+p.name+'" ilerleme %'+p.progress)}};
+$('#newPr').onclick=()=>{$('#prForm').reset();$('#prForm').due.value=addDays(7);$('#prDlg').showModal()};
+$('#prCancel').onclick=()=>$('#prDlg').close();
+$('#prForm').onsubmit=()=>{const f=$('#prForm');S.projects.push({id:uid(),name:f.name.value.trim(),client:f.client.value.trim()||'Müşteri',kind:f.kind.value,due:f.due.value,stage:0,color:f.color.value,progress:0});log('Yeni proje oluşturuldu: '+f.name.value.trim());renderKan();toast('Proje oluşturuldu')};
+
+const cv=$('#cv'),ctx=cv.getContext('2d');
+const IMG={};
+let sel=null,drag=null;
+const D=()=>S.design;
+function getImg(o){if(!IMG[o.id]){const i=new Image();i.onload=draw;i.src=o.src;IMG[o.id]=i}return IMG[o.id]}
+function rr(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function draw(noSel){
+  ctx.globalAlpha=1;ctx.fillStyle=D().bg;ctx.fillRect(0,0,cv.width,cv.height);
+  for(const o of D().objs){
+    ctx.globalAlpha=(o.op??100)/100;
+    if(o.type==='rect'){ctx.fillStyle=o.fill;rr(o.x,o.y,o.w,o.h,o.r||0);ctx.fill()}
+    else if(o.type==='ellipse'){ctx.fillStyle=o.fill;ctx.beginPath();ctx.ellipse(o.x+o.w/2,o.y+o.h/2,Math.abs(o.w/2),Math.abs(o.h/2),0,0,Math.PI*2);ctx.fill()}
+    else if(o.type==='text'){ctx.fillStyle=o.fill;ctx.font=`${o.weight||600} ${o.size}px Inter, sans-serif`;ctx.textBaseline='top';const lines=String(o.text).split('\n');let mw=0;lines.forEach((l,i)=>{ctx.fillText(l,o.x,o.y+i*o.size*1.2);mw=Math.max(mw,ctx.measureText(l).width)});o.w=mw;o.h=lines.length*o.size*1.2}
+    else if(o.type==='image'){const i=getImg(o);if(i.complete&&i.naturalWidth){ctx.save();rr(o.x,o.y,o.w,o.h,o.r||0);ctx.clip();ctx.drawImage(i,o.x,o.y,o.w,o.h);ctx.restore()}}
+  }
+  ctx.globalAlpha=1;
+  if(sel&&!noSel){ctx.strokeStyle='#7c5cff';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(sel.x-4,sel.y-4,sel.w+8,sel.h+8);ctx.setLineDash([]);if(sel.type!=='text'){ctx.fillStyle='#fff';ctx.fillRect(sel.x+sel.w-6,sel.y+sel.h-6,14,14);ctx.strokeRect(sel.x+sel.w-6,sel.y+sel.h-6,14,14)}}
+}
+function pt(e){const b=cv.getBoundingClientRect(),c=e.touches?e.touches[0]:e;return{x:(c.clientX-b.left)*cv.width/b.width,y:(c.clientY-b.top)*cv.height/b.height}}
+function down(e){
+  const p=pt(e);
+  if(sel&&sel.type!=='text'&&p.x>=sel.x+sel.w-10&&p.x<=sel.x+sel.w+12&&p.y>=sel.y+sel.h-10&&p.y<=sel.y+sel.h+12){drag={mode:'rs',ox:p.x,oy:p.y,w:sel.w,h:sel.h};e.preventDefault();return}
+  const hit=[...D().objs].reverse().find(o=>p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h);
+  sel=hit||null;
+  if(hit){drag={mode:'mv',dx:p.x-hit.x,dy:p.y-hit.y};e.preventDefault()}
+  draw();renderProps();renderLayers();
+}
+function move(e){
+  if(!drag||!sel){
+    if(!e.touches){const p=pt(e);cv.style.cursor=sel&&sel.type!=='text'&&p.x>=sel.x+sel.w-10&&p.x<=sel.x+sel.w+12&&p.y>=sel.y+sel.h-10&&p.y<=sel.y+sel.h+12?'nwse-resize':[...D().objs].some(o=>p.x>=o.x&&p.x<=o.x+o.w&&p.y>=o.y&&p.y<=o.y+o.h)?'move':'default'}
+    return}
+  e.preventDefault();const p=pt(e);
+  if(drag.mode==='mv'){sel.x=Math.round(p.x-drag.dx);sel.y=Math.round(p.y-drag.dy)}
+  else{sel.w=Math.max(10,Math.round(drag.w+p.x-drag.ox));sel.h=Math.max(10,Math.round(drag.h+p.y-drag.oy));if(e.shiftKey&&sel.type==='image'){}}
+  draw();syncProps();
+}
+function up(){if(drag){drag=null;save()}}
+cv.addEventListener('mousedown',down);window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
+cv.addEventListener('touchstart',down,{passive:false});window.addEventListener('touchmove',move,{passive:false});window.addEventListener('touchend',up);
+
+function add(o){o.id=uid();o.op=100;D().objs.push(o);sel=o;save();draw();renderProps();renderLayers()}
+const NAMES={rect:'Dikdörtgen',ellipse:'Daire',text:'Metin',image:'Görsel'};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{
+  const t=b.dataset.add,c=['#7c5cff','#22d3ee','#f472b6','#fb923c','#34d399'][Math.floor(Math.random()*5)];
+  if(t==='rect')add({type:'rect',x:420,y:260,w:320,h:200,fill:c,r:16});
+  if(t==='ellipse')add({type:'ellipse',x:500,y:260,w:200,h:200,fill:c});
+  if(t==='text')add({type:'text',x:400,y:320,text:'Başlık metni',size:56,fill:'#111111',weight:700,w:0,h:0});
+});
+$('#imgBtn').onclick=()=>$('#imgIn').click();
+$('#imgIn').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,900/Math.max(i.width,i.height));c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);const src=c.toDataURL('image/jpeg',.85);const w=Math.min(500,c.width),h=w*c.height/c.width;add({type:'image',x:350,y:150,w:Math.round(w),h:Math.round(h),src,r:0});log('Tasarıma görsel eklendi')};i.src=r.result};
+  r.readAsDataURL(f);e.target.value='';
+};
+$('#bgIn').oninput=e=>{D().bg=e.target.value;draw();save()};
+$('#clrBtn').onclick=()=>{if(confirm('Tuvaldeki her şey silinsin mi?')){D().objs=[];sel=null;save();draw();renderProps();renderLayers()}};
+$('#expBtn').onclick=()=>{draw(true);const a=document.createElement('a');a.download='tasarim-'+Date.now()+'.png';a.href=cv.toDataURL('image/png');a.click();draw();log('Tasarım PNG olarak dışa aktarıldı');toast('PNG indirildi')};
+$('#tplBtn').onclick=()=>{
+  D().bg='#f7f5ff';
+  D().objs=[
+    {type:'rect',x:0,y:0,w:1200,h:80,fill:'#ffffff',r:0},
+    {type:'text',x:60,y:24,text:'lavanta.',size:30,fill:'#1a1033',weight:800},
+    {type:'text',x:700,y:30,text:'Menü     Hakkımızda     İletişim',size:18,fill:'#5b5470',weight:500},
+    {type:'rect',x:1020,y:20,w:130,h:42,fill:'#7c5cff',r:21},
+    {type:'text',x:1046,y:31,text:'Rezervasyon',size:16,fill:'#ffffff',weight:600},
+    {type:'ellipse',x:700,y:150,w:460,h:460,fill:'#e4dcff'},
+    {type:'ellipse',x:960,y:470,w:160,h:160,fill:'#22d3ee',op:70},
+    {type:'rect',x:760,y:210,w:340,h:340,fill:'#7c5cff',r:170},
+    {type:'text',x:60,y:220,text:'Şehrin en sakin\nköşesinde kahve.',size:64,fill:'#1a1033',weight:800},
+    {type:'text',x:60,y:400,text:'Taze kavrulmuş çekirdekler, ev yapımı tatlılar\nve huzurlu bir atmosfer seni bekliyor.',size:20,fill:'#5b5470',weight:400},
+    {type:'rect',x:60,y:490,w:200,h:58,fill:'#1a1033',r:29},
+    {type:'text',x:100,y:507,text:'Menüyü Gör',size:20,fill:'#ffffff',weight:600},
+    {type:'rect',x:280,y:490,w:200,h:58,fill:'#ffffff',r:29},
+    {type:'text',x:325,y:507,text:'Konum →',size:20,fill:'#1a1033',weight:600}
+  ].map(o=>({id:uid(),op:100,w:0,h:0,...o}));
+  sel=null;save();draw();draw();renderProps();renderLayers();log('Landing page şablonu açıldı');
+};
+$('#tplBtn2').onclick=()=>{
+  D().bg='#0f172a';
+  D().objs=[
+    {type:'ellipse',x:-150,y:-150,w:600,h:600,fill:'#f472b6',op:85},
+    {type:'ellipse',x:850,y:400,w:520,h:520,fill:'#fb923c',op:85},
+    {type:'rect',x:300,y:150,w:600,h:450,fill:'#ffffff',r:28},
+    {type:'text',x:360,y:200,text:'YENİ SEZON',size:22,fill:'#f472b6',weight:700},
+    {type:'text',x:360,y:245,text:'%40\nİndirim',size:96,fill:'#0f172a',weight:800},
+    {type:'text',x:360,y:500,text:'Sadece bu hafta · nova butik',size:22,fill:'#64748b',weight:500}
+  ].map(o=>({id:uid(),op:100,w:0,h:0,...o}));
+  sel=null;save();draw();draw();renderProps();renderLayers();log('Sosyal medya şablonu açıldı');
+};
+function field(k,l,t,o){return`<div><label>${l}</label>${t==='area'?`<textarea data-k="${k}" rows="3">${esc(o[k])}</textarea>`:t==='sel'?`<select data-k="${k}">${[400,500,600,700,800].map(w=>`<option ${o[k]==w?'selected':''}>${w}</option>`).join('')}</select>`:`<input type="${t}" data-k="${k}" value="${esc(o[k]??'')}" ${t==='range'?'min="0" max="100"':''}>`}</div>`}
+function renderProps(){
+  const o=sel,el=$('#props');
+  if(!o){el.innerHTML='<div class="empty">Düzenlemek için tuvalde bir öğe seç.</div>';return}
+  let h=`<div style="font-weight:600;margin-bottom:10px">${NAMES[o.type]}</div><div style="display:flex;flex-direction:column;gap:10px">`;
+  if(o.type==='text')h+=field('text','Metin','area',o)+`<div class="g2">${field('size','Yazı Boyutu','number',o)}${field('weight','Kalınlık','sel',o)}</div>`;
+  h+=`<div class="g2">${field('x','X','number',o)}${field('y','Y','number',o)}</div>`;
+  if(o.type!=='text')h+=`<div class="g2">${field('w','Genişlik','number',o)}${field('h','Yükseklik','number',o)}</div>`;
+  if(o.type!=='image')h+=field('fill','Renk','color',o);
+  if(o.type==='rect'||o.type==='image')h+=field('r','Köşe Yuvarlama','number',o);
+  h+=field('op','Opaklık','range',o);
+  h+=`<div class="row"><button class="btn gh sm" id="dup">Çoğalt</button><button class="btn gh sm" id="del" style="color:var(--bad)">Sil</button></div></div>`;
+  el.innerHTML=h;
+  el.querySelectorAll('[data-k]').forEach(i=>i.oninput=()=>{const k=i.dataset.k;o[k]=['text','fill'].includes(k)?i.value:+i.value;draw();save();if(k==='text')renderLayers()});
+  $('#dup').onclick=()=>{const c={...o,id:uid(),x:o.x+24,y:o.y+24};if(o.type==='image')IMG[c.id]=IMG[o.id];D().objs.push(c);sel=c;save();draw();renderProps();renderLayers()};
+  $('#del').onclick=delSel;
+}
+function syncProps(){if(!sel)return;['x','y','w','h'].forEach(k=>{const i=document.querySelector(`#props [data-k="${k}"]`);if(i)i.value=sel[k]})}
+function delSel(){if(!sel)return;D().objs=D().objs.filter(o=>o!==sel);sel=null;save();draw();renderProps();renderLayers()}
+function renderLayers(){
+  const L=D().objs;
+  $('#layers').innerHTML=L.length?[...L].reverse().map(o=>`<div class="ly ${o===sel?'on':''}" data-ly="${o.id}"><i class="sw" style="width:14px;height:14px;border-radius:4px;background:${o.type==='image'?'#555':esc(o.fill)}"></i><span>${o.type==='text'?esc(String(o.text).split('\n')[0]):NAMES[o.type]}</span><button data-z="${o.id}" data-d="1">▲</button><button data-z="${o.id}" data-d="-1">▼</button></div>`).join(''):'<div class="empty">Tuval boş. Soldan bir öğe ekle veya şablon aç.</div>';
+}
+$('#layers').onclick=e=>{
+  const z=e.target.closest('[data-z]'),l=e.target.closest('[data-ly]');const L=D().objs;
+  if(z){const i=L.findIndex(o=>o.id===z.dataset.z),j=i+ +z.dataset.d;if(j>=0&&j<L.length){[L[i],L[j]]=[L[j],L[i]];save();draw();renderLayers()}return}
+  if(l){sel=L.find(o=>o.id===l.dataset.ly);draw();renderProps();renderLayers()}
+};
+
+const HEAD=(t,css)=>'<!DOCTYPE html>\n<html lang="tr">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>'+t+'</title>\n  <style>\n'+css+'\n  </style>\n</head>\n<body>\n';
+const TPLS=[
+{n:'Landing Page',i:'🚀',c:HEAD('Lavanta Kafe',`    :root {
+      --primary: #7c5cff;
+      --dark: #1a1033;
+      --soft: #f7f5ff;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--soft); color: var(--dark); }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 7%;
+      background: #fff;
+      box-shadow: 0 2px 20px rgba(26, 16, 51, .06);
+    }
+    .logo { font-weight: 800; font-size: 26px; letter-spacing: -1px; }
+    nav ul { display: flex; gap: 32px; list-style: none; }
+    nav a { color: #5b5470; text-decoration: none; font-weight: 500; }
+    nav a:hover { color: var(--primary); }
+    .hero { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 40px; padding: 90px 7%; }
+    .hero h1 { font-size: clamp(38px, 5vw, 64px); line-height: 1.05; letter-spacing: -2px; }
+    .hero p { margin: 22px 0 34px; color: #5b5470; font-size: 18px; line-height: 1.6; }
+    .btn {
+      display: inline-block;
+      padding: 16px 34px;
+      border-radius: 40px;
+      background: var(--dark);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(124, 92, 255, .35); }
+    .blob {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), #22d3ee);
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-18px) rotate(6deg); } }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 0 7% 90px; }
+    .card { background: #fff; padding: 32px; border-radius: 22px; }
+    .card h3 { margin-bottom: 10px; }
+    .card p { color: #5b5470; line-height: 1.6; }
+    @media (max-width: 800px) {
+      .hero, .cards { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }`)+`  <nav>
+    <div class="logo">lavanta.</div>
+    <ul>
+      <li><a href="#">Menü</a></li>
+      <li><a href="#">Hakkımızda</a></li>
+      <li><a href="#">İletişim</a></li>
+    </ul>
+  </nav>
+  <section class="hero">
+    <div>
+      <h1>Şehrin en sakin köşesinde kahve.</h1>
+      <p>Taze kavrulmuş çekirdekler, ev yapımı tatlılar ve huzurlu bir atmosfer seni bekliyor.</p>
+      <a href="#" class="btn">Menüyü Gör</a>
+    </div>
+    <div class="blob"></div>
+  </section>
+  <section class="cards">
+    <div class="card"><h3>☕ Özel Kavrum</h3><p>Her hafta farklı bölgelerden seçilmiş çekirdekler.</p></div>
+    <div class="card"><h3>🍰 Ev Yapımı</h3><p>Tatlılarımız her sabah mutfağımızda hazırlanır.</p></div>
+    <div class="card"><h3>📚 Okuma Köşesi</h3><p>Sessiz çalışma alanı ve ücretsiz internet.</p></div>
+  </section>
+</body>
+</html>
+`},
+{n:'Portföy',i:'🎨',c:HEAD('Portföy',`    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0d0d12; color: #f2f2f5; }
+    header { padding: 120px 8% 70px; }
+    header small { color: #ff6b6b; font-weight: 700; letter-spacing: 3px; }
+    header h1 { font-size: clamp(42px, 7vw, 88px); line-height: 1; margin: 18px 0; letter-spacing: -3px; }
+    header p { color: #9a9aa8; max-width: 520px; font-size: 18px; line-height: 1.6; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+      padding: 0 8% 100px;
+    }
+    .work {
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+      transition: transform .35s ease;
+    }
+    .work:hover { transform: scale(1.03) rotate(-1deg); }
+    .work span { font-size: 13px; opacity: .8; }
+    .work h3 { font-size: 24px; margin-top: 4px; }
+    .w1 { background: linear-gradient(135deg, #ff6b6b, #f9a826); }
+    .w2 { background: linear-gradient(135deg, #4f46e5, #06b6d4); }
+    .w3 { background: linear-gradient(135deg, #10b981, #84cc16); }
+    .w4 { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+    .w5 { background: linear-gradient(135deg, #0ea5e9, #22d3ee); }
+    .w6 { background: linear-gradient(135deg, #f43f5e, #fb923c); }
+    footer { text-align: center; padding: 50px; color: #6b6b78; border-top: 1px solid #1e1e26; }`)+`  <header>
+    <small>WEB & GRAFİK TASARIM</small>
+    <h1>Markalara<br>karakter kazandırıyorum.</h1>
+    <p>Kimlik tasarımından web arayüzlerine kadar, her projede sade ve akılda kalıcı işler üretiyorum.</p>
+  </header>
+  <section class="grid">
+    <div class="work w1"><span>Logo & Kimlik</span><h3>Mavi Yoga</h3></div>
+    <div class="work w2"><span>Web Sitesi</span><h3>Lavanta Kafe</h3></div>
+    <div class="work w3"><span>Mobil Uygulama</span><h3>FitTrack</h3></div>
+    <div class="work w4"><span>Sosyal Medya</span><h3>Nova Butik</h3></div>
+    <div class="work w5"><span>Afiş</span><h3>Kültür Festivali</h3></div>
+    <div class="work w6"><span>Ambalaj</span><h3>Bal Atölyesi</h3></div>
+  </section>
+  <footer>© 2026 · Tüm hakları saklıdır</footer>
+</body>
+</html>
+`},
+{n:'Restoran Menüsü',i:'🍽',c:HEAD('Menü',`    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Georgia, serif; background: #f6f0e6; color: #2b2118; padding: 60px 20px; }
+    .menu { max-width: 720px; margin: auto; background: #fffaf2; padding: 60px; border: 1px solid #e3d5bf; }
+    h1 { text-align: center; font-size: 46px; letter-spacing: 2px; }
+    .sub { text-align: center; color: #a0825a; font-style: italic; margin: 8px 0 44px; }
+    h2 {
+      font-size: 14px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #a0825a;
+      border-bottom: 1px solid #e3d5bf;
+      padding-bottom: 10px;
+      margin: 36px 0 18px;
+    }
+    .item { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+    .item b { font-size: 18px; }
+    .item i { flex: 1; border-bottom: 1px dotted #c9b593; }
+    .item span { font-weight: bold; }
+    .item p { width: 100%; color: #7a6a57; font-size: 14px; margin-top: 4px; }
+    .row { flex-wrap: wrap; }`)+`  <div class="menu">
+    <h1>BAHÇE</h1>
+    <p class="sub">Mevsimin tadı, sofranın keyfi</p>
+    <h2>Başlangıçlar</h2>
+    <div class="item row"><b>Közlenmiş Patlıcan</b><i></i><span>₺180</span><p>Süzme yoğurt, sarımsak, zeytinyağı</p></div>
+    <div class="item row"><b>Mercimek Çorbası</b><i></i><span>₺120</span><p>Kıtır ekmek ve limon ile</p></div>
+    <h2>Ana Yemekler</h2>
+    <div class="item row"><b>Fırın Kuzu</b><i></i><span>₺520</span><p>Patates püresi, kekik sosu</p></div>
+    <div class="item row"><b>Izgara Levrek</b><i></i><span>₺460</span><p>Roka salatası, limonlu tereyağı</p></div>
+    <div class="item row"><b>Mantar Risotto</b><i></i><span>₺340</span><p>Parmesan, trüf yağı</p></div>
+    <h2>Tatlılar</h2>
+    <div class="item row"><b>Fırın Sütlaç</b><i></i><span>₺140</span><p>Tarçın ve fındık ile</p></div>
+    <div class="item row"><b>Künefe</b><i></i><span>₺190</span><p>Antep fıstığı, kaymak</p></div>
+  </div>
+</body>
+</html>
+`},
+{n:'Fiyat Tablosu',i:'💳',c:HEAD('Paketler',`    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f1f5f9; color: #0f172a; padding: 80px 20px; }
+    h1 { text-align: center; font-size: 42px; }
+    .lead { text-align: center; color: #64748b; margin: 12px 0 50px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1000px; margin: auto; }
+    .plan { background: #fff; border-radius: 22px; padding: 36px; border: 1px solid #e2e8f0; }
+    .plan.pop { background: #0f172a; color: #fff; transform: scale(1.05); box-shadow: 0 30px 60px rgba(15, 23, 42, .25); }
+    .tag { display: inline-block; background: #6366f1; color: #fff; font-size: 12px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+    .plan h3 { font-size: 20px; }
+    .price { font-size: 46px; font-weight: 800; margin: 16px 0; }
+    .price small { font-size: 16px; font-weight: 400; opacity: .6; }
+    ul { list-style: none; margin: 24px 0 30px; }
+    li { padding: 9px 0; border-bottom: 1px solid rgba(148, 163, 184, .2); }
+    li::before { content: '✓  '; color: #22c55e; font-weight: bold; }
+    a {
+      display: block;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      background: #e0e7ff;
+      color: #4338ca;
+    }
+    .pop a { background: #6366f1; color: #fff; }`)+`  <h1>Projene uygun paketi seç</h1>
+  <p class="lead">Tüm paketlerde ücretsiz ilk görüşme ve 2 revizyon hakkı.</p>
+  <div class="plans">
+    <div class="plan"><h3>Başlangıç</h3><div class="price">₺7.500<small> / proje</small></div>
+      <ul><li>Tek sayfa web sitesi</li><li>Mobil uyumlu tasarım</li><li>İletişim formu</li></ul><a href="#">Seç</a></div>
+    <div class="plan pop"><span class="tag">En Popüler</span><h3>Profesyonel</h3><div class="price">₺18.000<small> / proje</small></div>
+      <ul><li>5 sayfaya kadar site</li><li>Logo tasarımı</li><li>SEO temel ayarlar</li><li>Sosyal medya kitleri</li></ul><a href="#">Seç</a></div>
+    <div class="plan"><h3>Kurumsal</h3><div class="price">₺35.000<small> / proje</small></div>
+      <ul><li>Sınırsız sayfa</li><li>Tam marka kimliği</li><li>Yönetim paneli</li><li>1 yıl destek</li></ul><a href="#">Seç</a></div>
+  </div>
+</body>
+</html>
+`},
+{n:'Giriş Ekranı',i:'🔐',c:HEAD('Giriş Yap',`    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+    }
+    .box {
+      width: 380px;
+      max-width: 92vw;
+      padding: 44px 38px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .15);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, .3);
+      color: #fff;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .25);
+    }
+    h2 { font-size: 30px; margin-bottom: 6px; }
+    p { opacity: .8; margin-bottom: 30px; }
+    label { font-size: 13px; opacity: .9; }
+    input {
+      width: 100%;
+      margin: 8px 0 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 0;
+      background: rgba(255, 255, 255, .9);
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, .5); }
+    .opts { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 24px; }
+    .opts a { color: #fff; }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #1f1147;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #2d1a66; }
+    .alt { text-align: center; margin-top: 22px; font-size: 14px; }
+    .alt a { color: #fff; font-weight: 600; }`)+`  <form class="box">
+    <h2>Tekrar hoş geldin 👋</h2>
+    <p>Hesabına giriş yap ve kaldığın yerden devam et.</p>
+    <label>E-posta</label>
+    <input type="email" placeholder="ornek@mail.com">
+    <label>Şifre</label>
+    <input type="password" placeholder="••••••••">
+    <div class="opts"><label><input type="checkbox" style="width:auto;margin:0"> Beni hatırla</label><a href="#">Şifremi unuttum</a></div>
+    <button type="button">Giriş Yap</button>
+    <div class="alt">Hesabın yok mu? <a href="#">Kayıt ol</a></div>
+  </form>
+</body>
+</html>
+`},
+{n:'İletişim',i:'✉️',c:HEAD('İletişim',`    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fff; color: #111827; }
+    .wrap { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 100vh; }
+    .info { background: #111827; color: #fff; padding: 80px 10%; }
+    .info h1 { font-size: 44px; line-height: 1.1; }
+    .info p { color: #9ca3af; margin: 18px 0 44px; line-height: 1.6; }
+    .line { display: flex; gap: 14px; align-items: center; margin-bottom: 22px; }
+    .ic { width: 46px; height: 46px; border-radius: 12px; background: #1f2937; display: grid; place-items: center; font-size: 20px; }
+    form { padding: 80px 10%; display: grid; gap: 18px; align-content: center; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 15px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      font: inherit;
+      outline: none;
+      transition: border-color .2s;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #f97316; }
+    textarea { min-height: 150px; resize: vertical; }
+    button { padding: 16px; border: 0; border-radius: 12px; background: #f97316; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+    @media (max-width: 800px) { .wrap, .two { grid-template-columns: 1fr; } }`)+`  <div class="wrap">
+    <div class="info">
+      <h1>Bir proje mi düşünüyorsun?</h1>
+      <p>Formu doldur, 24 saat içinde sana dönüş yapayım.</p>
+      <div class="line"><div class="ic">📍</div><div>Kadıköy, İstanbul</div></div>
+      <div class="line"><div class="ic">📞</div><div>+90 500 000 00 00</div></div>
+      <div class="line"><div class="ic">✉️</div><div>merhaba@studio.com</div></div>
+    </div>
+    <form>
+      <div class="two"><input placeholder="Adın"><input placeholder="Soyadın"></div>
+      <input type="email" placeholder="E-posta adresin">
+      <select><option>Proje türü seç</option><option>Web Sitesi</option><option>Logo & Kimlik</option><option>Sosyal Medya</option></select>
+      <textarea placeholder="Projeni kısaca anlat…"></textarea>
+      <button type="button">Mesajı Gönder →</button>
+    </form>
+  </div>
+</body>
+</html>
+`},
+{n:'Blog',i:'📰',c:HEAD('Blog',`    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fafaf9; color: #1c1917; }
+    header { text-align: center; padding: 70px 20px 40px; }
+    header h1 { font-size: 48px; letter-spacing: -1.5px; }
+    header p { color: #78716c; margin-top: 10px; }
+    .tags { display: flex; gap: 10px; justify-content: center; margin-top: 26px; flex-wrap: wrap; }
+    .tags span { padding: 8px 16px; border-radius: 30px; background: #fff; border: 1px solid #e7e5e4; font-size: 14px; cursor: pointer; }
+    .tags span.on { background: #1c1917; color: #fff; }
+    .posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; max-width: 1100px; margin: 20px auto 80px; padding: 0 20px; }
+    .post { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid #e7e5e4; transition: box-shadow .25s; }
+    .post:hover { box-shadow: 0 20px 40px rgba(28, 25, 23, .08); }
+    .img { height: 190px; }
+    .body { padding: 24px; }
+    .meta { font-size: 12px; color: #a8a29e; text-transform: uppercase; letter-spacing: 1px; }
+    .post h3 { font-size: 20px; margin: 10px 0; line-height: 1.3; }
+    .post p { color: #78716c; line-height: 1.6; font-size: 15px; }`)+`  <header>
+    <h1>Tasarım Notları</h1>
+    <p>Arayüz, tipografi ve renk üzerine kısa yazılar</p>
+    <div class="tags"><span class="on">Tümü</span><span>UI</span><span>Tipografi</span><span>Renk</span><span>Marka</span></div>
+  </header>
+  <section class="posts">
+    <article class="post"><div class="img" style="background:linear-gradient(135deg,#fda4af,#fdba74)"></div><div class="body"><div class="meta">Renk · 5 dk</div><h3>Marka renklerini seçerken yapılan 5 hata</h3><p>Doğru palet, markanın ilk izlenimini belirler.</p></div></article>
+    <article class="post"><div class="img" style="background:linear-gradient(135deg,#93c5fd,#a5b4fc)"></div><div class="body"><div class="meta">UI · 7 dk</div><h3>Boşluk kullanımı neden her şeydir?</h3><p>Nefes alan tasarımlar daha profesyonel görünür.</p></div></article>
+    <article class="post"><div class="img" style="background:linear-gradient(135deg,#86efac,#5eead4)"></div><div class="body"><div class="meta">Tipografi · 4 dk</div><h3>Başlık ve gövde fontu nasıl eşleşir?</h3><p>İki fontla güçlü bir hiyerarşi kurmanın yolları.</p></div></article>
+  </section>
+</body>
+</html>
+`},
+{n:'404 Sayfası',i:'🛸',c:HEAD('Sayfa Bulunamadı',`    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(circle at 50% 30%, #1e1b4b, #020617);
+      color: #fff;
+      overflow: hidden;
+    }
+    .num {
+      font-size: clamp(120px, 25vw, 240px);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-20px); } }
+    h2 { font-size: 28px; margin: 10px 0; }
+    p { color: #94a3b8; margin-bottom: 34px; }
+    a { padding: 14px 30px; border-radius: 40px; background: #fff; color: #1e1b4b; text-decoration: none; font-weight: 700; }
+    .star { position: fixed; width: 3px; height: 3px; background: #fff; border-radius: 50%; opacity: .6; }`)+`  <i class="star" style="top:12%;left:18%"></i>
+  <i class="star" style="top:22%;left:78%"></i>
+  <i class="star" style="top:70%;left:12%"></i>
+  <i class="star" style="top:82%;left:66%"></i>
+  <i class="star" style="top:40%;left:90%"></i>
+  <div>
+    <div class="num">404</div>
+    <h2>Bu sayfa uzayda kayboldu</h2>
+    <p>Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+    <a href="#">Ana Sayfaya Dön</a>
+  </div>
+</body>
+</html>
+`}
+];
+let SNIP=TPLS[0].c;
+let auto=false,ai=0;
+const code=$('#code'),prev=$('#prev');
+let pt2;
+function upd(){clearTimeout(pt2);pt2=setTimeout(()=>{prev.srcdoc=code.value;S.code=code.value;save()},250)}
+code.value=S.code||'';upd();
+code.addEventListener('input',upd);
+code.addEventListener('keydown',e=>{
+  if(e.key==='Tab'&&!auto){e.preventDefault();const s=code.selectionStart;code.setRangeText('  ',s,code.selectionEnd,'end');upd();return}
+  if(!auto||e.ctrlKey||e.metaKey||e.altKey)return;
+  e.preventDefault();
+  if(ai>=SNIP.length){toast('Sayfa tamamlandı ✓');return}
+  const n=3+Math.floor(Math.random()*4);
+  code.value+=SNIP.slice(ai,ai+n);ai+=n;
+  code.scrollTop=code.scrollHeight;code.selectionStart=code.selectionEnd=code.value.length;
+  upd();
+});
+$('#autoBtn').onclick=()=>{
+  auto=!auto;
+  $('#autoBtn').textContent='⚡ Otomatik Yazım: '+(auto?'Açık':'Kapalı');
+  $('#autoBtn').style.background=auto?'var(--ok)':'';
+  if(auto&&!code.value.trim())ai=0;
+  else if(auto){if(code.value!==SNIP&&SNIP.startsWith(code.value))ai=code.value.length;else{code.value='';ai=0}upd()}
+  code.focus();
+  if(auto)log('Kod editöründe yeni sayfa üzerinde çalışılıyor');
+};
+$('#codeClr').onclick=()=>{code.value='';ai=0;upd()};
+let tSel=S.tpl||0;SNIP=TPLS[tSel].c;
+function renderTpls(){$('#tpls').innerHTML=TPLS.map((t,i)=>`<button data-tp="${i}" class="${i===tSel?'on':''}">${t.i} ${t.n}</button>`).join('')}
+$('#tpls').onclick=e=>{
+  const b=e.target.closest('[data-tp]');if(!b)return;
+  tSel=+b.dataset.tp;S.tpl=tSel;SNIP=TPLS[tSel].c;renderTpls();
+  if(auto){code.value='';ai=0;upd();code.focus();toast(TPLS[tSel].n+' · yazmaya başla');}
+  else{code.value=SNIP;ai=SNIP.length;upd();code.scrollTop=0;toast(TPLS[tSel].n+' şablonu yüklendi')}
+  log('Kod editöründe "'+TPLS[tSel].n+'" sayfası üzerinde çalışılıyor');
+};
+renderTpls();
+$('#codeDl').onclick=()=>{const b=new Blob([code.value],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sayfa.html';a.click();log('HTML dosyası indirildi')};
+
+function hsl2hex(h,s,l){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return'#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function lum(hex){const [r,g,b]=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));return(r*299+g*587+b*114)/1000}
+function gen(){
+  if(!S.palette)S.palette=Array.from({length:5},()=>({c:'#000000',lock:false}));
+  const base=Math.random()*360,sch=Math.floor(Math.random()*3);
+  S.palette.forEach((p,i)=>{if(p.lock)return;
+    const h=sch===0?base+i*18:sch===1?base+(i%2?180:0)+i*8:base+i*120;
+    const l=[22,38,55,72,92][i],s=sch===2?60:50+Math.random()*30;
+    p.c=hsl2hex(((h%360)+360)%360,s,l)});
+  save();renderPal();
+}
+function renderPal(){
+  $('#pal').innerHTML=S.palette.map((p,i)=>{const fg=lum(p.c)>140?'#111':'#fff';return`<div class="pc" style="background:${p.c};color:${fg}" data-cp="${p.c}"><button data-lk="${i}" style="color:${fg}">${p.lock?'🔒 Kilitli':'🔓 Kilitle'}</button><b>${p.c.toUpperCase()}</b></div>`}).join('');
+  $('#saved').innerHTML=S.saved.length?S.saved.map((s,i)=>`<div><div class="mini" data-ld="${i}">${s.map(c=>`<i style="background:${c}"></i>`).join('')}</div></div>`).join(''):'<div class="empty">Henüz kaydedilmiş palet yok.</div>';
+}
+$('#pal').onclick=e=>{
+  const l=e.target.closest('[data-lk]');
+  if(l){e.stopPropagation();const p=S.palette[+l.dataset.lk];p.lock=!p.lock;save();renderPal();return}
+  const c=e.target.closest('[data-cp]');if(c){navigator.clipboard?.writeText(c.dataset.cp.toUpperCase()).catch(()=>{});toast(c.dataset.cp.toUpperCase()+' kopyalandı')}
+};
+$('#saved').onclick=e=>{const l=e.target.closest('[data-ld]');if(l){S.palette=S.saved[+l.dataset.ld].map(c=>({c,lock:false}));save();renderPal()}};
+$('#genBtn').onclick=gen;
+$('#savePal').onclick=()=>{S.saved.unshift(S.palette.map(p=>p.c));S.saved=S.saved.slice(0,24);log('Yeni renk paleti kaydedildi');renderPal();toast('Palet kaydedildi')};
+
+document.addEventListener('keydown',e=>{
+  const typing=['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName);
+  if(typing)return;
+  if(e.code==='Space'&&$('#v-renk').classList.contains('on')){e.preventDefault();gen()}
+  if((e.key==='Delete'||e.key==='Backspace')&&$('#v-tasarim').classList.contains('on')&&sel){e.preventDefault();delSel()}
+});
+
+function loadSet(){$('#setStudio').value=S.profile.studio;$('#setName').value=S.profile.name;$('#setRole').value=S.profile.role}
+$('#setSave').onclick=()=>{S.profile={studio:$('#setStudio').value.trim()||'Studio',name:$('#setName').value.trim()||'Tasarımcı',role:$('#setRole').value.trim()||'Web & Grafik Tasarımcı'};save();renderProfile();toast('Ayarlar kaydedildi')};
+$('#resetAll').onclick=()=>{if(confirm('Tüm projeler, görevler ve tasarımlar silinip başlangıç haline dönülsün mü?')){S=seed();save();location.reload()}};
+
+renderProfile();loadSet();renderKan();renderPanel();
+$('#bgIn').value=D().bg;
+if(!S.palette)gen();else renderPal();
+renderLayers();draw();tick();
+document.fonts&&document.fonts.ready.then(()=>draw());
+</script>
+</body>
+</html>
