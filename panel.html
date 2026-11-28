@@ -1351,21 +1351,27 @@ const REQS=[
  {tur:'Afiş & Baskı',paket:'',mesaj:'{co} olarak düzenleyeceğimiz etkinlik için afiş ve davetiye tasarımı istiyoruz.',r:[[1,'Merhaba {fn} {hit}, memnuniyetle. Etkinlik programı netleşince iletirseniz tasarıma başlarım.'],[0,'Programı mail ile gönderdim.'],[1,'Teşekkürler, ilk taslağı hafta sonuna kadar gönderiyorum.']]},
  {tur:'Web Sitesi',paket:'Profesyonel',mesaj:'Mevcut sitemiz mobilde çok kötü görünüyor, {co} için yeniden tasarım yapabilir misiniz?',r:[[1,'Merhaba {fn} {hit}, sitenizi inceledim. Mobil uyumlu yeni bir tasarımla hem görünümü hem hızı ciddi şekilde iyileştirebiliriz. Ne zaman müsaitsiniz?'],[0,'Yarın sabah arayabilirsiniz.'],[1,'Tamam, 10:00 gibi arıyorum.']]},
  {tur:'Logo & Kimlik, Sosyal Medya',paket:'Başlangıç',mesaj:'{co} için logo ve Instagram şablonları istiyorum. Doğal ve sade bir görünüm olsun.',r:[[1,'Merhaba {fn} {hit}, çok güzel bir fikir. Toprak tonlarında sade bir kimlik önerim var, eskizleri hazırlayıp gönderiyorum.'],[0,'Harika, bekliyorum 🌿']]},
+ {tur:'Web Sitesi',paket:'Başlangıç',mesaj:'Merhaba, {co} için basit ama şık bir tanıtım sitesi istiyoruz. Uygun bir paket var mı?',r:[[1,'Merhaba {fn} {hit}, Başlangıç paketimiz tam ihtiyacınıza uygun. Tek sayfa, mobil uyumlu ve iletişim formlu bir site hazırlayabilirim. Kısa bir görüşme yapalım mı?'],[0,'Olur, yarın arayabilir misiniz?'],[1,'Tabii, yarın 11:00 gibi arıyorum.']]},
+ {tur:'Sosyal Medya, Logo & Kimlik',paket:'Profesyonel',mesaj:'{co} olarak yeniden markalaşma sürecindeyiz. Logo yenileme ve sosyal medya şablonları istiyoruz.',r:[[1,'Merhaba {fn} {hit}, yeniden markalaşma süreçleri en sevdiğim işler. Mevcut logonuzu ve beğendiğiniz örnekleri paylaşırsanız bir yol haritası çıkarayım.'],[0,'Hemen gönderiyorum.'],[1,'Aldım, cuma günü ilk önerileri paylaşıyorum.']]},
+ {tur:'Landing Page',paket:'Profesyonel',mesaj:'{co} için yeni ürün lansmanı yapacağız, ön kayıt toplayan bir sayfa lazım.',r:[[1,'Merhaba {fn} {hit}, ön kayıt formlu ve geri sayımlı bir lansman sayfası hazırlayabilirim. Lansman tarihi ne zaman?'],[0,'Ayın 20si.'],[1,'Tamamdır, rahatlıkla yetişir. Bu hafta ilk tasarımı paylaşıyorum.']]},
+ {tur:'E-ticaret Sitesi',paket:'Profesyonel',mesaj:'Instagram üzerinden satış yapıyoruz ama artık {co} için kendi sitemizi istiyoruz.',r:[[1,"Merhaba {fn} {hit}, Instagram'daki ürünlerinizi düzenli bir mağazaya taşımak çok doğru bir adım. Ürün sayınızı ve kargo düzeninizi öğrenebilir miyim?"],[0,'40 kadar ürün var, kargoyu anlaşmalı firmayla gönderiyoruz.'],[1,'Süper, buna göre bir teklif hazırlayıp mail atıyorum.']]},
+ {tur:'Afiş & Baskı',paket:'',mesaj:'{co} için broşür ve kartvizit tasarımı istiyoruz, baskıya hazır dosya olarak.',r:[[1,'Merhaba {fn} {hit}, tabii. Broşürde yer alacak metinleri ve logonuzu gönderirseniz başlarım.'],[0,'Bugün içinde iletirim.'],[1,'Tamamdır, bekliyorum.']]},
+ {tur:'UI / Mobil',paket:'Kurumsal',mesaj:'{co} için müşteri uygulaması tasarlatmak istiyoruz, yaklaşık 20 ekran olacak.',r:[[1,'Merhaba {fn} {hit}, 20 ekranlık bir uygulama için önce kullanıcı akışını birlikte netleştirelim. Bu hafta 30 dakikalık bir görüntülü görüşme yapabilir miyiz?'],[0,'Perşembe uygun.'],[1,'Perşembe 14:00 için davet gönderiyorum.']]},
  {tur:'E-ticaret Sitesi',paket:'Kurumsal',mesaj:'{co} için ürünlerimizi online satabileceğimiz bir e-ticaret sitesi istiyoruz. Yaklaşık 80 ürünümüz var.',r:[[1,'Merhaba {fn} {hit}, 80 ürünlük bir mağaza için kategori yapısını birlikte planlayalım. Ürün listenizi Excel olarak gönderebilir misiniz?'],[0,'Listeyi bugün hazırlayıp gönderiyorum.'],[1,'Süper, aldığımda size bir site haritası taslağı paylaşacağım.']]}
 ];
 const RAUTO=['teşekkürler bekliyorum','tamamdır haberinizi bekliyorum','anladım teşekkür ederim','süper görüşmek üzere','hemen gönderiyorum'];
 let typingR={};const pendR={};
 function inits(n){return String(n||'?').split(' ').map(x=>x[0]||'').join('').slice(0,2).toUpperCase()}
 const when=t=>dk(t)===dk(Date.now())?'Bugün '+hm(t):tago(t)+' '+hm(t);
-function reqEnsure(){if(S.reqV!==3){S.reqs=[];S.reqInit=0;S.reqDay=null;S.reqV=3}S.reqs=S.reqs||[];S.rq=S.rq||Math.floor(Math.random()*REQS.length)}
+function reqEnsure(){if(S.reqV!==4){S.reqs=[];S.reqInit=0;S.reqDay=null;S.reqV=4}S.reqs=S.reqs||[];S.rq=S.rq||Math.floor(Math.random()*REQS.length)}
 function addReq(base){const q=REQS[S.rq%REQS.length];S.rq++;const x=newPerson();const it={id:'f'+uid(),ad:x.full,mail:x.mail,tur:q.tur,paket:q.paket,mesaj:fillT(q.mesaj,x),t:Math.round(base),okundu:base<Date.now()-3*3600e3,r:[]};let t=base;q.r.forEach(([m,tx])=>{t+=rnd(25,160)*60e3;it.r.push({me:!!m,text:fillT(tx,x),t:Math.round(t)})});S.reqs.push(it);return it}
 function seedReqs(){
   reqEnsure();const now=Date.now(),t0=dk(now);
-  if(!S.reqInit){for(let i=0;i<9;i++){const d=new Date();d.setDate(d.getDate()-(7-i));d.setHours(Math.floor(rnd(9,17)),Math.floor(rnd(0,59)),0,0);let b=d.getTime();if(b>now-60*60e3)b=now-rnd(60,150)*60e3;addReq(b)}S.reqInit=1;S.reqDay=t0;save();return}
+  if(!S.reqInit){for(let i=0;i<26;i++){const d=new Date();d.setDate(d.getDate()-(13-Math.floor(i/2)));d.setHours(Math.floor(rnd(9,17)),Math.floor(rnd(0,59)),0,0);let b=d.getTime();if(b>now-60*60e3)b=now-rnd(60,150)*60e3;addReq(b)}S.reqInit=1;S.reqDay=t0;save();return}
   if(S.reqDay===t0||new Date().getHours()<9)return;
-  S.reqDay=t0;const n=1+Math.floor(Math.random()*2);
+  S.reqDay=t0;const n=3+Math.floor(Math.random()*3);
   for(let i=0;i<n;i++){const it=addReq(now-rnd(10,150)*60e3);S.activity.push({t:it.t,text:'Yeni müşteri talebi: '+it.ad})}
-  S.activity.sort((a,b)=>b.t-a.t);S.activity=S.activity.slice(0,30);S.reqs=S.reqs.slice(-40);save();
+  S.activity.sort((a,b)=>b.t-a.t);S.activity=S.activity.slice(0,30);S.reqs=S.reqs.slice(-90);save();
 }
 
 function allReqs(){return[...MSGS.map(m=>({...m,real:1,r:(S.replies&&S.replies[m.id])||[]})),...(S.reqs||[])].sort((a,b)=>b.t-a.t)}
@@ -1468,24 +1474,24 @@ const XFIRST=[
 ];
 const XC=['#a78bfa','#fb7185','#60a5fa','#e879f9','#4ade80','#38bdf8','#34d399','#f59e0b','#f97316','#c084fc','#eab308','#84cc16','#2dd4bf','#f472b6'];
 function xcAdd(){const x=newPerson(),id='x'+uid();S.xc.push({id,name:x.full,fn:x.fn,hit:x.hit,full:x.full,co:x.co,pr:x.pr,c:pick1(XC),fi:Math.floor(Math.random()*XFIRST.length),go:Math.floor(Math.random()*GEN.length)});return id}
-function xcBuild(){for(let i=CONTACTS.length-1;i>=0;i--)if(!MAIN.includes(CONTACTS[i].id))CONTACTS.splice(i,1);(S.xc||[]).forEach(x=>{CONTACTS.push({id:x.id,name:x.name,co:x.co,pr:x.pr,c:x.c});const fl=r=>r.map(([m,t])=>[m,fillT(t,x).replace(/\{me\}/g,meName().toLowerCase())]);ROUNDS[x.id]=[fl(XFIRST[x.fi]),...[x.go,x.go+3,x.go+5].map(k=>fl(GEN[k%GEN.length]))];LIVE[x.id]=GLIVE.map(t=>fillT(t,x))})}
-function xcEnsure(){S.xc=S.xc||[];while(S.xc.length<12)xcAdd();xcBuild()}
+function xcBuild(){for(let i=CONTACTS.length-1;i>=0;i--)if(!MAIN.includes(CONTACTS[i].id))CONTACTS.splice(i,1);(S.xc||[]).forEach(x=>{CONTACTS.push({id:x.id,name:x.name,co:x.co,pr:x.pr,c:x.c});const fl=r=>r.map(([m,t])=>[m,fillT(t,x).replace(/\{me\}/g,meName().toLowerCase())]);ROUNDS[x.id]=[fl(XFIRST[x.fi]),...[x.go,x.go+2,x.go+3,x.go+5,x.go+6].map(k=>fl(GEN[k%GEN.length]))];LIVE[x.id]=GLIVE.map(t=>fillT(t,x))})}
+function xcEnsure(){S.xc=S.xc||[];while(S.xc.length<28)xcAdd();xcBuild()}
 const MAIN=['ahmet','demir','buse','ilgaz'];
 const CT=id=>CONTACTS.find(c=>c.id===id);
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const ini=n=>n.split(' ').map(x=>x[0]).join('').slice(0,2);
 let chatSel=null,typing={},mTab='chat';const pendC={};
-function chatEnsure(){if(S.chatV!==6){S.chats=[];S.xc=[];delete S.chatDay;delete S.chatHist;S.activity=(S.activity||[]).filter(a=>!String(a.text).startsWith('💬'));S.chatV=6}xcEnsure();S.chats=(S.chats||[]).filter(x=>CT(x.id));CONTACTS.forEach(c=>{if(!S.chats.find(x=>x.id===c.id))S.chats.push({id:c.id,msgs:[],unread:0,r:0,l:0})})}
+function chatEnsure(){if(S.chatV!==7){S.chats=[];S.xc=[];delete S.chatDay;delete S.chatHist;S.activity=(S.activity||[]).filter(a=>!String(a.text).startsWith('💬'));S.chatV=7}xcEnsure();S.chats=(S.chats||[]).filter(x=>CT(x.id));CONTACTS.forEach(c=>{if(!S.chats.find(x=>x.id===c.id))S.chats.push({id:c.id,msgs:[],unread:0,r:0,l:0})})}
 const tod=(x,t)=>new Date(t).getHours()>=12?String(x).replace(/Günaydın/g,'Merhaba').replace(/günaydın/g,'merhaba'):x;
 function pushRound(ch,start){const R=ROUNDS[ch.id],rd=R[(ch.r||0)%R.length];ch.r=(ch.r||0)+1;let t=start;rd.forEach(([m,x])=>{t+=rnd(1,5)*60e3;ch.msgs.push({me:!!m,text:tod(x,t),t:Math.round(t)})});return t}
 function seedChats(){
   const now=Date.now(),t0=dk(now);
   if(S.chatDay===t0)return;
-  if(!S.chatHist){for(let d=5;d>=1;d--){const y=new Date();y.setDate(y.getDate()-d);y.setHours(9,15,0,0);let t=y.getTime()+rnd(0,30)*60e3;[...S.chats].sort(()=>Math.random()-.5).forEach(ch=>{if(MAIN.includes(ch.id)?d<=3:Math.random()<.3)t=pushRound(ch,t)+rnd(8,30)*60e3})}S.chats.forEach(ch=>{let k=0;while(ch.msgs.length<8&&k<3){const y=new Date();y.setDate(y.getDate()-4+k);y.setHours(11+Math.floor(rnd(0,6)),Math.floor(rnd(0,59)),0,0);pushRound(ch,y.getTime());k++}ch.msgs.sort((a,b)=>a.t-b.t)});S.chatHist=1}
+  if(!S.chatHist){for(let d=5;d>=1;d--){const y=new Date();y.setDate(y.getDate()-d);y.setHours(9,15,0,0);let t=y.getTime()+rnd(0,30)*60e3;[...S.chats].sort(()=>Math.random()-.5).forEach(ch=>{if(MAIN.includes(ch.id)?d<=4:Math.random()<.45)t=pushRound(ch,t)+rnd(8,30)*60e3})}S.chats.forEach(ch=>{let k=0;while(ch.msgs.length<12&&k<4){const y=new Date();y.setDate(y.getDate()-4+k);y.setHours(11+Math.floor(rnd(0,6)),Math.floor(rnd(0,59)),0,0);pushRound(ch,y.getTime());k++}ch.msgs.sort((a,b)=>a.t-b.t)});S.chatHist=1}
   if(new Date().getHours()<8){save();return}
-  if(S.chatDay){const k=1+Math.floor(Math.random()*2);const nw=[];for(let i=0;i<k;i++)nw.push(xcAdd());S.xc=S.xc.slice(-16);xcBuild();S.chats=S.chats.filter(c=>CT(c.id));CONTACTS.forEach(c=>{if(!S.chats.find(x=>x.id===c.id))S.chats.push({id:c.id,msgs:[],unread:0,r:0,l:0})})}
+  if(S.chatDay){const k=2+Math.floor(Math.random()*3);const nw=[];for(let i=0;i<k;i++)nw.push(xcAdd());S.xc=S.xc.slice(-32);xcBuild();S.chats=S.chats.filter(c=>CT(c.id));CONTACTS.forEach(c=>{if(!S.chats.find(x=>x.id===c.id))S.chats.push({id:c.id,msgs:[],unread:0,r:0,l:0})})}
   S.chatDay=t0;
-  const picks=[...S.chats.filter(c=>MAIN.includes(c.id)),...S.chats.filter(c=>!MAIN.includes(c.id)).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5),flat=[];
+  const picks=[...S.chats.filter(c=>MAIN.includes(c.id)),...S.chats.filter(c=>!MAIN.includes(c.id)).sort(()=>Math.random()-.5).slice(0,8)].sort(()=>Math.random()-.5),flat=[];
   picks.forEach(ch=>{const R=ROUNDS[ch.id],rd=R[(ch.r||0)%R.length];ch.r=(ch.r||0)+1;rd.forEach(([m,x],i)=>flat.push({ch,m,x,f:i===0}))});
   let t=now-rnd(3,9)*60e3;const T=[];
   for(let i=flat.length-1;i>=0;i--){T[i]=t;t-=(flat[i].f?rnd(20,45):rnd(1,4))*60e3}
@@ -1501,7 +1507,7 @@ function incoming(id,x){
   if(!(chatSel===id&&$('#v-mesaj').classList.contains('on')&&mTab==='chat'))ch.unread=(ch.unread||0)+1;
   const c=CT(id);log('💬 '+c.name+' ('+c.co+') mesaj gönderdi');notify('💬 '+c.name+': '+x);renderChats();
 }
-function scheduleLive(){setTimeout(()=>{const h=new Date().getHours();if(h>=8&&h<22&&S.chats.length){const pool=Math.random()<.6?S.chats.filter(c=>MAIN.includes(c.id)):S.chats;const ch=pool[Math.floor(Math.random()*pool.length)],L=LIVE[ch.id];const x=L[(ch.l||0)%L.length];ch.l=(ch.l||0)+1;incoming(ch.id,x)}scheduleLive()},rnd(6,15)*60e3)}
+function scheduleLive(){setTimeout(()=>{const h=new Date().getHours();if(h>=8&&h<22&&S.chats.length){const pool=Math.random()<.6?S.chats.filter(c=>MAIN.includes(c.id)):S.chats;const ch=pool[Math.floor(Math.random()*pool.length)],L=LIVE[ch.id];const x=L[(ch.l||0)%L.length];ch.l=(ch.l||0)+1;incoming(ch.id,x)}scheduleLive()},rnd(3,8)*60e3)}
 function tago(t){const d=dk(t);if(d===dk(Date.now()))return hm(t);const y=new Date();y.setDate(y.getDate()-1);return d===dk(y)?'Dün':new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'short'})}
 function dayLabel(t){const d=dk(t);if(d===dk(Date.now()))return'Bugün';const y=new Date();y.setDate(y.getDate()-1);return d===dk(y)?'Dün':new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',weekday:'long'})}
 const lastOf=ch=>ch.msgs[ch.msgs.length-1];
@@ -1564,7 +1570,26 @@ const MID=[
  [['me','komşu sabahtan beri matkapla duvar deliyo'],['buse','kulaklık tak'],['ahmet','bizim üst kat da tadilatta aynı dert'],['me','toplantıda ses giderse kusura bakmayın şimdiden']],
  [['ilgaz','3teki toplantıda kamerası kapalı olcak var mı'],['buse','ben kapalı olcam saçlar dağınık 😅'],['ahmet','sorun yok sesli katılın'],['me','ben açarım']],
  [['buse','ekran paylaşımı bende çalışmıyo ya'],['ilgaz','tarayıcıyı yeniden başlat'],['buse','tamam oldu şimdi'],['me','bende de geçen hafta aynısı olmuştu']],
- [['ahmet','yarın elektrik kesintisi varmış bizim mahallede'],['ilgaz','kaçta'],['ahmet','10-14 arası, telefondan bağlanırım ben'],['me','acil bi şey olursa ben bakarım merak etme']]
+ [['ahmet','yarın elektrik kesintisi varmış bizim mahallede'],['ilgaz','kaçta'],['ahmet','10-14 arası, telefondan bağlanırım ben'],['me','acil bi şey olursa ben bakarım merak etme']],
+ [['me','bi saniye kapıya bakıyorum kargo geldi'],['buse','sipariş mi verdin yine 😄'],['me','sadece bi kitap ya'],['ilgaz','sadece bi kitap diye başlıyo hep']],
+ [['ahmet','arkadaşlar müşteri toplantısı 15 dk kaydı'],['ilgaz','tmm haber verdiğin iyi oldu'],['buse','ben de o arada mailleri hallederim']],
+ [['ilgaz','yeni font paketi aldım bakın çok güzel'],['buse','linki atsana'],['ilgaz','drivea koydum'],['me','başlık fontu çok iyiymiş pastane projesinde deneyeyim']],
+ [['buse','4 gibi yarım saat yokum yeğenimi okuldan alcam'],['ahmet','tamam sorun yok'],['me','acil bi şey olursa ben bakarım']],
+ [['ahmet','sunucu biraz yavaş bugün sizde de mi'],['ilgaz','evet yükleme uzun sürdü'],['ahmet','hosting firmasına yazdım'],['ahmet','düzelmiş şimdi']],
+ [['me','pastane logosunun son halini atıyorum fikrinizi alayım'],['me','📎 logo-v3.png'],['buse','bayıldımm'],['ilgaz','renk çok iyi oturmuş'],['ahmet','bence bu kesin onaylanır']],
+ [['ilgaz','bugün çok sessizsiniz'],['buse','herkes kafayı gömdü işe 😄'],['me','akşama teslim var'],['ilgaz','kolay gelsin o zaman']],
+ [['buse','evden çalışırken en sevdiğim şey öğlen uykusu 😴'],['ahmet','hahah dürüst'],['me','ben de bazen 10 dk kestiriyorum'],['ilgaz','ben uyursam kalkamam']],
+ [['ahmet','yeni müşteri teklifi onayladı 🎉'],['me','hangisi'],['ahmet','inşaat firması'],['ilgaz','süper haber'],['buse','bu ay iyi gidiyoruz']],
+ [['me','bilgisayar bugün uçak gibi ses çıkarıyo'],['ilgaz','tozunu al bence'],['ahmet','altına bi şey koy hava alsın'],['me','deneyeceğim haha']],
+ [['buse','bugünkü toplantı notlarını kim alıyo'],['ilgaz','ben alırım'],['buse','teşekkürler sonra buraya atar mısın'],['ilgaz','tabi']],
+ [['ilgaz','kim çay içiyo şu an'],['me','ben'],['buse','ben kahve'],['ahmet','ben su içiyorum sağlıklı yaşam 😄'],['buse','ne zamandan beri ahmet']],
+ [['me','hafta sonu bi illüstrasyon sergisi var gitmek isteyen'],['buse','nerde'],['me','kadıköyde, çok güzel işler var'],['ilgaz','ben gelirim'],['buse','ben de']],
+ [['ahmet','yarın sabah 9da müşteriyle görüntülü görüşme var, burcu sen de katılır mısın'],['me','tabi katılırım'],['ahmet','süper tasarım kısmını sen anlatırsın'],['me','tmm sunumu hazırlarım']],
+ [['buse','pencereden bakın kar yağıyoo'],['me','bizde de başladı'],['ilgaz','bizde sadece yağmur'],['ahmet','iyi ki evden çalışıyoruz']],
+ [['ilgaz','burcu dün attığın ikon seti çok iyiydi'],['me','teşekkürler 🙂'],['ilgaz','birkaçını hukuk sitesinde de kullanabilir miyim'],['me','tabi istediğini al']],
+ [['ahmet','bu hafta kim izinli'],['buse','ben cuma yarım gün'],['ilgaz','ben yokum izin'],['me','ben buradayım tüm hafta']],
+ [['buse','yeni kulaklık aldım ses çok iyi'],['ahmet','hangisi'],['buse','gürültü engellemeli olan'],['me','komşunun matkabı için şart 😂']]
+
 ];
 const EVE=[
  [['ahmet','bugün verimliydi herkesin eline sağlık'],['buse','yorulduk ama değdi'],['ilgaz','ben biraz daha bilgisayar başındayım'],['me','iyi akşamlar herkese']],
@@ -1584,15 +1609,15 @@ const pickN=(a,n)=>[...a].sort(()=>Math.random()-.5).slice(0,n);
 const one=a=>a[Math.floor(Math.random()*a.length)];
 function dayAt(d,h,m){const x=new Date();x.setDate(x.getDate()-d);x.setHours(h,m||0,0,0);return x.getTime()}
 function pushRd(g,rd,t){rd.forEach(([f,x])=>{t+=rnd(.5,4)*60e3;g.msgs.push({f,text:x,t:Math.round(t)})});return t}
-function genMuh(d){const g=S.groups.muh;pushRd(g,one(MORN),dayAt(d,9,5)+rnd(0,25)*60e3);const mids=pickN(MID,4+Math.floor(Math.random()*3));const sl=mids.map(()=>dayAt(d,10,20)+rnd(0,7*60)*60e3).sort((a,b)=>a-b);mids.forEach((rd,i)=>pushRd(g,rd,sl[i]));pushRd(g,one(EVE),dayAt(d,18,5)+rnd(0,25)*60e3)}
+function genMuh(d){const g=S.groups.muh;pushRd(g,one(MORN),dayAt(d,9,5)+rnd(0,25)*60e3);const mids=pickN(MID,9+Math.floor(Math.random()*4));const sl=mids.map(()=>dayAt(d,10,0)+rnd(0,7.5*60)*60e3).sort((a,b)=>a-b);mids.forEach((rd,i)=>pushRd(g,rd,sl[i]));pushRd(g,one(EVE),dayAt(d,18,5)+rnd(0,25)*60e3)}
 function hoText(name,s,e,done,ong,note,to){return`🔄 MESAİ DEVRİ — ${name}\n⏰ ${hm(s)} – ${hm(e)}  (${hrs(e-s)})\n\n✅ Tamamlananlar:\n${done.map(x=>'• '+x).join('\n')}\n\n⏳ Devam edenler:\n${ong.map(x=>'• '+x).join('\n')}\n\n📌 Not: ${note}\n\n➡️ Devralan: ${to}`}
 function genAkis(d){const g=S.groups.akis,r=roster();['ilgaz','me','buse','ahmet'].forEach(pp=>{if(pp==='me'&&!S.shift)return;const k=r[pp],b=dayAt(d,SH[k].s),s=b+rnd(0,6)*60e3,e=b+8*3600e3-rnd(1,8)*60e3;const nx=onShift(shNext(k)).filter(x=>x!==pp),to=nx.map(PN).join(' & ')||'Sonraki vardiya',ackBy=nx.find(x=>x!=='me')||null;g.msgs.push({f:pp,text:pp==='me'?'bilgisayar başındayım, mesaiye başladım':one(STARTS),t:Math.round(s),gen:1});if(pp==='me')g.msgs.push({f:'me',auto:1,ho:1,s:Math.round(s),t:Math.round(e),to,gen:1});else g.msgs.push({f:pp,text:hoText(GM[pp].n,s,e,pickN(DONE[pp],2+Math.floor(Math.random()*2)),pickN(ONG[pp],1+Math.floor(Math.random()*2)),one(NOTES),to),t:Math.round(e),ho:1,gen:1});if(ackBy)g.msgs.push({f:ackBy,text:pp==='me'?'devraldım '+myName().toLowerCase()+', eline sağlık':one(ACK),t:Math.round(e+rnd(2,9)*60e3),gen:1})})}
 function seedGroups(){
-  S.groups=S.groups||{};const G=S.groups;if(G.v!==2){G.muh={msgs:[],u:0};G.akis={msgs:[],u:0,posted:[]};G.day=null;G.v=2}G.muh=G.muh||{msgs:[],u:0};G.akis=G.akis||{msgs:[],u:0,posted:[]};
+  S.groups=S.groups||{};const G=S.groups;if(G.v!==3){G.muh={msgs:[],u:0};G.akis={msgs:[],u:0,posted:[]};G.day=null;G.v=3}G.muh=G.muh||{msgs:[],u:0};G.akis=G.akis||{msgs:[],u:0,posted:[]};
   const t0=dk(Date.now());if(G.day===t0)return;
   if(S.shift&&t0>=S.shift.until&&S.shift.warned!==t0){S.shift.warned=t0;setTimeout(()=>notify('🗓 Vardiya süren doldu, Mesai bölümünden bu haftanın vardiyasını seç'),1500)}
-  (G.day?[0]:[3,2,1,0]).forEach(d=>{genMuh(d);genAkis(d)});
-  G.day=t0;['muh','akis'].forEach(k=>{G[k].msgs.sort((a,b)=>a.t-b.t);G[k].msgs=G[k].msgs.slice(-450)});save();
+  (G.day?[0]:[6,5,4,3,2,1,0]).forEach(d=>{genMuh(d);genAkis(d)});
+  G.day=t0;['muh','akis'].forEach(k=>{G[k].msgs.sort((a,b)=>a.t-b.t);G[k].msgs=G[k].msgs.slice(-1100)});save();
 }
 function myHO(s,to0){
   const re=/taşındı|tamamlandı|oluşturuldu|ilerleme|dönüştürüldü|yanıt verildi|Portföye|planlandı/;
@@ -1644,7 +1669,7 @@ $('#gForm').onsubmit=e=>{
   const n=k==='muh'?1+(Math.random()<.45?1:0):1;
   pickN(Object.keys(GM),n).forEach((id,i)=>{setTimeout(()=>{gTyping[k]=GM[id].n;if(viewingG(k))renderGroup();setTimeout(()=>groupIncoming(k,id,k==='muh'?one(FR):one(['👍','Tamamdır','Not aldım 👌','teşekkürler '+myName().toLowerCase()])),rnd(2,5)*1000)},rnd(12,40)*1000+i*22000)});
 };
-function scheduleMuh(){setTimeout(()=>{const h=new Date().getHours();if(h>=9&&h<19&&S.groups){const id=one(Object.keys(GM));groupIncoming('muh',id,one(MLIVE[id]))}scheduleMuh()},rnd(10,22)*60e3)}
+function scheduleMuh(){setTimeout(()=>{const h=new Date().getHours();if(h>=9&&h<19&&S.groups){const id=one(Object.keys(GM));groupIncoming('muh',id,one(MLIVE[id]))}scheduleMuh()},rnd(4,10)*60e3)}
 const SH={s3:{s:0,l:'00:00 – 08:00'},s1:{s:8,l:'08:00 – 16:00'},s2:{s:16,l:'16:00 – 00:00'}};
 const SHO=['s3','s1','s2'];
 const shNext=k=>SHO[(SHO.indexOf(k)+1)%3],shPrev=k=>SHO[(SHO.indexOf(k)+2)%3];
@@ -1656,7 +1681,7 @@ function fillAuto(){const g=S.groups&&S.groups.akis;if(!g)return;const now=Date.
 function setShift(k,until){
   S.shift={k,until};const g=S.groups.akis;
   g.msgs=g.msgs.filter(m=>m.f==='me'&&!m.auto&&!m.gen&&!/^👋|MESAİ DEVRİ/.test(m.text||''));
-  [3,2,1,0].forEach(genAkis);g.msgs.sort((a,b)=>a.t-b.t);g.last=Date.now();fillAuto();save();renderShift();
+  [6,5,4,3,2,1,0].forEach(genAkis);g.msgs.sort((a,b)=>a.t-b.t);g.last=Date.now();fillAuto();save();renderShift();
   if(viewingG('akis'))renderGroup();log('Vardiya güncellendi: '+SH[k].l);toast('Vardiyan: '+SH[k].l);
 }
 function renderShift(){
@@ -2042,6 +2067,18 @@ const MAILS=[
  {s:'Ek sayfa talebi',b:'Merhaba {me} Hanım,\n\nSiteye bir de "Sıkça Sorulan Sorular" sayfası eklemek istiyoruz. Soruların listesini ekte gönderiyorum. Ek bir süre gerekir mi?\n\nSaygılarımla,\n{full}\n{co}',at:[['sss-listesi.docx','48 KB']],r:'Merhaba {fn} {hit},\n\nSSS sayfasını mevcut tasarım diliyle hazırlayabilirim, yaklaşık 2 iş günü sürer. Listeyi aldım, bu hafta içinde test sitesine ekliyorum.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Merhaba {me} Hanım,\n\nSüper, teşekkürler!\n\n{full}'},
  {s:'Sosyal medya görselleri',b:"Merhaba {me} Hanım,\n\nSitenin açılışı için Instagram'da paylaşacağımız 3 gönderi ve 2 story tasarımı da yapabilir misiniz? Sitenin renkleriyle uyumlu olsun istiyoruz.\n\nİyi çalışmalar,\n{full}\n{co}",r:'Merhaba {fn} {hit},\n\nTabii, sitenin tasarım diliyle uyumlu bir açılış seti hazırlarım. İlk taslakları perşembe günü paylaşıyorum.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Merhaba {me} Hanım,\n\nÇok iyi, perşembeyi bekliyoruz 😊\n\n{full}'},
  {s:'Test linki hakkında',b:'Merhaba {me} Hanım,\n\nTest linkine telefondan da baktık, her şey çok akıcı çalışıyor. Sadece iletişim sayfasındaki harita konumu güncel değil, yeni adresimizi ekte gönderiyorum.\n\nTeşekkürler,\n{full}\n{co}',at:[['yeni-adres.txt','1 KB']],r:'Merhaba {fn} {hit},\n\nHarita konumunu yeni adresinize göre güncelledim, test linkinde görebilirsiniz.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Gördük, teşekkürler 👍\n\n{full}'},
+ {s:'Sözleşme taslağı',b:'Merhaba {me} Hanım,\n\nKonuştuğumuz kapsam doğrultusunda sözleşme taslağını ekte gönderiyorum. Uygun görürseniz imzalı halini iletebilirsiniz.\n\nSaygılarımla,\n{full}\n{co}',at:[['sozlesme-taslak.pdf','184 KB']],r:'Merhaba {fn} {hit},\n\nTaslağı inceledim, her şey konuştuğumuz gibi. İmzalı halini ekte gönderiyorum.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Teşekkürler {me} Hanım, süreci başlatıyoruz.\n\n{full}'},
+ {s:'Alan adı ve hosting',b:'Merhaba {me} Hanım,\n\nSitenin yayına alınması için alan adı ve hosting tarafında bizden ne gerekiyor? Bu konuda pek bilgimiz yok açıkçası.\n\nİyi çalışmalar,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nHiç sorun değil, alan adı ve hosting kurulumunu ben üstlenebilirim. Size uygun iki seçeneği karşılaştırmalı olarak mail ile iletiyorum, seçtiğiniz seçenekle ilerleriz.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Çok teşekkürler, bu bizim için büyük kolaylık.\n\n{full}'},
+ {s:'Kampanya banner talebi',b:'Merhaba {me} Hanım,\n\nAy sonunda başlayacak kampanyamız için sitenin ana sayfasına bir banner ve sosyal medya için 2 görsel istiyoruz. Kampanya metni ekte.\n\nTeşekkürler,\n{full}\n{co}',at:[['kampanya-metni.docx','32 KB']],r:'Merhaba {fn} {hit},\n\nKampanya metnini aldım. Banner ve sosyal medya görsellerinin ilk taslaklarını çarşamba günü paylaşıyorum.\n\nİyi çalışmalar,\n{me}\nWeb & Grafik Tasarımcı',f:'Süper, bekliyoruz.\n\n{full}'},
+ {s:'Haritada görünmüyoruz',b:'Merhaba {me} Hanım,\n\nMüşterilerimiz bizi haritada aradıklarında bulamadıklarını söylüyor. Bu konuda yardımcı olabilir misiniz?\n\nTeşekkürler,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nİşletme kaydınızı oluşturup doğrulama adımlarını sizinle paylaşacağım. Birkaç gün içinde haritada görünür hale gelmiş olursunuz.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Çok iyi olur, teşekkürler.\n\n{full}'},
+ {s:'Aramalarda üst sıralara çıkmak',b:'Merhaba {me} Hanım,\n\nSitemizin aramalarda daha üst sıralarda çıkması için neler yapabiliriz? Rakiplerimiz bizden önce görünüyor.\n\nİyi çalışmalar,\n{full}\n{co}',at:[],r:'Merhaba {fn} {hit},\n\nSitenizin teknik kontrolünü yaptım; sayfa başlıkları, açıklamalar ve görsel boyutlarında iyileştirme alanları var. Detaylı raporu ekte bulabilirsiniz, uygun görürseniz düzenlemelere başlayabilirim.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Raporu inceledik, başlayalım lütfen.\n\n{full}'},
+ {s:'Yönetim paneli kullanımı',b:'Merhaba {me} Hanım,\n\nSitedeki ürünleri kendimiz güncellemek istiyoruz. Yönetim paneline nasıl giriş yapacağımızı tekrar anlatabilir misiniz?\n\nTeşekkürler,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nAdım adım anlattığım kısa bir kullanım kılavuzunu ekte gönderiyorum. İsterseniz 15 dakikalık bir görüntülü görüşmeyle birlikte de üzerinden geçebiliriz.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Kılavuz çok net olmuş, teşekkürler!\n\n{full}'},
+ {s:'Mobilde küçük bir sorun',b:'Merhaba {me} Hanım,\n\nTelefondan girdiğimizde iletişim sayfasındaki buton biraz kayık görünüyor. Ekran görüntüsünü ekte paylaşıyorum.\n\nİyi çalışmalar,\n{full}\n{co}',at:[['ekran-goruntusu.png','412 KB']],r:'Merhaba {fn} {hit},\n\nBildiriminiz için teşekkürler, sorunu tespit edip düzelttim. Sayfayı yenilediğinizde düzgün görünecektir.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Evet, şimdi düzgün görünüyor. Teşekkürler.\n\n{full}'},
+ {s:'Teslim tarihi hakkında',b:'Merhaba {me} Hanım,\n\nSitenin yayın tarihini bir hafta öne çekmemiz mümkün mü? Açılışımız erkene alındı.\n\nSaygılarımla,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nPlanlamayı yeniden gözden geçirdim; ana sayfa ve iletişim sayfasını öncelikli tamamlayarak yeni tarihe yetiştirebiliriz. Diğer sayfaları açılıştan sonraki hafta ekleriz.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Harika, bu plan bizim için çok uygun.\n\n{full}'},
+ {s:'Referans izni',b:'Merhaba {me} Hanım,\n\nSitemizi portföyünüzde paylaşmak istediğinizi söylemiştiniz, bizim için hiçbir sakıncası yok. Memnuniyetle!\n\nSevgiler,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nÇok teşekkür ederim, portföyüme ekledikten sonra size de linkini iletirim.\n\nSevgiler,\n{me}\nWeb & Grafik Tasarımcı',f:'Rica ederiz, bekliyoruz 😊\n\n{full}'},
+ {s:'Yeni şube sayfası',b:'Merhaba {me} Hanım,\n\nİkinci şubemizi açıyoruz! Siteye yeni şube için ayrı bir sayfa ve harita ekleyebilir miyiz?\n\nİyi çalışmalar,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nÖncelikle hayırlı olsun! Şube sayfasını mevcut tasarımla uyumlu şekilde hazırlayıp bu hafta içinde yayına alırım. Adres ve fotoğrafları iletmeniz yeterli.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Teşekkürler, fotoğrafları yarın gönderiyoruz.\n\n{full}'},
+ {s:'Toplantı daveti',b:'Merhaba {me} Hanım,\n\nProjenin ikinci aşamasını konuşmak için perşembe 14:00\'te görüntülü bir toplantı ayarlamak istiyoruz. Uygun musunuz?\n\nSaygılarımla,\n{full}\n{co}',r:'Merhaba {fn} {hit},\n\nPerşembe 14:00 benim için uygun. Toplantı linkini takvim davetiyle gönderiyorum.\n\nGörüşmek üzere,\n{me}\nWeb & Grafik Tasarımcı',f:'Davet elimize ulaştı, görüşmek üzere.\n\n{full}'},
+ {s:'Ürün fotoğrafları',b:'Merhaba {me} Hanım,\n\nYeni ürünlerin fotoğraf çekimi tamamlandı. Düzenlenmiş halleri ekte, sitede ilgili kategorilere ekleyebilir misiniz?\n\nTeşekkürler,\n{full}\n{co}',at:[['yeni-urunler.zip','58,3 MB']],r:'Merhaba {fn} {hit},\n\nFotoğrafları aldım, çok güzel olmuşlar. Bugün içinde ilgili kategorilere ekliyorum.\n\nİyi çalışmalar,\n{me}\nWeb & Grafik Tasarımcı',f:'Süper, teşekkürler!\n\n{full}'},
  {demir:1,s:'Dashboard tasarımı – tebrikler',b:'Merhaba {me},\n\nDün yönetim toplantısında yeni dashboard ekranlarını sunduk. Herkes çok beğendi; özellikle grafiklerdeki sadelik ve renk seçimleri çok konuşuldu. Emeğine sağlık, gerçekten harika bir iş çıkardın.\n\nKaranlık mod versiyonunu da önümüzdeki hafta görebilirsek süper olur.\n\nTeşekkürler,\nDemir\nFitTrack Ürün Müdürü',r:'Merhaba Demir Bey,\n\nGüzel geri bildiriminiz için çok teşekkür ederim. Karanlık mod ekranlarını çarşamba günü paylaşıyorum.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Süpersin {me}, bekliyorum 👏\n\nDemir'},
  {demir:1,s:'Onboarding ekranları',b:'Merhaba {me},\n\nOnboarding ekranlarını ekiple inceledik, yine harika bir iş çıkarmışsın. Kullanıcı testine bu hafta başlıyoruz, sonuçları paylaşacağım.\n\nTeşekkürler,\nDemir\nFitTrack Ürün Müdürü',r:'Merhaba Demir Bey,\n\nÇok teşekkür ederim. Test sonuçlarına göre gerekli düzenlemeleri hızlıca yapabilirim.\n\nSaygılarımla,\n{me}\nWeb & Grafik Tasarımcı',f:'Harika, sana güveniyorum {me} 💪\n\nDemir'}
 ];
@@ -2051,11 +2088,11 @@ let mFolder='in',mSel=null,mCompose=false;
 const myMail=()=>(trSlug(myName())||'burcu')+'.tasarim@gmail.com';
 function addMail(t){const M=S.mail,ND=MAILS.filter(x=>!x.demir),DM=MAILS.filter(x=>x.demir),q=Math.random()<.1?pick1(DM):ND[M.k%ND.length];M.k++;const x=q.demir?DEMIRP:newPerson(),sig=s=>fillT(s,x)+(q.demir?'':'');const m={id:uid(),f:x.full,a:x.mail,s:fillT(q.s,x),b:sig(q.b),t:Math.round(t),read:t<Date.now()-3*3600e3,star:Math.random()<.15,at:q.at||[],th:[]};const rt=t+rnd(20,120)*60e3;m.th.push({me:1,b:fillT(q.r,x),t:Math.round(rt)});if(q.f)m.th.push({me:0,b:fillT(q.f,x),t:Math.round(rt+rnd(25,150)*60e3)});M.list.push(m)}
 function mailInit(){
-  if(S.mail&&S.mail.v!==3)S.mail=null;
-  S.mail=S.mail||{list:[],k:Math.floor(Math.random()*MAILS.length),v:3};const M=S.mail,t0=dk(Date.now());if(M.day===t0)return;
-  if(!M.day){for(let i=0;i<12;i++){const d=6-Math.floor(i/2);addMail(dayAt(d,9,0)+rnd(0,8*60)*60e3)}}
-  const n=2+Math.floor(Math.random()*2);for(let i=0;i<n;i++)addMail(dayAt(0,9,0)+rnd(0,9*60)*60e3);
-  M.day=t0;M.list.sort((a,b)=>b.t-a.t);M.list=M.list.slice(0,70);M.last=M.last||Date.now();save();
+  if(S.mail&&S.mail.v!==4)S.mail=null;
+  S.mail=S.mail||{list:[],k:Math.floor(Math.random()*MAILS.length),v:4};const M=S.mail,t0=dk(Date.now());if(M.day===t0)return;
+  if(!M.day){for(let i=0;i<48;i++){const d=13-Math.floor(i*13/48)-1;addMail(dayAt(d,8,30)+rnd(0,10*60)*60e3)}}
+  const n=5+Math.floor(Math.random()*4);for(let i=0;i<n;i++)addMail(dayAt(0,8,30)+rnd(0,11*60)*60e3);
+  M.day=t0;M.list.sort((a,b)=>b.t-a.t);M.list=M.list.slice(0,160);M.last=M.last||Date.now();save();
 }
 const fillMe=s=>String(s).replace(/\{me\}/g,myName());
 function mailTick(){if(!S.mail)return;const M=S.mail,now=Date.now();if(!M.last){M.last=now;return}M.list.filter(m=>!m.sent&&m.t>M.last&&m.t<=now).forEach(m=>{notify('📧 Yeni e-posta: '+m.f+' — '+m.s);log('E-posta alındı: '+m.f+' · '+m.s)});M.last=now;mailBadge();if($('#v-eposta').classList.contains('on'))renderMail()}
